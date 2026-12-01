@@ -1,6 +1,6 @@
 # MVP launch and operating policy decisions
 
-**Status:** Proposed — awaiting the relevant product and control-owner decisions  
+**Status:** Accepted — product owner approval recorded; control-owner follow-through remains  
 **Version:** 0.1  
 **Date:** 2026-12-01  
 **Decision IDs:** D-08–D-14  
@@ -129,16 +129,17 @@ A named owner, backup, escalation route and workable operating procedure are req
 
 | Decision | Proposed result | Status |
 |---|---|---|
-| D-08 | Minimal asynchronous notifications; email candidate only; no provider/guarantee selected | Awaiting product, privacy/legal and operations approval |
-| D-09 | Record-class retention/deletion with documented exceptions and legal hold | Awaiting privacy/legal and operations approval |
-| D-10 | Minimal explicit public creator profile; private account/evidence data excluded | Awaiting product and privacy approval |
-| D-11 | One evidence-led initial category and category-specific required fields | Awaiting product approval |
-| D-12 | Creator-declared authoritative license separated from explanatory summary and service terms | Awaiting product and legal approval |
-| D-13 | Jurisdiction-specific operating model; no assumed global commerce | Awaiting business, privacy/legal and finance/operations approval |
-| D-14 | Named accountable support owner; no unsupported SLA | Awaiting business and operations approval |
+| D-08 | Minimal asynchronous notifications; email candidate only; no provider/guarantee selected | Approved by product owner — 2026-12-01; privacy/legal and operations follow-through remains |
+| D-09 | Record-class retention/deletion with documented exceptions and legal hold | Approved by product owner — 2026-12-01; actual schedules require privacy/legal and operations approval |
+| D-10 | Minimal explicit public creator profile; private account/evidence data excluded | Approved by product owner — 2026-12-01; final field disclosure requires privacy review |
+| D-11 | One evidence-led initial category and category-specific required fields | Approved by product owner — 2026-12-01; category selection still requires evidence |
+| D-12 | Creator-declared authoritative license separated from explanatory summary and service terms | Approved by product owner — 2026-12-01; legal review remains a launch gate |
+| D-13 | Jurisdiction-specific operating model; no assumed global commerce | Approved by product owner — 2026-12-01; jurisdiction-specific legal/business determination remains open |
+| D-14 | Named accountable support owner; no unsupported SLA | Approved by product owner — 2026-12-01; named owner and operating procedure remain to be assigned |
 
-**Approver:** Product owner and named control owners  
-**Approval date:** Not approved  
+**Approver:** Product owner  
+**Approval date:** 2026-12-01  
+**Approval scope:** D-08–D-14 approved as written at product-policy level. Named control owners must complete privacy/legal, business, operational and evidence-dependent follow-through before production use.  
 **Amendments:** None recorded
 
 Approval must be explicit for each decision. If a decision is amended, record the agreed wording and any owner-specific conditions. Approval of D-08–D-14 would not itself authorize implementation, production data collection, public launch, payments, or architecture selection.
