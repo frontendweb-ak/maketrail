@@ -7,6 +7,7 @@
 - [Target user personas](product/personas.md) — hypotheses to validate
 - [Proposed user journeys](product/user-journeys.md) — detailed buyer, creator, and operations workflows; not approved or frozen
 - [MVP authorization matrix](product/authorization-matrix.md) — proposed resource permissions, inquiry/listing transitions, privacy boundaries, and authorization tests
+- [MVP screen specifications](product/mvp-screen-specifications.md) — proposed inquiry-first screen inventory, task requirements, states, and acceptance checks; not approved or implementation-authorized
 - [Information architecture](product/information-architecture.md) — proposed sitemap, navigation, routes, and surface boundaries
 - [Transaction lifecycle](product/transaction-lifecycle.md) — conceptual payment and fulfillment states
 
