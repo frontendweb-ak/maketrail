@@ -1,6 +1,6 @@
 # CRT-002–CRT-006 — Creator listing publishing and review
 
-**Status:** Draft feature specification — proposed, not approved for implementation  
+**Status:** Draft feature specification — core D-01 publication workflow approved; remaining requirements not approved for implementation  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
@@ -335,7 +335,7 @@ Before release:
 
 ## 16. Approval boundary
 
-This is a proposed feature specification, not an approved implementation task. It does not authorize identity verification, KYC/KYB, repository OAuth, evidence-upload infrastructure, code scanning/execution, payment onboarding, a physical database schema, or deployment. Product, operations, security, and legal owners must approve creator eligibility, listing content policy, rights language, review standards, appeals, and publication authority before engineering begins.
+This is a proposed feature specification, not an approved implementation task. It does not authorize identity verification, KYC/KYB, repository OAuth, evidence-upload infrastructure, code scanning/execution, payment onboarding, a physical database schema, or deployment. Product, operations, security, and legal owners must still approve creator eligibility, listing content policy, rights language, review standards, appeals, reviewer/publisher assignment controls and operational procedures before engineering begins. The separation of reviewer approval from publication is approved in decision 0002.
 
 ## Related documents
 
