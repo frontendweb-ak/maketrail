@@ -9,7 +9,7 @@ This is a reconciliation control, not a new feature specification or implementat
 
 ## 1. Review outcome
 
-The four feature drafts describe a coherent inquiry-first direction, but they are not yet implementation-ready as one system. The main gaps are cross-document state and permission inconsistencies, not missing feature breadth.
+The four feature drafts describe a coherent inquiry-first direction. This review now provides a shared proposed transition contract, and the creator publishing, buyer inquiry, authorization matrix and user journey drafts have been aligned to it. They are still not approved or implementation-ready: product, operations, privacy and security decisions remain open.
 
 **No architecture freeze or implementation authorization is implied.** Recommendations below require approval. Do not implement conflicting interpretations until resolved.
 
@@ -143,7 +143,7 @@ Rules:
 - Creator response without a question moves to Awaiting buyer.
 - Creator decline closes with an explicit reason; support may review/reopen under policy.
 - Support may reopen Closed to Needs operator review; Withdrawn is terminal for ordinary support flow.
-- Exact transition graph and labels require approval before API/state implementation.
+- The transition graph and labels have been propagated to the feature drafts and authorization matrix as a proposed shared contract; they still require explicit approval before API/state implementation.
 
 ## 6. Architecture implications — discovery only
 
