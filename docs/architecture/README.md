@@ -10,7 +10,7 @@ This directory captures system boundaries, major data flows, security requiremen
 ## Readiness
 
 - [Architecture readiness assessment](readiness-assessment.md) — current readiness, required decisions, exit criteria, and work order. This is an index/control document; detailed requirements remain in their source documents.
-- [Cross-feature contract review](feature-contract-review.md) — reconciles identity, catalog, creator publishing, inquiry, permissions, lifecycle conflicts, and architecture discovery constraints; proposed resolutions pending approval.
+- [Cross-feature contract review](feature-contract-review.md) — reconciles identity, catalog, creator publishing, inquiry, permissions, lifecycle conflicts, and architecture discovery constraints; D-01–D-14 product policies approved, implementation-readiness controls remain.
 - [Workflow consistency review](workflow-consistency-review.md) — pressure-tests inquiry-first workflows against concurrency, retries, revocation, partial failures, and stale projections; proposed controls pending approval.
 
 ## Documents
@@ -34,4 +34,4 @@ This directory captures system boundaries, major data flows, security requiremen
 
 ## Current status
 
-No production stack, cloud provider, database, payment provider, or deployment topology has been approved.
+D-01–D-14 product policy decisions are approved. No production stack, cloud provider, database, payment provider, or deployment topology has been approved; operational/legal control-owner work and MVP scope approval remain open.
