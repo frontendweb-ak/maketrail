@@ -1,6 +1,6 @@
 # Maketrail MVP scope proposal
 
-**Status:** Active MVP definition draft — not approved or frozen  
+**Status:** Active MVP definition draft — product-policy decisions D-01–D-14 approved; MVP scope not approved or frozen  
 **Version:** 0.2  
 **Last updated:** 2026-11-25  
 **Decision owner:** Product (to be assigned)
@@ -11,13 +11,13 @@ Maketrail should not begin by building a broad multi-sided marketplace. The prop
 
 > A development agency can find a legitimate reusable software solution, evaluate whether it fits a real project, acquire clearly defined rights, and reach a successful integration with accountable support.
 
-The primary buyer remains a hypothesis. The initial product category, country coverage, commercial model, payment flow, and delivery method remain unvalidated.
+The primary buyer remains a hypothesis. The initial product category, launch jurisdiction/corridor, operating model, commercial model, payment flow, and delivery method remain unvalidated. D-11 and D-13 approve selection principles and review gates, not the actual category or jurisdiction.
 
 This document separates two stages:
 1. **Concierge validation pilot:** manually deliver the buyer outcome using a curated catalog and compliant existing arrangements. This is the immediate recommended activity; it does not require a full marketplace application.
 2. **Productized MVP:** a small software product that supports the repeated, validated parts of that workflow. It may proceed only after the evidence and launch gates in this document are met.
 
-No engineering work is authorized by this proposal.
+No engineering work is authorized by this proposal. Product-policy approval D-01–D-14 does not approve this MVP scope or authorize implementation.
 
 ## 2. Target users and roles
 
