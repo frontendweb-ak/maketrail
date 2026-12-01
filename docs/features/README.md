@@ -4,4 +4,8 @@ The [feature map](feature-map.md) is the master inventory of proposed capabiliti
 
 Detailed feature specifications belong in this directory. Create them only after the relevant problem has been validated and the feature has been selected. Each specification must follow the template in the feature map and include acceptance criteria, permissions, failure states, security/privacy considerations, and test scenarios.
 
+## Current draft specifications
+
+- [Identity and access](identity-and-access.md) — draft requirements for account access, recovery, capability grants, resource authorization, and negative security tests; not approved for implementation.
+
 A P0 label in the feature map is a planning hypothesis, not implementation approval.
