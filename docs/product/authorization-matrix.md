@@ -1,6 +1,6 @@
 # MVP authorization and action matrix
 
-**Status:** Working proposal — D-01–D-14 product policies approved; detailed authorization matrix not approved or frozen  
+**Status:** Working proposal — D-01–D-15 and decision 0006 product policies approved; detailed authorization matrix not approved or frozen  
 **Version:** 0.2  
 **Last updated:** 2026-12-01  
 **Scope:** Inquiry-first productized MVP; commerce and organization permissions are excluded unless separately approved.
@@ -60,7 +60,7 @@ Legend: **Yes** = allowed within stated relationship; **No** = denied; **Limited
 
 ## 4. Listing lifecycle permissions
 
-This table follows the approved product workflow semantics in [decision 0002](../decisions/0002-listing-publication-and-inquiry-workflow.md). The detailed authorization assignments and controls remain a working proposal, not an approved implementation policy. D-01–D-14 settle product-policy direction only; they do not freeze this matrix.
+This table follows the approved product workflow semantics in [decision 0002](../decisions/0002-listing-publication-and-inquiry-workflow.md). The detailed authorization assignments and controls remain a working proposal, not an approved implementation policy. D-01–D-15 and decision 0006 settle product-policy direction only; they do not freeze this matrix.
 
 | Transition/action | Authorized actor | Required controls |
 |---|---|---|
@@ -115,13 +115,13 @@ Controls:
 | Published listing content | Public fields | Public fields | Own listing | Review fields | Case-relevant | Public fields |
 | Creator private contact/account data | No | No | Own data | Only if necessary for assigned review | Only if necessary for assigned case | Exceptional, reasoned and audited |
 | Buyer project context and inquiry message | No | Own | Only fields/messages needed to respond | No by default | Assigned case only | Exceptional, reasoned and audited |
-| Buyer-chosen display identity | No | Own | **Unresolved — do not expose until approved** | No by default | Assigned case only | Exceptional, reasoned and audited |
+| Buyer-chosen display identity | No | Own | Buyer-chosen in-platform display name, or neutral “Buyer” if unset | No by default | Assigned case only | Exceptional, reasoned and audited |
 | Buyer email, phone, address, organization and external handles | No | Own account data | **No** | No | Assigned case only where necessary | Exceptional, reasoned and audited |
 | Rights evidence and private documents | No | No | Own submitted evidence | Assigned review | Case-limited | Exceptional, reasoned and audited |
 | Internal review/support notes | No | No | Creator-visible feedback only | Assigned review | Assigned case | Exceptional, reasoned and audited |
 | Other buyers' inquiries | No | No | No | No by default | No, unless separately assigned and justified | Exceptional, reasoned and audited |
 
-Platform-mediated replies are the approved MVP boundary. Creators must not receive buyer email, phone, address, organization details or external handles. Creator-facing display identity remains unresolved: show only a neutral non-identifying label until the product owner explicitly approves a buyer-chosen in-platform display name. Support sees contact data only when necessary for an assigned case. Exceptional administrator access requires purpose, elevated authorization and audit; it is not routine browsing.
+Platform-mediated replies are the approved MVP boundary. Creators see the buyer-chosen in-platform display name, or the neutral label “Buyer” if none is set; this is not identity verification. Creators must not receive buyer email, phone, address, organization details or external handles. Support sees contact data only when necessary for an assigned case. Exceptional administrator access requires purpose, elevated authorization and audit; it is not routine browsing.
 
 ## 7. Minimum audit events
 
@@ -154,7 +154,7 @@ Audit records should be append-only to ordinary application roles. Retention is 
 
 | Decision | Current proposal | Must be resolved by |
 |---|---|---|
-| Creator-facing buyer identity | Neutral non-identifying label until buyer-chosen in-platform display name is explicitly approved | Product/privacy |
+| Creator-facing buyer identity | D-06 approved: buyer-chosen in-platform display name, or neutral “Buyer” if unset; legal identity/contact remains private | Resolved by decision 0006 |
 | Contact disclosure | No buyer contact disclosure to creators; platform-mediated replies only in this MVP | Privacy/legal review before live intake |
 | Reviewer/support separation | D-07 approved: multiple grants allowed with resource-level conflicts; support assigned-case only | Security/operations |
 | Creator onboarding | D-05 approved: explicit operator grant after lightweight eligibility checks; exact operating procedure remains | Product/operations |
@@ -182,11 +182,11 @@ It does not approve checkout, orders, entitlements, payouts, organizations, or i
 - [Security baseline](../architecture/security.md)
 - [Threat model](../architecture/threat-model.md)
 
-## 11. Approved policy alignment — D-04–D-10, D-13 and D-14
+## 11. Approved policy alignment — D-01–D-15 and inquiry defaults
 
-This matrix must implement the approved policies in [decision 0003](../decisions/0003-trust-operations-and-access-control.md) and [decision 0004](../decisions/0004-mvp-launch-and-operating-policy.md):
+This matrix must implement the approved policies in [decisions 0002–0006](../decisions/README.md):
 
-- **D-04 suspension:** public listing access and new inquiry creation are denied immediately. Rights/legal/safety/security/creator-access cases route open inquiries to assigned support. Temporary non-risk unavailability may remain with the currently authorized creator; ambiguous cases default to support.
+- **D-01–D-03 listing/inquiry workflow:** reviewer approval and publication are separate; six inquiry states represent the next responsible actor; creator decline explicitly closes with a safe reason and audit.\n- **D-04 suspension:** public listing access and new inquiry creation are denied immediately. Rights/legal/safety/security/creator-access cases route open inquiries to assigned support. Temporary non-risk unavailability may remain with the currently authorized creator; ambiguous cases default to support.
 - **D-05 creator grant:** explicit operator grant after lightweight eligibility checks; no self-grant via signup/profile.
 - **D-06 creator change:** former creator access revoked; open inquiries to support; successor access only after explicit audited scoped reassignment, relationship verification and privacy review. No automatic historical access.
 - **D-07 staff conflicts:** multiple capabilities may coexist, but conflict checks are resource-specific. No review/publication of own or materially contributed listings. Support is assigned-case only; emergency admin access is exceptional, reasoned, audited and reviewable.
@@ -194,11 +194,11 @@ This matrix must implement the approved policies in [decision 0003](../decisions
 - **D-09 retention:** record-class and purpose-specific schedules, legal holds, deletion/anonymization and backup/derived-copy expiry. Actual periods require jurisdiction-specific review.
 - **D-10 profile:** only explicit minimal public fields; private contact, account/security data, application evidence and internal trust notes remain hidden.
 - **D-13 jurisdiction:** no assumption of global availability; jurisdiction and operating model must be reviewed before live public inquiry intake or transactions.
-- **D-14 support:** named accountable owner, backup, assignment and escalation required before live inquiry intake; no unsupported SLA.
+- **D-14 support:** named accountable owner, backup, assignment and escalation required before live inquiry intake; no unsupported SLA.\n- **Decision 0005 MVP scope:** inquiry-first scope only; no guest inquiry, checkout, payments, orders, entitlements or managed delivery.\n- **Decision 0006 inquiry defaults:** buyer-chosen display name or neutral “Buyer”; Close and Withdraw are distinct; only a message/question is required, with intended use, stack/version and coarse timeline optional; no budget or contact fields.
 
-The action/resource and field-level tables above remain a working matrix and require detailed security/operations review. The six inquiry states and D-03 decline behavior are approved product policies; detailed transition authorization, field visibility and exceptional-access controls are not frozen. These policy approvals do not constitute authorization-matrix freeze or implementation approval.
+The action/resource and field-level tables above remain a working matrix and require detailed security/operations review. Approved product policies do not constitute authorization-matrix freeze or implementation approval.
 
 
 ## 12. Inquiry contract alignment
 
-The approved MVP scope excludes guest inquiry. The proposed detailed inquiry fields, message visibility, buyer identity presentation and status-transition behavior are specified in [COMMS-003](../features/buyer-creator-product-inquiry.md), section 15. That detailed contract remains pending product-owner review and security/operations review; this matrix does not freeze it. In particular, creator-facing buyer display identity and any contact disclosure beyond platform-mediated messaging must remain unresolved/denied until explicitly approved.
+The approved MVP scope excludes guest inquiry. Decision 0006 approves the creator-facing display identity (buyer-chosen in-platform name or neutral “Buyer”), the Close/Withdraw distinction, and the minimal inquiry form (one required message/question; intended use, stack/version and coarse timeline optional; no budget/contact fields). Platform-mediated replies remain the boundary; creator access to buyer contact fields is denied by default. The detailed field-level visibility, exceptional support/admin access and endpoint/resource authorization rules in this matrix still require security/operations review before authorization freeze.
