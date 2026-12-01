@@ -342,6 +342,7 @@ This is a proposed feature specification, not an approved implementation task. I
 - [Feature map](feature-map.md)
 - [Identity and access](identity-and-access.md)
 - [Public catalog and product detail](public-catalog-and-product-detail.md)
+- [Product listing field policy](../product/listing-field-policy.md)
 - [MVP screen specifications](../product/mvp-screen-specifications.md)
 - [MVP authorization matrix](../product/authorization-matrix.md)
 - [End-to-end workflows](../product/user-journeys.md)
