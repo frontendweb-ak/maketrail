@@ -1,7 +1,7 @@
 # Maketrail visual mockup register
 
 **Status:** Initial concept reference — not final-approved  
-**Register version:** 2.5  
+**Register version:** 2.6  
 **Created:** 2026-11-24  
 **Branch:** `develop`
 
@@ -261,8 +261,9 @@ This board consolidates the four existing screen IDs and introduces visual token
 - A quote must have explicit scope, price/currency, validity, deliverables, exclusions, provider identity and acceptance state. “Convert to Order” must only be available when a valid quote/offer is accepted and the transaction terms are recorded.
 - Message and attachment access must be limited to authorized inquiry participants and platform operators with an appropriate support/moderation reason.
 - **Delivery status:** COMPLETED — standalone concept produced and registered.
-- **Approval status:** **APPROVED / FROZEN** — approved 2026-11-25.
-- Desktop only; unread/read states, message delivery failures, attachments, quote expiry/revision, inquiry closure, participant permissions, responsive behavior, and exact design tokens remain to be specified.
+- **Approval status:** APPROVAL PENDING — the register's approval summary is authoritative and lists this mockup as pending; no separate buyer-inquiry approval is recorded in the current project decision history.
+- The current concept includes quotation, attachments, conversion-to-order and other commerce-oriented elements that are outside the inquiry-first MVP candidate. It must not be treated as an approved visual target. Any future revision must align with the approved inquiry states, remove unsupported commerce assumptions, and receive explicit user approval.
+- Desktop only; list/detail coverage, unread/read states, message delivery failures, attachment policy, inquiry closure, participant permissions, responsive behavior, and exact design tokens remain to be specified.
 
 ## 2.10 Standalone page mockup — Buyer Workspace: Implementation
 
@@ -772,6 +773,7 @@ The image is a direction-setting concept. It does not establish exact color valu
 
 - Initial four-screen concept set: **COMPLETED** as a concept baseline (`MT-VIS-001`).
 - Consolidated reference board: **COMPLETED** as a second visual reference (`MT-BOARD-002`).
+- Register reconciliation (2026-12-01): `MT-BUY-INQ-001` is **APPROVAL PENDING**. Its individual entry previously said approved, but the approval summary listed it as pending and no explicit buyer-inquiry mockup approval was recorded. The summary status is retained; the stale individual approval line has been corrected. No visual approval was granted by this reconciliation.
 - Design freeze: **DESKTOP SCREENS FROZEN** — `MT-MKT-001-v1`, `MT-PDP-001-v1`, `MT-CRT-001-v1`, and `MT-OPS-001-v1` are approved and frozen as desktop visual references. Responsive behavior, interaction states, and shared design tokens are not yet frozen.
 - Implementation readiness: **NOT READY** — all four representative desktop screens are approved, but responsive specifications, interaction states, accessible behavior, and token extraction still remain before implementation.
 
