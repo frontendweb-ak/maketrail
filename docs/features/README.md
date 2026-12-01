@@ -6,9 +6,9 @@ Detailed feature specifications belong in this directory. Create them only after
 
 ## Current draft specifications
 
-- [Identity and access](identity-and-access.md) — draft requirements for account access, recovery, capability grants, resource authorization, and negative security tests; not approved for implementation.
-- [Public catalog and product detail](public-catalog-and-product-detail.md) — draft public discovery, listing visibility, product evaluation, trust language, inquiry handoff, and security requirements; not approved for implementation.
-- [Creator listing publishing and review](creator-listing-publishing-and-review.md) — draft creator drafts, rights/license declarations, immutable submissions, reviewer decisions, publication controls, and audit requirements; not approved for implementation.
-- [Buyer-to-creator product inquiry](buyer-creator-product-inquiry.md) — draft authenticated product inquiries, asynchronous responses, status lifecycle, contact privacy, support intervention, notifications, and audit/security requirements; not approved for implementation.
+- [Identity and access](identity-and-access.md) — draft requirements aligned with approved identity/access policy decisions; detailed requirements and implementation remain unapproved.
+- [Public catalog and product detail](public-catalog-and-product-detail.md) — draft public discovery, listing visibility, product evaluation, trust language, inquiry handoff, and security requirements aligned with approved product policies; implementation remains unapproved.
+- [Creator listing publishing and review](creator-listing-publishing-and-review.md) — draft creator drafts, rights/license declarations, immutable submissions, reviewer decisions, publication controls, and audit requirements aligned with approved product policies; implementation remains unapproved.
+- [Buyer-to-creator product inquiry](buyer-creator-product-inquiry.md) — draft authenticated product inquiries, asynchronous responses, status lifecycle, contact privacy, support intervention, notifications, and audit/security requirements aligned with approved product policies; implementation remains unapproved.
 
 A P0 label in the feature map is a planning hypothesis, not implementation approval.
