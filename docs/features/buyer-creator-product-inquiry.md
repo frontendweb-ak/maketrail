@@ -110,9 +110,9 @@ Do not require organization name, phone number, personal address, repository cre
 
 A routed creator may:
 - Send a response.
-- Request specific additional buyer information, moving the inquiry to **Needs buyer information**.
+- Request specific additional buyer information, moving the inquiry to **Awaiting buyer**.
 - Decline the inquiry with a buyer-visible reason or safe standard response.
-- Mark the inquiry as awaiting buyer response or close it only within approved policy.
+- Explicitly decline the inquiry, which closes it with a buyer-visible standard reason and audit record. A creator cannot silently close an inquiry.
 
 A creator may not:
 - Change the buyer identity, listing, or original inquiry content.
@@ -214,7 +214,7 @@ Notifications are delivery hints; the persisted inquiry is the source of truth.
 
 Candidate events:
 - Inquiry submitted/routed to creator.
-- Creator response received by buyer.
+- Creator response received by buyer (notification event; inquiry status moves to Awaiting buyer).
 - Buyer reply received by creator.
 - Creator requested buyer information.
 - Inquiry withdrawn or closed.
@@ -271,7 +271,7 @@ Audit records include actor/system, target inquiry/message, action, timestamp, o
 | Inquiry list empty | Explain how to start from an eligible product |
 | No creator response yet | Show awaiting status without promising a response time |
 | New response | Clearly distinguish author and timestamp |
-| Needs buyer information | Highlight the requested information and provide reply action |
+| Awaiting buyer | Highlight the requested information and provide reply action |
 | Closed/withdrawn | Read-only history with clear status and permitted next step |
 | Creator access revoked | Remove access; route open inquiry to authorized support/successor |
 | Support review | Explain that the inquiry is being reviewed without exposing internal notes |
