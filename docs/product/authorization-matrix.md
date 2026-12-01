@@ -1,7 +1,7 @@
 # MVP authorization and action matrix
 
 **Status:** Working proposal — D-01–D-14 product policies approved; detailed authorization matrix not approved or frozen  
-**Version:** 0.1  
+**Version:** 0.2  
 **Last updated:** 2026-12-01  
 **Scope:** Inquiry-first productized MVP; commerce and organization permissions are excluded unless separately approved.
 
@@ -79,7 +79,7 @@ Approval means the exact revision passed the defined publication review. It does
 
 ## 5. Inquiry lifecycle permissions
 
-The proposed canonical states are **Submitted, Awaiting creator, Awaiting buyer, Needs operator review, Closed, Withdrawn**. State represents the next responsible actor. This is a shared proposal, not an approved state machine.
+The six canonical states and their meaning as the next responsible actor are approved by D-02; creator decline closes the inquiry with a safe buyer-visible reason under D-03. The detailed actor-to-transition authorization table below remains a working proposal and must be reconciled with COMMS-003 before feature/authorization freeze. The transient **Submitted** state is a persisted creation/routing state, not a normal long-lived work queue.
 
 | From | To | Who may initiate | Conditions |
 |---|---|---|---|
@@ -120,7 +120,7 @@ Controls:
 | Internal review/support notes | No | No | Creator-visible feedback only | Assigned review | Assigned case |
 | Other buyers' inquiries | No | No | No | No by default | No, unless separately assigned and justified |
 
-Prefer platform-mediated replies or a controlled relay until the product/privacy decision on direct contact disclosure is made. Do not expose buyer contact information merely because a creator owns the listing.
+Platform-mediated replies are the approved MVP boundary. Creators must not receive buyer email, phone, address, organization details or external handles. Creator-facing display identity remains unresolved: show only a neutral non-identifying label until the product owner explicitly approves a buyer-chosen in-platform display name. Support sees contact data only when necessary for an assigned case. Exceptional administrator access requires purpose, elevated authorization and audit; it is not routine browsing.
 
 ## 7. Minimum audit events
 
@@ -153,8 +153,8 @@ Audit records should be append-only to ordinary application roles. Retention is 
 
 | Decision | Current proposal | Must be resolved by |
 |---|---|---|
-| Buyer inquiry identity | Authenticated account required; guest inquiry excluded from this MVP scope | Product/privacy |
-| Contact disclosure | Keep buyer contact private; use controlled communication first | Product/privacy |
+| Creator-facing buyer identity | Neutral non-identifying label until buyer-chosen in-platform display name is explicitly approved | Product/privacy |
+| Contact disclosure | No buyer contact disclosure to creators; platform-mediated replies only in this MVP | Privacy/legal review before live intake |
 | Reviewer/support separation | D-07 approved: multiple grants allowed with resource-level conflicts; support assigned-case only | Security/operations |
 | Creator onboarding | D-05 approved: explicit operator grant after lightweight eligibility checks; exact operating procedure remains | Product/operations |
 | Review conflict handling | No self-review; define assignment and escalation | Operations/security |
@@ -195,7 +195,7 @@ This matrix must implement the approved policies in [decision 0003](../decisions
 - **D-13 jurisdiction:** no assumption of global availability; jurisdiction and operating model must be reviewed before live public inquiry intake or transactions.
 - **D-14 support:** named accountable owner, backup, assignment and escalation required before live inquiry intake; no unsupported SLA.
 
-The action/resource and field-level tables above remain a working matrix and require detailed security/operations review. These policy approvals do not constitute authorization-matrix freeze or implementation approval.
+The action/resource and field-level tables above remain a working matrix and require detailed security/operations review. The six inquiry states and D-03 decline behavior are approved product policies; detailed transition authorization, field visibility and exceptional-access controls are not frozen. These policy approvals do not constitute authorization-matrix freeze or implementation approval.
 
 
 ## 12. Inquiry contract alignment
