@@ -74,7 +74,7 @@ The pilot is a human-operated service, supported by lightweight documentation/sp
 ### Pilot completion evidence
 The pilot is complete only when the experiment outputs in [the market validation plan](../strategy/market-validation.md) are recorded, including actual outcomes and limitations. Interview counts and target transactions are goals, not claims that they have occurred.
 
-## 5. Productized MVP — conditional scope
+## 5. Productized MVP — bounded inquiry-first candidate
 
 The following is the bounded inquiry-first productized MVP candidate. It can be evaluated and approved independently of checkout, payouts, or platform-managed delivery. Implementation still requires minimum buyer/supply evidence, a viable operating model, and the separate authorization gates below.
 
@@ -121,13 +121,12 @@ The following is the bounded inquiry-first productized MVP candidate. It can be 
 
 ## 6. Explicitly deferred from this MVP
 
-Do not include these in the first productized MVP unless validation demonstrates a critical dependency:
+These capabilities are outside this MVP. Adding any of them later requires an explicit scope change, relevant product/legal/security review, and separate approval:
 - Checkout, payment collection, orders, invoices, entitlements, managed software downloads, wallets, escrow, platform-held funds, payouts, refunds and chargeback processing.
 - Buyer/creator direct contact disclosure, guest inquiry, inquiry attachments and real-time chat.
 - Implementation-service contracting, project management, milestone tracking and service payments.
 - Multiple initial product categories beyond the selected wedge.
 - Native iOS/Android apps.
-- Real-time chat or community/social features.
 - AI product matching or code analysis.
 - Advanced full-text search infrastructure and complex recommendation ranking.
 - Product comparison workspaces, collections, and wishlists.
@@ -136,8 +135,6 @@ Do not include these in the first productized MVP unless validation demonstrates
 - Creator subscriptions, premium listing plans, coupons, and recurring billing.
 - Enterprise organizations, approvals, budgets, private catalogs, SSO, and procurement.
 - Multi-currency automated payouts across many countries.
-- Escrow, wallet, or platform-held milestone funds.
-- Complex milestone/project management for implementation services.
 - Broad analytics dashboards; capture only the events and economics needed to evaluate the MVP.
 
 ## 7. End-to-end acceptance criteria
