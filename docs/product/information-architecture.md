@@ -1,7 +1,7 @@
 # Maketrail information architecture
 
 **Status:** Proposed information architecture — inquiry-first screen cut reconciled; not approved or frozen  
-**Version:** 0.2  
+**Version:** 0.3  
 **Last updated:** 2026-12-01
 
 ## 1. Purpose
@@ -225,7 +225,7 @@ Approved desktop visuals that map to core tasks:
 - `MT-CRT-INQ-001` — creator inquiry list/detail.
 - `MT-OPS-001` — operations listing review.
 
-No confirmed approved visual currently covers sign-in/recovery, buyer inquiry creation, buyer inquiry detail, or a dedicated operations support case. The buyer inquiry mockup `MT-BUY-INQ-001` has conflicting status in the mockup register (individual entry says approved; summary table says pending); do not treat it as approved until reconciled. `MT-CRT-PROFILE-001` remains pending and is not required as a separate page in this route cut.
+No confirmed approved visual currently covers sign-in/recovery, buyer inquiry creation, buyer inquiry detail, or a dedicated operations support case. The buyer inquiry mockup `MT-BUY-INQ-001` is recorded as **approval pending**. The stale individual approval entry has been corrected to match the register's approval summary; the current visual also contains quote/order-conversion elements outside the inquiry-first baseline. `MT-CRT-PROFILE-001` remains pending and is not required as a separate page in this route cut.
 
 The other approved mockups are not promoted into scope merely because they are frozen. In particular, buyer/creator order, implementation, earnings, analytics, verification, team and dashboard concepts are deferred.
 
@@ -265,4 +265,4 @@ Design each page around a user task and acceptance criteria. Do not design every
 
 ## 14. Screen-cut reconciliation — 2026-12-01
 
-The route candidate and mockup mapping are aligned with [the inquiry-first screen specification](mvp-screen-specifications.md). The route cut is a product proposal, not a final sitemap, route contract, MVP approval, or implementation authorization. Approved mockups remain frozen only for their recorded desktop visual scope; this reconciliation does not alter their approval states.
+The route candidate and mockup mapping are aligned with [the inquiry-first screen specification](mvp-screen-specifications.md). The route cut is a product proposal, not a final sitemap, route contract, MVP approval, or implementation authorization. Approved mockups remain frozen only for their recorded desktop visual scope; this reconciliation does not alter their approval states. `MT-BUY-INQ-001` remains pending approval and is not an approved design target.
