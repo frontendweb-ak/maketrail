@@ -1,6 +1,6 @@
 # CRT-002–CRT-006 — Creator listing publishing and review
 
-**Status:** Draft feature specification — core D-01 publication workflow approved; remaining requirements not approved for implementation  
+**Status:** Draft feature specification — D-01, D-04–D-07, D-11–D-12 policy alignment recorded; implementation not approved  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
@@ -54,7 +54,7 @@ Maketrail needs a controlled way for eligible creators to describe products they
 
 ### 5.1 Creator identity and eligibility
 
-1. Only an authenticated account with explicitly granted creator capability can create or submit a listing.
+1. Only an authenticated account with explicitly granted creator capability can create or submit a listing. Creator capability is granted by an authorized operator after lightweight eligibility checks: reachable account/basic profile, rights-authority declaration, contact route, and acceptance of creator terms/IP rules. This is not ownership certification or blanket KYC/KYB.
 2. A creator profile must exist and meet the minimum public identity requirements before first publication. Profile completion is not identity verification.
 3. An individual creator must be able to publish without creating an organization or team workspace.
 4. Creator profile fields exposed publicly must be explicitly classified as public; private account contact details are never copied into listing payloads by default.
@@ -76,7 +76,7 @@ The editor should capture, where applicable to the selected category:
 - Ownership/distribution-rights declaration and any requested supporting evidence.
 - Required policy acknowledgements and confirmation that submitted material may be reviewed and displayed under the platform's publishing terms.
 
-The category-specific required-field matrix is an open product decision. Do not make every optional field mandatory merely because it appears in a general product template. A creator must be able to save an incomplete draft and see what prevents submission.
+D-11 approves selecting one narrow initial category using buyer demand, credible product supply/rights paths and review capacity; the category itself is not yet selected. Its required/optional field matrix must be category-specific. Do not make every optional field mandatory. A creator must be able to save an incomplete draft and see what prevents submission.
 
 ### 5.3 Rights and license declarations
 
@@ -87,7 +87,7 @@ The category-specific required-field matrix is an open product decision. Do not 
 5. Reviewer evidence requests must be specific and proportionate. Do not collect credentials, private repository secrets, unrelated customer data, or unnecessary identity documents.
 6. Evidence access is restricted to assigned reviewers and specifically authorized trust/operations staff; evidence is never exposed publicly or to buyers.
 7. If rights are disputed or cannot be substantiated to the required standard, publication is blocked pending resolution. The policy for rejection, appeal, and takedown must be defined before launch.
-8. License changes that materially affect buyer rights require a new revision and review. Published license terms must not be silently overwritten.
+8. License changes that materially affect buyer rights require a new revision and review. Published license terms must not be silently overwritten. Display the creator-declared license and authoritative terms; any platform summary is clearly non-authoritative. Product license remains separate from implementation, support and maintenance agreements.
 
 ### 5.4 Draft save and editing
 
@@ -157,10 +157,10 @@ Creators cannot self-approve, self-publish, assign reviewers, edit review outcom
 4. A creator editing a published listing creates a new draft revision; the currently published revision remains public until the new revision passes review and is published.
 5. Material changes to product identity, license, price model, delivery, supported environments, dependencies, rights declarations, or support promises require review before replacing the public revision.
 6. Minor typo/content corrections may use a narrower policy only after it is defined; do not create an unreviewed bypass.
-7. A listing may be suspended/unpublished by authorized operations staff for rights disputes, safety/security reports, misleading claims, prohibited content, or legal requirements.
+7. A listing may be suspended/unpublished by authorized operations staff for rights disputes, safety/security reports, misleading claims, prohibited content, or legal requirements. Suspension blocks public discovery and new inquiries. Rights/legal/safety/security/creator-access concerns route open inquiries to assigned support; temporary non-risk unavailability may remain with the currently authorized creator; ambiguous cases default to support. No automatic transfer.
 8. Suspension must immediately block new inquiries and remove the listing from public discovery under the public catalog invalidation policy.
 9. Reinstatement requires a recorded decision and a valid approved revision; a suspension cannot be cleared solely by creator-side UI action.
-10. Historical public revisions and decision records are retained according to a documented retention policy; public URLs must not expose historical private content.
+10. Historical public revisions and decision records follow record-class retention rules, legal holds and jurisdiction-specific review; no universal retention period is assumed. Public URLs must not expose historical private content.
 
 ## 7. Review checklist and evidence boundaries
 
@@ -335,7 +335,7 @@ Before release:
 
 ## 16. Approval boundary
 
-This is a proposed feature specification, not an approved implementation task. It does not authorize identity verification, KYC/KYB, repository OAuth, evidence-upload infrastructure, code scanning/execution, payment onboarding, a physical database schema, or deployment. Product, operations, security, and legal owners must still approve creator eligibility, listing content policy, rights language, review standards, appeals, reviewer/publisher assignment controls and operational procedures before engineering begins. The separation of reviewer approval from publication is approved in decision 0002.
+This is a proposed feature specification, not an approved implementation task. It does not authorize identity verification, KYC/KYB, repository OAuth, evidence-upload infrastructure, code scanning/execution, payment onboarding, a physical database schema, or deployment. D-01, D-04–D-07 and D-11–D-12 are approved product policies. Creator eligibility implementation, category-specific field matrix, legal review of license/terms, reviewer conflict controls, suspension procedures, appeals and named operational ownership remain to be completed before engineering/launch. The separation of reviewer approval from publication is approved in decision 0002.
 
 ## Related documents
 
@@ -348,3 +348,14 @@ This is a proposed feature specification, not an approved implementation task. I
 - [Conceptual domain model](../architecture/domain-model.md)
 - [Security baseline](../architecture/security.md)
 - [Mockup register](../design-system/mockup-register.md)
+
+## 17. Approved policy alignment — D-04–D-07, D-11 and D-12
+
+- **Creator grant (D-05):** operator-granted capability after lightweight eligibility checks; signup/profile completion alone is insufficient. No blanket KYC/KYB is implied.
+- **Suspension (D-04):** public visibility and new inquiry creation stop immediately. Existing inquiries follow risk-based support disposition; no automatic successor transfer.
+- **Access changes (D-06):** former creator access is revoked. Open cases move to assigned support. A successor receives only explicitly reassigned, scoped access after relationship verification and privacy review; buyer notice/consent policy must be implemented.
+- **Staff conflicts (D-07):** no conflicted self-review/self-publication; support remains assigned-case only; exceptional administrator access is reasoned, audited and reviewable.
+- **Category (D-11):** a single narrow category is the approved selection principle, not a selected category. Product evidence and category-specific mandatory fields remain outstanding.
+- **License (D-12):** authoritative creator-declared license terms are primary; platform explanation is non-authoritative. Legal review remains a launch gate.
+
+No item above approves an application build, physical schema, upload/execution environment, or public launch.
