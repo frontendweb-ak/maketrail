@@ -3,7 +3,7 @@
 ## Product
 - [Product vision](product/vision.md)
 - [Product requirements document](product/prd.md) — draft, pending validation
-- [MVP scope proposal](product/mvp-scope.md) — conditional scope; not approved or frozen
+- [MVP scope proposal](product/mvp-scope.md) — inquiry-first product scope approved 2026-12-01; architecture and implementation not approved
 - [Target user personas](product/personas.md) — hypotheses to validate
 - [Proposed user journeys](product/user-journeys.md) — detailed buyer, creator, and operations workflows; not approved or frozen
 - [MVP authorization matrix](product/authorization-matrix.md) — proposed resource permissions, inquiry/listing transitions, privacy boundaries, and authorization tests
