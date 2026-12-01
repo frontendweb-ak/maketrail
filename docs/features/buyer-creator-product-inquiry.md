@@ -1,6 +1,6 @@
 # COMMS-003 — Buyer-to-creator product inquiry
 
-**Status:** Draft feature specification — core D-02/D-03 inquiry lifecycle approved; remaining requirements not approved for implementation  
+**Status:** Draft feature specification — D-02–D-08, D-13–D-14 policy alignment recorded; implementation not approved  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
@@ -170,8 +170,8 @@ These semantics are proposed for cross-document consistency only. Product, opera
 
 1. Each inquiry has a server-derived recipient relationship based on the listing's authorized creator at submission time.
 2. Listing ownership/management changes do not automatically expose historical inquiries to a new creator account without an explicit, audited reassignment policy.
-3. If the original creator loses authorization, the inquiry is either assigned to an explicitly authorized successor or moved to a restricted support queue.
-4. Reassignment records old/new recipient, actor, reason, timestamp, and notification decision.
+3. If the original creator loses authorization, former creator access is revoked and the open inquiry moves to assigned support. Successor access is not automatic; it requires explicit audited scoped reassignment, relationship verification and privacy review.
+4. Reassignment records old/new recipient, actor, reason, timestamp, scope of history exposed, and buyer-notice/consent handling.
 5. A creator can access only inquiries routed to listings they are currently authorized to manage, subject to any approved historical access policy.
 6. Support access is case-assigned and purpose-limited. Support cannot impersonate a buyer or creator.
 7. A platform administrator has no routine unrestricted inquiry-content access. Exceptional access requires elevated authorization, stated purpose, and an audit event.
@@ -210,7 +210,7 @@ Abuse controls include per-account and per-IP rate limits, duplicate/spam detect
 
 ## 11. Notifications
 
-Notifications are delivery hints; the persisted inquiry is the source of truth.
+Notifications are asynchronous delivery hints; persisted inquiry state is the source of truth. D-08 approves minimal-content notifications and email as a candidate only; no provider or delivery guarantee is selected.
 
 Candidate events:
 - Inquiry submitted/routed to creator.
@@ -223,10 +223,10 @@ Candidate events:
 
 Rules:
 1. Notify only the relevant authorized party and avoid sending full message content or private project context in email by default.
-2. Notification links require authentication and repeat authorization at destination.
+2. Notification links require authentication and repeat authorization at destination; possession of a link is never access.
 3. Do not include sensitive contact data, credentials, or confidential context in subject lines, push payloads, or URLs.
-4. Delivery failure does not roll back the inquiry/message. Persist notification attempt/outcome separately and allow retry without duplicating messages.
-5. Notification preferences, channel availability, legal basis, and transactional email rules must be defined before launch.
+4. Delivery failure does not roll back the inquiry/message. Persist notification attempt/outcome separately and allow retry without duplicating messages. Do not include full inquiry messages, private contact details, credentials, attachments or sensitive moderation information in notification content.
+5. Notification preferences, service-vs-marketing classification, channel availability and legal basis must be reviewed for the selected jurisdiction before launch.
 6. In-app notification center is not required; a basic email notification may be enough if validated and compliant. Do not introduce COMMS-004 by implication.
 
 ## 12. Permissions and field-level access
@@ -258,7 +258,7 @@ Record append-only audit events for:
 - Notification attempts and delivery outcomes where operationally useful.
 - Failed authorization attempts for sensitive inquiry access at an appropriate security-monitoring level.
 
-Audit records include actor/system, target inquiry/message, action, timestamp, outcome, reason/correlation reference, and relevant policy version. Ordinary users cannot modify or delete audit history. Message retention, account deletion, legal holds, and data export require a documented privacy/retention policy. Do not log full message bodies, credentials, or unnecessary personal data.
+Audit records include actor/system, target inquiry/message, action, timestamp, outcome, reason/correlation reference, and relevant policy version. Ordinary users cannot modify or delete audit history. Message retention, account deletion, legal holds, data export, backup expiry and derived-copy deletion follow record-class schedules and jurisdiction-specific review; no universal retention period is assumed. Do not log full message bodies, credentials, or unnecessary personal data.
 
 ## 14. UX states and recovery
 
@@ -273,7 +273,7 @@ Audit records include actor/system, target inquiry/message, action, timestamp, o
 | New response | Clearly distinguish author and timestamp |
 | Awaiting buyer | Highlight the requested information and provide reply action |
 | Closed/withdrawn | Read-only history with clear status and permitted next step |
-| Creator access revoked | Remove access; route open inquiry to authorized support/successor |
+| Creator access revoked | Remove access; route open inquiry to assigned support; successor access only after explicit audited scoped reassignment and privacy review |
 | Support review | Explain that the inquiry is being reviewed without exposing internal notes |
 | Unauthorized ID/URL | Deny without revealing whether another user's inquiry exists |
 | Notification failure | Keep inquiry accessible in workspace; show no false delivery claim |
@@ -385,7 +385,7 @@ Before release:
 
 ## 20. Approval boundary
 
-This remains a draft feature specification, not an approved implementation task. D-02 and D-03 lifecycle semantics are approved in decision 0002; remaining product, privacy/legal, security and operations requirements are still gated. It does not authorize guest inquiries, real-time chat, attachments, direct contact disclosure, a notification provider, AI analysis, checkout, payment, quotes, orders, service agreements, a physical schema, or deployment. Product, privacy/legal, security, and operations owners must approve identity, contact, retention, moderation, support, and notification policies before engineering begins.
+This remains a draft feature specification, not an approved implementation task. D-02 and D-03 lifecycle semantics are approved in decision 0002; remaining product, privacy/legal, security and operations requirements are still gated. It does not authorize guest inquiries, real-time chat, attachments, direct contact disclosure, a notification provider, AI analysis, checkout, payment, quotes, orders, service agreements, a physical schema, or deployment. D-02–D-08 and D-13–D-14 are approved product policies. Account/guest model, contact disclosure, jurisdiction-specific privacy/retention review, named support owner, notification provider/channel, detailed operating procedures and feature acceptance criteria remain gated before engineering/launch.
 
 ## Related documents
 
@@ -399,3 +399,14 @@ This remains a draft feature specification, not an approved implementation task.
 - [Transaction lifecycle](../product/transaction-lifecycle.md)
 - [Conceptual domain model](../architecture/domain-model.md)
 - [Security baseline](../architecture/security.md)
+
+## 21. Approved policy alignment — D-04, D-06, D-08, D-09, D-13 and D-14
+
+- **Suspension (D-04):** risk-related listing suspension routes affected open inquiries to assigned support; temporary non-risk unavailability may remain with the currently authorized creator; ambiguous cases default to support.
+- **Creator access changes (D-06):** revoke former creator access immediately on subsequent server checks. Open inquiries go to assigned support. Successor access requires explicit audited scoped reassignment, verified relationship, minimum necessary history and privacy review; buyer notice/consent handling must be resolved.
+- **Notifications (D-08):** minimal asynchronous delivery hints; email is a candidate, not a provider decision or guarantee. Never include full inquiry content, private contact details, credentials, attachments or sensitive moderation detail. Links require authentication and current authorization. Retry must not duplicate business events.
+- **Retention (D-09):** retention is by record class and documented purpose, with jurisdiction-specific schedules, legal holds and deletion/expiry of derived copies and backups. No universal period is selected.
+- **Jurisdiction (D-13):** do not accept live public inquiries or transactions until the operating jurisdiction/corridor and relevant legal/privacy obligations are reviewed. Inquiry-first does not imply checkout or payment capability.
+- **Support (D-14):** a named accountable owner, backup, assignment and escalation process are required before live inquiry intake. Do not promise response times until capacity is demonstrated.
+
+Still unresolved: authenticated-only versus guest inquiry, exact buyer fields disclosed to creators, channel/provider selection, legal schedules, and operational assignments. These are not silently decided by D-08–D-14.
