@@ -1,17 +1,17 @@
 # Maketrail MVP scope proposal
 
 **Status:** Active MVP definition draft — product-policy decisions D-01–D-14 approved; MVP scope not approved or frozen  
-**Version:** 0.2  
-**Last updated:** 2026-11-25  
-**Decision owner:** Product (to be assigned)
+**Version:** 0.3  
+**Last updated:** 2026-12-01  
+**Decision owner:** Product owner (assignment/confirmation pending)
 
 ## 1. Executive summary
 
 Maketrail should not begin by building a broad multi-sided marketplace. The proposed first release should prove one narrow outcome:
 
-> A development agency can find a legitimate reusable software solution, evaluate whether it fits a real project, acquire clearly defined rights, and reach a successful integration with accountable support.
+ > A development agency can discover a relevant, legitimately represented reusable software product, evaluate its declared fit, and start a private, accountable conversation with its authorized creator.
 
-The primary buyer remains a hypothesis. The initial product category, launch jurisdiction/corridor, operating model, commercial model, payment flow, and delivery method remain unvalidated. D-11 and D-13 approve selection principles and review gates, not the actual category or jurisdiction.
+The primary buyer and initial product category remain hypotheses pending evidence. This first software release is deliberately inquiry-first: it supports discovery, evaluation, listing review, and authenticated product inquiries. It does not complete a purchase, transfer product rights, deliver software, or manage implementation. D-11 and D-13 approve selection principles and review gates, not the actual category or jurisdiction.
 
 This document separates two stages:
 1. **Concierge validation pilot:** manually deliver the buyer outcome using a curated catalog and compliant existing arrangements. This is the immediate recommended activity; it does not require a full marketplace application.
@@ -76,53 +76,56 @@ The pilot is complete only when the experiment outputs in [the market validation
 
 ## 5. Productized MVP — conditional scope
 
-The following is a candidate first software release if the concierge pilot demonstrates repeatable demand and legal/payment review permits the selected transaction flow.
+The following is the bounded inquiry-first productized MVP candidate. It can be evaluated and approved independently of checkout, payouts, or platform-managed delivery. Implementation still requires minimum buyer/supply evidence, a viable operating model, and the separate authorization gates below.
 
 ### A. Public discovery
-- Public catalog containing only reviewed and published listings.
-- Product detail page with a consistent minimum set of problem, creator, version, stack, license, price/quote, documentation/demo, maintenance, limitations, delivery, and support information.
-- Basic category and technology filters based on the selected wedge.
-- Clear labels distinguishing creator declarations, community-published status, and independently verified evidence.
-- A direct inquiry or request-to-buy action.
+- A curated public catalog containing only listings that have passed the defined review and separate publication steps.
+- Product detail pages showing the buyer-relevant problem/use case, creator's approved public identity, current version, declared stack/compatibility and limitations, authoritative license reference, price or quote basis where supplied, documentation/demo links, maintenance status, delivery approach and support boundary.
+- One evidence-led initial category; only add category/technology filters when the selected listing data is sufficiently complete and comparable.
+- Distinguish creator declarations, platform listing review, and any separately documented independent technical verification. Do not imply that review certifies code quality, security, compatibility or production safety.
+- A product-specific **Ask the creator / Send inquiry** action. Do not label it Buy, Purchase, Request to buy, or imply a reservation or commercial commitment.
 
 ### B. Buyer workflow
-- Buyer can submit a structured product/integration inquiry.
-- Buyer can see the inquiry status and the relevant product/creator response through a controlled channel.
-- Buyer can review the commercial terms and license before committing.
-- If direct checkout is approved for the launch corridor, buyer can complete provider-hosted checkout and view a server-confirmed order state.
-- Buyer can access order, accepted license terms, and delivery instructions after the required confirmed state.
-
-If payment-provider or legal review is not complete, use a clearly disclosed, compliant concierge/invoice flow. Do not simulate an in-app payment or show false payment confirmation.
+- Buyer must authenticate before creating an inquiry; guest/anonymous inquiry is disabled in this release.
+- Buyer submits a structured, product-specific inquiry using only the minimum fields needed to understand the intended use, relevant stack/version, question or requested next step, and optional timeframe.
+- Product identity is bound by the server from the product context. The buyer's private contact details are not disclosed to the creator by default.
+- Buyer can view their own inquiry, persisted status, and attributable buyer-visible responses in a private history view.
+- Communication is asynchronous and persisted. Email may prompt the user to return, but the application record remains authoritative; no real-time chat is included.
+- The inquiry starts a conversation only. Any later license agreement, purchase, invoice, delivery or implementation is arranged separately by the parties under terms and processes outside the MVP. The platform must not represent an inquiry as an order, purchase, payment, license grant or delivery entitlement.
 
 ### C. Creator workflow
-- Creator can create a profile and submit a product listing for review.
-- Listing captures minimum ownership/right declaration, license, product/version, supported stack, price or quote basis, docs/demo, delivery method, maintenance, known limitations, and support terms.
-- Creator can see review status and respond to change requests.
-- Only approved listings become public.
-- Creator can respond to qualified inquiries and receive relevant order/fulfillment notifications.
+- A user may receive creator capability only through the explicit operator grant process; signup or profile completion alone does not grant it.
+- Authorized creators can maintain a minimum public profile and create/edit their own listing drafts.
+- A category-specific listing form captures product identity/use case, version, supported environment, material dependencies/limitations, ownership and distribution-rights declaration, authoritative license reference, price/quote basis, documentation/demo, delivery approach, maintenance and support boundary.
+- Creators submit an immutable listing revision for review, see status and actionable change requests, and resubmit a new revision where needed.
+- A separate authorized publisher makes only the approved revision public.
+- Creators can see and respond only to inquiries currently routed to listings they are authorized to manage. Replies are attributed; creators cannot see unrelated buyer inquiries or internal operator notes.
 
 ### D. Operations workflow
-- Restricted operations access with role-based permissions.
-- Review queue to approve, reject, request changes, or suspend listings.
-- Record rights/ownership review outcome and supporting evidence references.
-- Manage buyer inquiries and manually coordinate the pilot's selected fulfillment model.
-- View order and provider status where transactions are enabled.
-- Record support, refund, dispute, abuse, and takedown cases appropriate to launch scope.
-- Audit sensitive actions and status changes.
+- Restricted, least-privilege access with distinct reviewer, publisher, support and account/capability administration duties; resource-level conflict checks apply.
+- Assigned listing review queue with request-changes, approve, reject and escalation outcomes; publication remains a separate action.
+- Record rights/ownership review outcomes and private evidence references without presenting creator declarations as independent verification.
+- Suspend/unpublish listings and apply the approved disposition to affected open inquiries.
+- Provide assigned inquiry/support intervention through a dedicated operations interface or a demonstrably controlled existing process with access checks, assignment, audit and escalation.
+- Record abuse, rights complaint, appeal and takedown cases; do not include order, refund or payment operations in this no-checkout MVP.
+- Audit privileged decisions, sensitive access and workflow transitions.
 
 ### E. Trust and security minimum
-- Server-side resource authorization and role checks.
-- Secure account recovery and session controls.
-- Ownership declaration and license information required before publication.
-- Report/takedown path and accountable operator.
-- No untrusted package execution in production or on primary developer workstations.
-- Private artifact storage and entitlement-controlled delivery only if platform-managed downloads are included.
-- Payment state based only on trusted provider confirmation, with idempotent event handling, if checkout is included.
-- Data minimization, privacy notice, retention rules, secrets management, logging redaction, and backup/recovery procedures before public launch.
+- Server-side authentication and resource-level authorization; deny by default and recheck current grants, assignment, relationship, workflow state and conflicts on each protected action.
+- Secure account recovery and session revocation controls.
+- Ownership/distribution-rights declaration and authoritative license reference required before listing publication; review is not a technical certification.
+- Report/takedown path, named accountable support owner and backup, and workable escalation before live inquiry intake.
+- Private buyer inquiry data, creator evidence and operator notes remain access-controlled; buyer contact details are not disclosed to creators by default.
+- No untrusted package execution in production or on primary developer workstations. Product file upload and platform-managed downloads are excluded from this MVP; use safe external documentation/demo links subject to link policy.
+- Data minimization, jurisdiction-appropriate privacy notice and retention rules, notification controls, secrets management, logging redaction, audit, backup/recovery and incident procedures before public launch.
 
-## 6. Explicitly deferred
+## 6. Explicitly deferred from this MVP
 
 Do not include these in the first productized MVP unless validation demonstrates a critical dependency:
+- Checkout, payment collection, orders, invoices, entitlements, managed software downloads, wallets, escrow, platform-held funds, payouts, refunds and chargeback processing.
+- Buyer/creator direct contact disclosure, guest inquiry, inquiry attachments and real-time chat.
+- Implementation-service contracting, project management, milestone tracking and service payments.
+- Multiple initial product categories beyond the selected wedge.
 - Native iOS/Android apps.
 - Real-time chat or community/social features.
 - AI product matching or code analysis.
@@ -160,13 +163,9 @@ A productized MVP is not accepted merely because individual screens exist. The s
 - Rate limits and abuse reporting exist.
 - Communication does not expose private buyer contact data beyond the approved workflow.
 
-### Purchase and delivery (only if checkout is approved)
-- Buyer sees the applicable license and commercial terms before purchase and the accepted terms are retained with the order.
-- Client redirects or client-submitted status cannot mark an order paid.
-- Forged, duplicate, delayed, and out-of-order provider events do not create duplicate orders, ledger entries, refunds, or entitlements.
-- Delivery is unavailable before the required server-confirmed payment state.
-- Refund/dispute status follows an explicit policy and affects access consistently.
-- Reconciliation can identify mismatches between provider and internal records.
+### Commerce and delivery — excluded from this MVP
+- No checkout, payment state, order, invoice, entitlement, license acceptance-at-purchase, platform-managed download or payout is implemented or implied.
+- Any later commerce release requires its own seller/merchant, jurisdiction, provider, consumer, tax, refund, dispute, entitlement and delivery decisions and acceptance tests.
 
 ### Operations and security
 - Buyer, creator, support, reviewer, finance, and admin permissions are tested for both allowed and denied actions.
@@ -177,10 +176,10 @@ A productized MVP is not accepted merely because individual screens exist. The s
 - Backup restoration and incident escalation are documented and tested before a paid public launch.
 
 ### Buyer outcome
-- A real buyer can identify a suitable solution for a qualified requirement.
-- A purchase or agreed acquisition arrangement is completed under clear terms.
-- The buyer reaches the agreed integration outcome or a documented reason why it failed.
-- Support effort, time-to-integration, costs, and buyer feedback are recorded.
+- A target buyer can discover a relevant published listing and evaluate its declared fit and license information.
+- An authenticated buyer can submit and track a product-specific inquiry.
+- The authorized creator or operations owner can respond through the controlled workflow.
+- The next step and responsibility are clear; any purchase or integration outcome is outside this productized MVP and is not claimed as completed by the platform.
 
 ## 8. Release gates
 
@@ -188,10 +187,10 @@ A productized MVP is not accepted merely because individual screens exist. The s
 |---|---|---|
 | G0 — Problem validation | Repeated concrete buyer problem, qualified requirements, evidence of current cost or spend | Continue discovery or change wedge |
 | G1 — Supply validation | Real candidate products, credible ownership/license evidence, documentation, creator availability | Do not open creator self-publishing |
-| G2 — Transaction feasibility | Compliant purchase/invoice arrangement, clear seller roles, refunds/support terms, country/provider review | Run non-custodial concierge only; no custom checkout |
+| G2 — Inquiry operating feasibility | Jurisdiction/privacy review for inquiry data and communications; clear platform role, contact-disclosure policy and support ownership | Keep intake closed; continue controlled validation without live public inquiries |
 | G3 — Trust operations | Moderation, takedown, verification language, support owner, incident escalation | Do not publish open submissions |
 | G4 — Technical readiness | Threat controls implemented and tested for included features; restore/recovery and monitoring | Do not launch affected capability |
-| G5 — Outcome validation | Paid or otherwise evidenced acquisition and successful integrations with acceptable economics | Iterate or stop before expansion |
+| G5 — Inquiry outcome validation | Qualified inquiries, useful creator responses, buyer next-step outcomes, response effort and evidence of buyer value | Iterate or stop before adding commerce or expanding the catalog |
 
 Passing a gate requires documented evidence and an accountable reviewer. A target count alone is not proof.
 
@@ -217,10 +216,11 @@ Separate actual results from targets, estimates, and expressions of interest.
 - Evidence from buyer and creator interviews.
 - Creator ownership and distribution rights.
 - Launch countries and jurisdiction-specific legal/privacy requirements.
-- Seller/merchant-of-record responsibilities.
-- Payment provider capabilities, fees, refunds, disputes, and payout eligibility.
-- Whether the first software release needs direct checkout or can continue with a concierge arrangement.
-- Whether platform-managed artifact delivery is necessary.
+- Initial operating jurisdiction and privacy/legal requirements for public inquiry intake.
+- Named support owner, backup, assignment and escalation coverage.
+- Exact buyer inquiry fields, creator-visible information and reply channel.
+- Whether creator-managed/external delivery information is sufficient for the selected category; platform-managed downloads are excluded.
+- Seller/merchant-of-record, payment provider, refunds, disputes and payout feasibility only if a later commerce release is proposed.
 - Verification scope and available reviewer capability.
 - Support capacity and incident ownership.
 
@@ -241,18 +241,18 @@ Do not confuse these milestones:
 The following is a starting proposal for product-definition review, not an approved scope:
 
 **Core first-release workflow**
-1. Public visitor discovers a small, curated set of genuinely reviewed product listings.
-2. Visitor evaluates a product detail page with creator, version, compatibility claims, license, price/quote basis, delivery, support, limitations, and accurately scoped trust information.
-3. Buyer submits a product-specific inquiry or request; no custom checkout is assumed.
-4. Creator submits a listing for review and can respond to authorized inquiries.
-5. Operations reviews rights/licensing declarations, controls publication, handles inquiries, and records moderation/support actions.
-6. Buyer and creator can follow the inquiry and agreed next steps through a controlled, auditable workflow.
+1. Public visitor discovers a small, curated set of published listings in one evidence-led category.
+2. Visitor evaluates a product detail page with creator identity, version, declared compatibility, authoritative license reference, price/quote basis where supplied, documentation/demo, delivery approach, support boundary and limitations.
+3. Buyer authenticates and submits a structured product-specific inquiry; guest inquiry is disabled.
+4. Creator submits a listing revision, receives review feedback and responds only to inquiries routed to their currently authorized listing.
+5. Operations reviews rights/license declarations, separately approves and publishes listings, handles assigned support/takedown work and records privileged actions.
+6. Buyer and creator follow the persisted inquiry and next action through a controlled, auditable, asynchronous workflow.
 
-**Conditional capabilities**
-- Buyer account and inquiry history, if anonymous inquiry plus secure follow-up is insufficient.
-- Order records, license snapshots, entitlements, and delivery access if the initial acquisition model requires them.
-- Provider-hosted checkout only after seller/merchant responsibilities, launch jurisdictions, provider eligibility, refunds, disputes, and payout flow are reviewed and approved.
-- Platform-managed artifact storage/downloads only if a real creator/buyer workflow requires them and safe storage, scanning, access control, and takedown operations are designed.
+**Explicit MVP boundary**
+- The platform ends its core workflow at an accountable inquiry and response/next-step handoff. It does not execute or represent a purchase, grant a license, collect funds, deliver software, or manage implementation.
+- Buyer contact details remain private by default; platform-mediated communication is the baseline pending explicit privacy approval.
+- No checkout, orders, entitlements, platform-managed downloads, creator payouts, guest inquiries, attachments, real-time chat, organization workspaces or implementation project management.
+- Any later commerce or delivery capability requires a separate scope and approval; it is not a hidden conditional feature in this release.
 
 **Not required merely to call the release an MVP**
 - Wallet, escrow, platform-held funds, complex payout orchestration.
@@ -264,21 +264,24 @@ The following is a starting proposal for product-definition review, not an appro
 ### Validation proportionality
 
 Before implementation authorization, seek enough evidence to establish:
-- At least one concrete buyer problem and a credible first use case.
-- A small number of real product candidates with credible ownership and license paths.
-- A feasible, clearly disclosed acquisition/fulfillment approach for the first release.
-- A reachable operational owner for listing review, support, refunds/disputes if applicable, and takedowns.
+- At least one concrete buyer problem and a credible first use case in the selected category.
+- A small number of real product candidates with credible ownership, license, documentation and creator-availability evidence.
+- A feasible inquiry and next-step handoff model that does not imply platform purchase, delivery or integration.
+- A reachable operational owner and backup for listing review, inquiry support, complaints and takedowns.
+- Team, budget and delivery constraints sufficient to compare architecture options.
 
 This is a minimum evidence bar, not a claim that these conditions are already met. The proposed 15 buyer interviews, 20 creator interviews, 10 founding creators, 20 product candidates, 3 paid purchases, and 2 integrations remain experiment targets, not mandatory MVP entry criteria.
 
 ### Immediate sequence
 
-1. Approve or revise the first-release workflow and exclusions.
-2. Reconcile that workflow against the existing mockup register; only screens needed by the selected workflow receive implementation specifications.
-3. Complete the resource/action permission matrix and state transitions for the selected workflows.
-4. Conduct architecture discovery for the selected flows: domain boundaries, data ownership, external integrations, trust boundaries, failure handling, and operational requirements.
-5. Resolve launch-market, contracting/seller, payment, privacy, and support constraints before freezing affected capabilities.
-6. Approve the MVP scope and architecture decisions explicitly before coding.
+1. Product owner reviews and approves or revises this bounded inquiry-first scope.
+2. Resolve the initial category and category-specific required/optional listing fields from credible buyer and creator evidence.
+3. Finalize the buyer inquiry fields, creator-visible data, privacy notice and platform-mediated reply model.
+4. Approve the resource/action and field-visibility authorization matrix; name the support owner and backup.
+5. Reconcile only the screens required by this scope against the mockup register and complete responsive, interaction, accessibility and error-state specifications.
+6. Complete architecture discovery using the agreed workflow and known team/budget constraints; record consequential choices as ADRs.
+7. Complete jurisdiction-specific privacy/legal review and operational controls before live inquiry intake.
+8. Authorize implementation explicitly only after the relevant product, security, architecture and operational gates pass.
 
 No application implementation, production stack selection, infrastructure procurement, or payment-provider commitment is authorized by this working direction.
 
