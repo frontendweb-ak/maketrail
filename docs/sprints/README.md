@@ -1,28 +1,19 @@
 # Sprint planning
 
-## Current phase: validation
+## Current delivery direction
 
-The first delivery cycle is a market-validation cycle, not an application engineering sprint.
+The inquiry-first MVP scope is approved. Documentation expansion is frozen unless a concrete blocker, decision, or implementation task requires a change.
 
-### Validation cycle — 30 days
+The proposed first build is the [first vertical slice — inquiry-first MVP](001-inquiry-first-vertical-slice.md). It defines the bounded end-to-end outcome, sequence, acceptance criteria and release boundary. **It is a plan, not authorization to start implementation.**
 
-**Goal:** collect enough buyer, creator, product, and transaction evidence to select a narrow initial marketplace problem.
+## Validation work
 
-Workstreams, schedule, interview prompts, metrics, and decision criteria are in [the market validation plan](../strategy/market-validation.md).
+The original market-validation cycle and its evidence templates remain available in [the market validation plan](../strategy/market-validation.md). Do not claim interviews, qualified products, transactions or integrations without recorded evidence.
 
-### Weekly review format
+## Engineering planning rules
 
-At each weekly review, record:
-- Goal and planned outcomes.
-- Completed work and links/evidence.
-- Buyer interviews and qualified requirements.
-- Creator interviews and qualified products.
-- Transactions and integration outcomes.
-- Risks, blockers, and changed assumptions.
-- Next week's priorities.
-
-Do not mark an activity complete without evidence.
-
-## Engineering sprints
-
-Engineering sprint plans will be created after the validation decision and approval of the first MVP scope. Each engineering sprint must have a goal, prioritized issues, dependencies, acceptance criteria, test expectations, and a demo/review outcome.
+- Work on develop; do not start application implementation until explicitly authorized.
+- Each approved engineering task must have a concrete outcome, dependencies, acceptance criteria and test expectations.
+- Implement only the approved inquiry-first slice; do not pull deferred commerce, dashboards, team workspaces or other mockup concepts into scope.
+- Reuse existing product, feature, architecture and design documents rather than duplicating them.
+- Record actual completed work and validation evidence; never infer completion from a plan.
