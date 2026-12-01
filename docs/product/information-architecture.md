@@ -1,8 +1,8 @@
 # Maketrail information architecture
 
-**Status:** Proposed information architecture — validate before screen design or route implementation  
-**Version:** 0.1  
-**Last updated:** 2026-11-24
+**Status:** Proposed information architecture — inquiry-first screen cut reconciled; not approved or frozen  
+**Version:** 0.2  
+**Last updated:** 2026-12-01
 
 ## 1. Purpose
 
@@ -182,19 +182,53 @@ Start with a narrow validated taxonomy. Do not create empty category pages or fi
 
 Responsive design does not imply a native mobile app is required.
 
-## 10. Conditional MVP route cut
+## 10. Inquiry-first MVP candidate route cut
 
-If the productized MVP is approved, the likely smallest route set is:
+The following is the current smallest coherent route candidate based on the inquiry-first workflow and approved D-01–D-14 product policies. It remains a proposal; the MVP scope and this information architecture are not approved or frozen.
 
-**Public:** home, catalog, product detail, creator profile only if it improves buyer confidence, and required help/legal pages.
+**Public**
+- `/` — marketplace entry, if it is the primary public entry point.
+- `/products` — curated published catalog; search/filter breadth only where the data supports it.
+- `/products/{slug}` — product evaluation and inquiry entry.
+- `/creators/{slug}` — conditional; only if a public creator profile materially improves buyer evaluation for the selected category.
+- `/help` and applicable `/legal/*` — launch-required help and policy content.
 
-**Buyer:** sign-in/recovery as needed, product-specific inquiry and status, order detail only if a platform-supported transaction is included.
+**Identity**
+- `/sign-in` and `/recover` — required for authenticated inquiry history and creator access. Guest inquiry remains disabled unless separately approved.
 
-**Creator:** profile setup, product list/draft editor/submission status, and inquiry response only if inquiry is included.
+**Buyer**
+- Product-context inquiry creation, which may be an inline page/step rather than a separate route.
+- `/buyer/inquiries` and `/buyer/inquiries/{id}` — private buyer-owned inquiry list/detail.
+- Do not add a buyer overview/dashboard; after sign-in, return the person to the requested resource or task.
 
-**Operations:** listing review queue/detail and restricted case/support access required by the actual operating model.
+**Creator**
+- `/studio/products` — creator-owned listing and draft status.
+- `/studio/products/new` and `/studio/products/{id}/edit` — guided listing editor.
+- `/studio/submissions/{id}` — submission outcome and requested changes; may be integrated into product detail if the task remains clear.
+- `/studio/inquiries` and `/studio/inquiries/{id}` — routed inquiry response.
+- Minimum public creator identity is collected as part of creator enablement/listing setup; a separate profile-management route is not assumed.
 
-Do not build overview dashboards, saved collections, creator analytics, payout screens, enterprise workspaces, or complex settings unless the validated workflow needs them.
+**Operations**
+- `/ops/listings` and `/ops/listings/{id}` — assigned listing review and decision evidence.
+- Inquiry/support case handling must exist operationally before live intake. A dedicated `/ops/support/{id}` UI is conditional; a controlled existing case process may be used only if ownership, assignment, authorization, audit, escalation and coverage are adequate.
+
+**Explicitly outside this route cut:** buyer overview, orders, order detail, product library/entitlements, implementation project management, buyer support portal, creator overview, creator orders, services workspace, earnings/payouts, verification dashboard, analytics, team/organization administration, and broad settings dashboards. These require separately validated workflows and approvals.
+
+### 10.1 Existing mockup reuse and design gaps
+
+Approved desktop visuals that map to core tasks:
+- `MT-MKT-001` — public marketplace entry.
+- `MT-PDP-001` — product detail.
+- `MT-CRT-001` — creator listing creation concept.
+- `MT-CRT-PROD-001` — creator product list.
+- `MT-CRT-SUB-001` — creator submission status/feedback.
+- `MT-CRT-INQ-001` — creator inquiry list/detail.
+- `MT-OPS-001` — operations listing review.
+
+No confirmed approved visual currently covers sign-in/recovery, buyer inquiry creation, buyer inquiry detail, or a dedicated operations support case. The buyer inquiry mockup `MT-BUY-INQ-001` has conflicting status in the mockup register (individual entry says approved; summary table says pending); do not treat it as approved until reconciled. `MT-CRT-PROFILE-001` remains pending and is not required as a separate page in this route cut.
+
+The other approved mockups are not promoted into scope merely because they are frozen. In particular, buyer/creator order, implementation, earnings, analytics, verification, team and dashboard concepts are deferred.
+
 
 ## 11. Open questions
 
@@ -227,3 +261,8 @@ Design each page around a user task and acceptance criteria. Do not design every
 - [Architecture strategy](../architecture/architecture-strategy.md)
 - [Domain model](../architecture/domain-model.md)
 - [Design system](../design-system/README.md)
+
+
+## 14. Screen-cut reconciliation — 2026-12-01
+
+The route candidate and mockup mapping are aligned with [the inquiry-first screen specification](mvp-screen-specifications.md). The route cut is a product proposal, not a final sitemap, route contract, MVP approval, or implementation authorization. Approved mockups remain frozen only for their recorded desktop visual scope; this reconciliation does not alter their approval states.
