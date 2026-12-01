@@ -1,6 +1,6 @@
 # COMMS-003 — Buyer-to-creator product inquiry
 
-**Status:** Draft feature specification — proposed, not approved for implementation  
+**Status:** Draft feature specification — core D-02/D-03 inquiry lifecycle approved; remaining requirements not approved for implementation  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
@@ -356,7 +356,7 @@ Audit records include actor/system, target inquiry/message, action, timestamp, o
 | Guest inquiry | Excluded; authenticated buyer only | Product/privacy |
 | Contact disclosure | Platform-mediated; private by default | Product/privacy/legal |
 | Creator recipient model | Listing owner/authorized creator resolved server-side | Creator publishing and ownership model |
-| Creator decline/closure | Explicit decline closes with a buyer-visible reason, actor and audit; no silent closure | Product/operations |
+| Creator decline/closure | **Approved:** explicit decline closes with a buyer-visible safe reason, actor and audit; no silent closure | Resolved by decision 0002 |
 | Inquiry form fields | Short message plus optional use-case/stack/timeline context | Initial category and buyer evidence |
 | Budget field | Optional only if proven useful | Buyer validation/privacy |
 | Attachments | Excluded initially | Demonstrated need and secure storage design |
@@ -385,7 +385,7 @@ Before release:
 
 ## 20. Approval boundary
 
-This is a proposed feature specification, not an approved implementation task. It does not authorize guest inquiries, real-time chat, attachments, direct contact disclosure, a notification provider, AI analysis, checkout, payment, quotes, orders, service agreements, a physical schema, or deployment. Product, privacy/legal, security, and operations owners must approve identity, contact, retention, moderation, support, and notification policies before engineering begins.
+This remains a draft feature specification, not an approved implementation task. D-02 and D-03 lifecycle semantics are approved in decision 0002; remaining product, privacy/legal, security and operations requirements are still gated. It does not authorize guest inquiries, real-time chat, attachments, direct contact disclosure, a notification provider, AI analysis, checkout, payment, quotes, orders, service agreements, a physical schema, or deployment. Product, privacy/legal, security, and operations owners must approve identity, contact, retention, moderation, support, and notification policies before engineering begins.
 
 ## Related documents
 
