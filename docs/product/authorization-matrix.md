@@ -1,6 +1,6 @@
 # MVP authorization and action matrix
 
-**Status:** Working proposal — D-01–D-03 workflow semantics approved; authorization matrix not yet approved or frozen  
+**Status:** Working proposal — D-01–D-14 product policies approved; detailed authorization matrix not approved or frozen  
 **Version:** 0.1  
 **Last updated:** 2026-11-26  
 **Scope:** Inquiry-first productized MVP; commerce and organization permissions are excluded unless separately approved.
@@ -14,11 +14,11 @@ This document translates the proposed workflows in [User journeys](user-journeys
 3. Public access applies only to the currently published listing revision and explicitly public creator fields.
 4. Buyers see only inquiries they submitted and responses intended for them.
 5. Creators see only their own profile/listings and inquiries explicitly routed to their products.
-6. Review, support, and platform administration are distinct duties. Support access does not imply publication authority.
-7. No creator may approve, independently verify, or moderate their own listing.
+6. Review, support, and platform administration are distinct duties. Multiple explicit staff capabilities may coexist, but resource-level conflicts apply; support is assigned-case only and does not imply publication authority.
+7. No person may review, approve, independently verify or publish a listing they own, authored or materially contributed to; declared conflicts also disqualify.
 8. Every privileged decision and sensitive access records actor, timestamp, target, action, reason where applicable, and outcome.
 9. Client-supplied IDs, role names, status values, or organization claims are never trusted without server-side checks.
-10. Guest inquiry, organization workspaces, checkout, order, payout, and entitlement permissions are not part of this baseline.
+10. Guest inquiry, organization workspaces, checkout, order, payout, and entitlement permissions are not part of this baseline; guest inquiry remains an unresolved product decision, not an approved capability.
 
 ## 2. Actors
 
@@ -28,7 +28,7 @@ This document translates the proposed workflows in [User journeys](user-journeys
 | Buyer | Authenticated user who submitted an inquiry | Own inquiries and buyer-visible responses |
 | Creator | User authorized for a creator profile/listing | Own creator resources and inquiries routed to those listings |
 | Listing reviewer | Explicitly assigned reviewer permission | Assigned listing submissions, rights evidence, review decisions |
-| Support operator | Explicitly assigned support permission | Assigned inquiries/support cases and minimum context needed to resolve them |
+| Support operator | Explicitly granted and case-assigned support permission | Assigned cases only; minimum context; no automatic access to all inquiries |
 | Platform administrator | Restricted platform-level operator | Account/role administration and emergency controls; not routine content reviewer by default |
 
 A person may hold more than one role, but conflicting duties must be blocked for the same resource. In particular, a creator cannot review their own listing.
@@ -71,8 +71,8 @@ This table follows the approved product workflow semantics in [decision 0002](..
 | In review → Approved | Assigned reviewer | Decision bound to exact immutable revision; approval does not publish |
 | Approved → Published | Actor with explicit publishing permission | Recheck approved revision, current listing state and suspension restrictions; record publisher and audit |
 | Published → New draft revision | Listing creator | Existing public revision remains unchanged until new revision is reviewed and published |
-| Published → Suspended / Unpublished | Authorized moderation/publishing operator | Scope, reason, effective time, inquiry disposition and audit; public reads fail closed |
-| Suspended → Approved / Published | Authorized reviewer then publishing actor | Restriction resolved; required fresh review; publication is a separate action |
+| Published → Suspended / Unpublished | Authorized moderation/publishing operator | Scope, reason, effective time, risk-based inquiry disposition and audit; public reads/new inquiries fail closed |
+| Suspended → Approved / Published | Authorized reviewer then publishing actor | Restriction resolved; required fresh review; publication is separate. Restore only after authorized decision; material changes require fresh review |
 | Any eligible creator-owned draft/submission → Withdrawn | Listing creator, subject to policy | Preserve review/audit history; cannot withdraw a published record to erase history |
 
 Approval means the exact revision passed the defined publication review. It does not mean the software was executed, security-certified, independently compatibility-tested, or guaranteed production-safe.
@@ -132,7 +132,7 @@ At minimum, record:
 - Role grant/revocation and emergency administrative action.
 - Failed authorization attempts for sensitive resources at a rate suitable for security monitoring.
 
-Audit records should be append-only to ordinary application roles. Define retention and access policy before launch; do not store message bodies, credentials, or unnecessary personal data in audit metadata.
+Audit records should be append-only to ordinary application roles. Retention is defined by record class, purpose and jurisdiction; apply legal holds and derived-copy/backup expiry. Do not store message bodies, credentials, or unnecessary personal data in audit metadata.
 
 ## 8. Required authorization test cases
 
@@ -155,11 +155,11 @@ Audit records should be append-only to ordinary application roles. Define retent
 |---|---|---|
 | Buyer inquiry identity | Require authenticated account for private inquiry history; evaluate verified-email guest inquiry separately | Product/privacy |
 | Contact disclosure | Keep buyer contact private; use controlled communication first | Product/privacy |
-| Reviewer/support separation | Separate permissions, even if one small team member holds both roles | Product/operations |
-| Creator onboarding | Creator profile and listing ownership relationship must be explicit; studio/team access deferred | Product |
+| Reviewer/support separation | D-07 approved: multiple grants allowed with resource-level conflicts; support assigned-case only | Security/operations |
+| Creator onboarding | D-05 approved: explicit operator grant after lightweight eligibility checks; exact operating procedure remains | Product/operations |
 | Review conflict handling | No self-review; define assignment and escalation | Operations/security |
 | Admin override | Exceptional, reasoned, audited, and reviewable | Security/operations |
-| Retention and deletion | Define by record type and applicable law | Legal/privacy |
+| Retention and deletion | D-09 approved: record-class schedule, documented purpose, legal hold and derived-copy/backup deletion; actual periods require jurisdiction review | Legal/privacy |
 | Appeals | Define creator appeal path for rejection/suspension | Operations |
 
 ## 10. Handoff
@@ -180,3 +180,19 @@ It does not approve checkout, orders, entitlements, payouts, organizations, or i
 - [Conceptual domain model](../architecture/domain-model.md)
 - [Security baseline](../architecture/security.md)
 - [Threat model](../architecture/threat-model.md)
+
+## 11. Approved policy alignment — D-04–D-10, D-13 and D-14
+
+This matrix must implement the approved policies in [decision 0003](../decisions/0003-trust-operations-and-access-control.md) and [decision 0004](../decisions/0004-mvp-launch-and-operating-policy.md):
+
+- **D-04 suspension:** public listing access and new inquiry creation are denied immediately. Rights/legal/safety/security/creator-access cases route open inquiries to assigned support. Temporary non-risk unavailability may remain with the currently authorized creator; ambiguous cases default to support.
+- **D-05 creator grant:** explicit operator grant after lightweight eligibility checks; no self-grant via signup/profile.
+- **D-06 creator change:** former creator access revoked; open inquiries to support; successor access only after explicit audited scoped reassignment, relationship verification and privacy review. No automatic historical access.
+- **D-07 staff conflicts:** multiple capabilities may coexist, but conflict checks are resource-specific. No review/publication of own or materially contributed listings. Support is assigned-case only; emergency admin access is exceptional, reasoned, audited and reviewable.
+- **D-08 notifications:** minimal asynchronous delivery hints; email candidate only; no provider/guarantee. Notification links require authentication and current authorization; payloads exclude message bodies/private contact/sensitive moderation detail.
+- **D-09 retention:** record-class and purpose-specific schedules, legal holds, deletion/anonymization and backup/derived-copy expiry. Actual periods require jurisdiction-specific review.
+- **D-10 profile:** only explicit minimal public fields; private contact, account/security data, application evidence and internal trust notes remain hidden.
+- **D-13 jurisdiction:** no assumption of global availability; jurisdiction and operating model must be reviewed before live public inquiry intake or transactions.
+- **D-14 support:** named accountable owner, backup, assignment and escalation required before live inquiry intake; no unsupported SLA.
+
+The action/resource and field-level tables above remain a working matrix and require detailed security/operations review. These policy approvals do not constitute authorization-matrix freeze or implementation approval.
