@@ -227,6 +227,7 @@ The following policy decisions are approved in [decision 0003](../decisions/0003
 - Staff capabilities may coexist, but resource-level conflicts prohibit review/publication of a listing a person owns, authored or materially contributed to. Support is assigned-case only; exceptional administrator access is purpose-bound, audited and reviewable.
 - Former creator access is revoked immediately on subsequent server authorization checks. Open inquiries move to assigned support; successor access requires explicit, audited, scoped reassignment and privacy review. No automatic inheritance.
 - Public creator profile data is explicitly classified and minimal. Creator capability or profile review is not a “verified creator” claim.
-- Retention is defined by record class and purpose with jurisdiction-specific legal review, legal-hold handling and deletion of derived copies/backups. No retention period is selected here.\n- Buyer inquiry requires an authenticated account; creators see the buyer-chosen in-platform display name or neutral “Buyer” fallback, never legal identity/contact details by default.
+- Retention is defined by record class and purpose with jurisdiction-specific legal review, legal-hold handling and deletion of derived copies/backups. No retention period is selected here.
+- Buyer inquiry requires an authenticated account; creators see the buyer-chosen in-platform display name or neutral “Buyer” fallback, never legal identity/contact details by default.
 
 These are approved product policies, not a completed staff operating procedure, privacy assessment, retention schedule, or implementation authorization.
