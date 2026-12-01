@@ -1,6 +1,6 @@
 # Maketrail architecture readiness assessment
 
-**Status:** Working assessment — not an architecture approval  
+**Status:** Working assessment — product policy decisions D-01–D-14 approved; not an architecture approval  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Working branch:** `develop`  
@@ -28,15 +28,15 @@ This assessment is an index and readiness control, not a replacement for the lin
 |---|---|---|---|
 | Product vision and target users | [Vision](../product/vision.md), [PRD](../product/prd.md), [personas](../product/personas.md) | Documented hypotheses; not validated | Yes — launch workflow must be grounded |
 | Market demand and supply | [Market validation plan](../strategy/market-validation.md) | Experiment proposed; no results are recorded in the plan | Yes |
-| MVP workflow and boundaries | [MVP scope](../product/mvp-scope.md), [user journeys](../product/user-journeys.md) | Conditional proposal; not approved | Yes |
+| MVP workflow and boundaries | [MVP scope](../product/mvp-scope.md), [user journeys](../product/user-journeys.md), [decision log](../decisions/README.md) | D-01–D-14 product policies approved; end-to-end MVP scope and screen set still not approved | Yes |
 | Commerce and legal operating model | [Business model](../strategy/business-model.md), [transaction lifecycle](../product/transaction-lifecycle.md) | Commercial and payment assumptions unresolved | Yes |
 | Launch jurisdictions | [MVP scope — unresolved decisions](../product/mvp-scope.md) | Countries and applicable obligations not selected | Yes |
 | Domain concepts and invariants | [Domain model](domain-model.md) | Conceptual concepts, record ownership, inquiry-first data flows, candidate consistency boundaries and transaction guidance documented; still proposed and unvalidated | No for discovery; yes for schema freeze |
-| Identity, organization and authorization | [Organization/access model](tenancy-model.md), [security baseline](security.md), [MVP authorization matrix](../product/authorization-matrix.md), [cross-feature contract review](feature-contract-review.md) | Working resource/action matrix and four feature drafts exist; cross-feature state/permission conflicts remain unresolved | Yes before detailed access design |
+| Identity, organization and authorization | [Organization/access model](tenancy-model.md), [security baseline](security.md), [MVP authorization matrix](../product/authorization-matrix.md), [cross-feature contract review](feature-contract-review.md) | D-01–D-07 product policy semantics approved; source feature drafts, field-level permissions and operational controls still require reconciliation and review | Yes before detailed access design |
 | Logical architecture | [Architecture strategy](architecture-strategy.md), [system design](system-design.md) | Reversible direction proposed; no stack or deployment selected | No for discovery; yes for architecture freeze |
 | Threats and operational risks | [Threat model](threat-model.md), [workflow consistency review](workflow-consistency-review.md), [risk register](risk-register.md) | Initial threat model plus 16 inquiry-first failure scenarios and expected correctness properties; desk-based only, not implementation-tested | Yes before public launch; material threats before design freeze |
 | Design system and screen behavior | [Foundations](../design-system/foundations.md), [mockup register](../design-system/mockup-register.md) | Visual concepts in progress; responsive and interaction specifications incomplete | No for domain discovery; yes for implementation readiness |
-| Team, budget and operating constraints | Not yet captured in one approved source | Unknown | Yes for stack, hosting and delivery decisions |
+| Team, budget and operating constraints | Not yet captured in one approved source | Unknown; support owner and operating capacity not assigned | Yes for stack, hosting and delivery decisions |
 
 **Interpretation:** “Blocks architecture freeze” does not mean all discovery must stop. It means the team must not convert an assumption into an irreversible technical commitment.
 
@@ -47,15 +47,15 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 | ID | Required decision or evidence | Current state | Required output | Gate |
 |---|---|---|---|---|
 | AR-01 | Confirm the repeated buyer problem and initial buyer segment | Hypothesis | Evidence-backed problem statement with real examples and alternatives used | Product gate |
-| AR-02 | Select the first product category/wedge | Candidate categories only | One narrow launch wedge supported by buyer demand and credible supply | Product gate |
+| AR-02 | Select the first product category/wedge | Policy D-11 approved; category not selected | One narrow launch wedge supported by buyer demand and credible supply | Product gate |
 | AR-03 | Confirm creator supply and product legitimacy | No validated supply results recorded here | Qualified candidate set with ownership, license, documentation and creator availability evidence | Product gate |
-| AR-04 | Define the first end-to-end buyer outcome | Journey and MVP proposal exist | Approved workflow, including evaluation, rights acquisition, delivery and integration outcome | Product gate |
-| AR-05 | Select launch countries and participant jurisdictions | Unresolved | Launch corridor and jurisdiction matrix reviewed by qualified counsel | Commerce gate |
+| AR-04 | Define the first end-to-end buyer outcome | D-01–D-14 policy decisions approved; productized MVP workflow remains unapproved | Approved workflow, including evaluation, rights acquisition, delivery and integration outcome | Product gate |
+| AR-05 | Select launch countries and participant jurisdictions | Policy D-13 approved; actual corridor unresolved | Launch corridor and jurisdiction matrix reviewed by qualified counsel | Commerce gate |
 | AR-06 | Define seller, platform and merchant responsibilities | Unresolved | Written operating model covering contracting party, invoicing, tax responsibilities, refunds and disputes | Commerce gate |
 | AR-07 | Validate collection and payout feasibility | Provider and flow unselected | Provider capability review, supported countries/currencies, fees, onboarding, payout, refund and dispute flow | Commerce gate |
 | AR-08 | Approve product license and service agreement boundaries | Principles documented; terms unresolved | Commercial terms model distinguishing software license, implementation service and support | Commerce gate |
 | AR-09 | Approve the conditional productized MVP | Proposal only | Prioritized scope, exclusions, measurable acceptance criteria and named decision owner | Scope gate |
-| AR-10 | Approve resource authorization and role matrix | Working matrix exists; cross-feature reconciliation identifies unresolved transitions and field-level policy | Approved action/resource matrix aligned with listing, inquiry and support lifecycles | Security/design gate |
+| AR-10 | Approve resource authorization and role matrix | Core policy decisions D-01–D-07 approved; detailed matrix and field-level enforcement contract remain draft | Approved action/resource matrix aligned with listing, inquiry and support lifecycles | Security/design gate |
 | AR-11 | Confirm team and delivery constraints | Unknown | Team skills/capacity, operating budget, launch timeline, support coverage and risk tolerance | Technical gate |
 | AR-12 | Select technology and deployment approach | Options only | Comparative ADRs based on approved workflow, team capability, cost, security and operational burden | Architecture gate |
 | AR-13 | Define service-level and recovery requirements | No usage profile or launch commitment | Initial availability, recovery, backup, monitoring and incident objectives appropriate to launch | Architecture/launch gate |
@@ -66,7 +66,7 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 These activities are useful before every business decision is settled, provided they remain exploratory and reversible:
 
 1. **Domain walkthrough:** the inquiry-first creator submission, review/publication, buyer inquiry, messaging, suspension and access-revocation paths are now mapped in the [domain model](domain-model.md). The future purchase/payment/entitlement/delivery path remains conceptual and is not an MVP workflow. Validate the mapped boundaries and resolve the remaining state/authorization decisions before schema design.
-2. **Failure-mode review:** 16 race, retry, revocation, audit, notification and stale-projection scenarios are recorded in the [workflow consistency review](workflow-consistency-review.md). Product/operations/security must resolve its open transition and policy decisions before engineering derives implementation controls.
+2. **Failure-mode review:** 16 race, retry, revocation, audit, notification and stale-projection scenarios are recorded in the [workflow consistency review](workflow-consistency-review.md). Product policies D-01–D-14 are approved; operations/security must translate them into reviewed implementation controls and tests.
 3. **Trust-boundary mapping:** identify sensitive data, untrusted uploads, privileged operations, external payment events and resource ownership using the existing threat model.
 4. **Architecture option comparison:** compare a modular monolith with credible alternatives against the actual team and workflow once those constraints are known. Do not assume microservices or a specific framework.
 5. **Technology evaluation criteria:** define criteria before scoring vendors or frameworks: team familiarity, security support, deployment/rollback, observability, data integrity, regional support, cost and exit/portability.
@@ -110,7 +110,7 @@ Passing this checklist authorizes an architecture review, not automatically an i
 - The product owner must be assigned before scope and market gates can be approved.
 - Legal/compliance review must be performed by appropriately qualified professionals for the selected launch jurisdictions; this document is not legal advice.
 - Technical decisions must identify an accountable reviewer and link to an ADR.
-- A gate changes to **Passed** only when its evidence is linked and reviewed. Interview targets, mockups, diagrams or proposed provider lists are not proof by themselves.
+- Product policy approval is not the same as a readiness gate passing. A gate changes to **Passed** only when its evidence is linked and reviewed. Interview targets, mockups, diagrams or proposed provider lists are not proof by themselves.
 - Record the date, evidence, reviewer and decision. If evidence changes, reopen the affected gate rather than silently rewriting history.
 - This assessment must remain an index and readiness control. Detailed requirements, validation notes, threat scenarios, screen mappings and technical decisions stay in their existing source documents.
 
