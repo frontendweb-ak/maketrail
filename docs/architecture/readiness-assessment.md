@@ -31,7 +31,7 @@ This assessment is an index and readiness control, not a replacement for the lin
 | MVP workflow and boundaries | [MVP scope](../product/mvp-scope.md), [user journeys](../product/user-journeys.md) | Conditional proposal; not approved | Yes |
 | Commerce and legal operating model | [Business model](../strategy/business-model.md), [transaction lifecycle](../product/transaction-lifecycle.md) | Commercial and payment assumptions unresolved | Yes |
 | Launch jurisdictions | [MVP scope — unresolved decisions](../product/mvp-scope.md) | Countries and applicable obligations not selected | Yes |
-| Domain concepts and invariants | [Domain model](domain-model.md) | Conceptual model exists; physical schema intentionally deferred | No for discovery; yes for schema freeze |
+| Domain concepts and invariants | [Domain model](domain-model.md) | Conceptual concepts, record ownership, inquiry-first data flows, candidate consistency boundaries and transaction guidance documented; still proposed and unvalidated | No for discovery; yes for schema freeze |
 | Identity, organization and authorization | [Organization/access model](tenancy-model.md), [security baseline](security.md), [MVP authorization matrix](../product/authorization-matrix.md), [cross-feature contract review](feature-contract-review.md) | Working resource/action matrix and four feature drafts exist; cross-feature state/permission conflicts remain unresolved | Yes before detailed access design |
 | Logical architecture | [Architecture strategy](architecture-strategy.md), [system design](system-design.md) | Reversible direction proposed; no stack or deployment selected | No for discovery; yes for architecture freeze |
 | Threats and operational risks | [Threat model](threat-model.md), [risk register](risk-register.md) | Initial qualitative drafts; not validated assessments | Yes before public launch; material threats before design freeze |
@@ -65,7 +65,7 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 
 These activities are useful before every business decision is settled, provided they remain exploratory and reversible:
 
-1. **Domain walkthrough:** trace one hypothetical product purchase from creator submission through buyer evaluation, rights acquisition, payment confirmation, entitlement and delivery. Mark every unresolved business rule rather than inventing one.
+1. **Domain walkthrough:** the inquiry-first creator submission, review/publication, buyer inquiry, messaging, suspension and access-revocation paths are now mapped in the [domain model](domain-model.md). The future purchase/payment/entitlement/delivery path remains conceptual and is not an MVP workflow. Validate the mapped boundaries and resolve the remaining state/authorization decisions before schema design.
 2. **Trust-boundary mapping:** identify sensitive data, untrusted uploads, privileged operations, external payment events and resource ownership using the existing threat model.
 3. **Architecture option comparison:** compare a modular monolith with credible alternatives against the actual team and workflow once those constraints are known. Do not assume microservices or a specific framework.
 4. **Technology evaluation criteria:** define criteria before scoring vendors or frameworks: team familiarity, security support, deployment/rollback, observability, data integrity, regional support, cost and exit/portability.
