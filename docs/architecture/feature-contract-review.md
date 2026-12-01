@@ -9,7 +9,7 @@ This is a reconciliation control, not a new feature specification or implementat
 
 ## 1. Review outcome
 
-The four feature drafts describe a coherent inquiry-first direction. This review now provides a shared proposed transition contract, and the creator publishing, buyer inquiry, authorization matrix and user journey drafts have been aligned to it. They are still not approved or implementation-ready: product, operations, privacy and security decisions remain open.
+The feature drafts now share a proposed transition contract across creator publishing, buyer inquiry, authorization and user journeys. This reduces document-level conflicts but does not constitute approval or implementation readiness. Product, operations, privacy and security decisions remain open.
 
 **No architecture freeze or implementation authorization is implied.** Recommendations below require approval. Do not implement conflicting interpretations until resolved.
 
