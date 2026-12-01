@@ -1,6 +1,6 @@
 # Cross-feature contract review
 
-**Status:** Review completed; D-01–D-07 approved by product owner; D-08–D-14 remain proposed  
+**Status:** Review completed; D-01–D-14 approved by product owner; implementation-readiness gates remain  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Scope:** Identity/access, public catalog, creator publishing/review, buyer-creator inquiry, and their shared product/architecture documents
@@ -9,7 +9,7 @@ This is a reconciliation control, not a new feature specification or implementat
 
 ## 1. Review outcome
 
-The feature drafts share a transition contract across creator publishing, buyer inquiry, authorization and user journeys. Product owner approval has resolved D-01–D-07 at product-policy level. Operational, security and privacy/legal control follow-through remains open; D-08–D-14 remain proposed. This does not constitute implementation readiness.
+The feature drafts share a transition contract across creator publishing, buyer inquiry, authorization and user journeys. Product owner approval has resolved D-01–D-14 at product-policy level. Operational, security, privacy/legal, jurisdiction-specific and evidence-dependent follow-through remains open. This does not constitute implementation readiness.
 
 **No architecture freeze or implementation authorization is implied.** Recommendations below require approval. Do not implement conflicting interpretations until resolved.
 
@@ -143,7 +143,7 @@ Rules:
 - Creator response without a question moves to Awaiting buyer.
 - Creator decline closes with an explicit reason; support may review/reopen under policy.
 - Support may reopen Closed to Needs operator review; Withdrawn is terminal for ordinary support flow.
-- The transition graph and labels have been propagated to the feature drafts and authorization matrix as a proposed shared contract; they still require explicit approval before API/state implementation.
+- The transition graph and labels are approved product semantics; API/state implementation still requires a separate implementation authorization.
 
 ## 6. Architecture implications — discovery only
 
@@ -164,21 +164,21 @@ Do not derive a physical schema, API endpoints, event broker, database, framewor
 | D-01 | Approval vs publication | Separate reviewer approval and publishing permission | Creator publishing |
 | D-02 | Canonical inquiry states | State represents next responsible actor | Inquiry UI/API/tests |
 | D-03 | Creator decline | Close with explicit reason and audit | Inquiry |
-| D-04 | Suspension disposition | Support review for sensitive suspensions; preserve history | Listing + inquiry |
-| D-05 | Creator capability grant | Explicit controlled grant; define lightweight eligibility | Identity + creator |
-| D-06 | Historical inquiry access after creator change | No automatic transfer; support queue then explicit reassignment | Inquiry + authorization |
-| D-07 | Multi-role staff conflicts | Multiple grants allowed; per-resource conflicts denied | Identity + operations |
-| D-08 | Notification policy | Minimal email candidate; provider/legal policy deferred | Notifications |
-| D-09 | Retention/deletion | Record-type schedule and legal-hold rules | All private data |
-| D-10 | Minimum public creator profile | Define required fields and disclosure | Creator + catalog |
-| D-11 | Initial category/required fields | Select from evidence; avoid generic mandatory fields | Catalog + creator |
-| D-12 | License presentation/terms | Legal review of summary and authoritative terms | Public catalog |
-| D-13 | Launch jurisdictions/operating model | Review seller/platform roles and data processing | Launch/commerce |
-| D-14 | Support ownership/expectations | Assign accountable operator and realistic response model | Inquiry/operations |
+| D-04 | Suspension disposition | **Approved by product owner — 2026-12-01**; operational/security procedure remains to be completed. | Listing + inquiry |
+| D-05 | Creator capability grant | **Approved by product owner — 2026-12-01**; operational eligibility procedure remains to be completed. | Identity + creator |
+| D-06 | Historical inquiry access after creator change | **Approved by product owner — 2026-12-01**; privacy/legal review remains a production gate. | Inquiry + authorization |
+| D-07 | Multi-role staff conflicts | **Approved by product owner — 2026-12-01**; security/operations control design remains to be completed. | Identity + operations |
+| D-08 | Notification policy | **Approved by product owner — 2026-12-01**; privacy/legal and operations follow-through remains. | Notifications |
+| D-09 | Retention/deletion | **Approved by product owner — 2026-12-01**; actual schedules require jurisdiction-specific review. | All private data |
+| D-10 | Minimum public creator profile | **Approved by product owner — 2026-12-01**; final field disclosure requires privacy review. | Creator + catalog |
+| D-11 | Initial category/required fields | **Approved by product owner — 2026-12-01**; category selection still requires evidence. | Catalog + creator |
+| D-12 | License presentation/terms | **Approved by product owner — 2026-12-01**; legal review remains a launch gate. | Public catalog |
+| D-13 | Launch jurisdictions/operating model | **Approved by product owner — 2026-12-01**; jurisdiction-specific operating model is not yet determined. | Launch/commerce |
+| D-14 | Support ownership/expectations | **Approved by product owner — 2026-12-01**; named owner and operating procedure remain to be assigned. | Inquiry/operations |
 
 ## 7.1 Decision disposition and approval path
 
-The recommendations below classify remaining decisions so reversible product behavior is not blocked by unrelated legal or operational questions. D-01–D-03 are accepted product decisions; D-04–D-14 remain proposed until their named owners approve them. This section does not authorize implementation.
+The recommendations below classify remaining decisions so reversible product behavior is not blocked by unrelated legal or operational questions. D-01–D-14 are accepted product-policy decisions; named control owners must still complete their operational, security, privacy/legal and business responsibilities. This section does not authorize implementation.
 
 | Decision | Recommended disposition | Approval needed from | Gate |
 |---|---|---|---|
