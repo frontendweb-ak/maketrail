@@ -87,14 +87,9 @@ The MVP scope is already approved. Do not hold the project in product-definition
 
 **Not a prerequisite for the first build:** full commerce design, multi-jurisdiction payments, exhaustive future-state workflow contracts, detailed support staffing for capabilities not in MVP, or a complete specification of every failure scenario. Keep the existing analysis as reference; turn relevant scenarios into tests when implementing the affected feature.
 
-### Must resolve for MVP scope and feature-contract approval (historical checklist; scope itself is approved)
+### Product-scope status
 
-1. **Initial category and listing contract:** select one evidence-led category and publish its required/optional field matrix. The category is not chosen by D-11 itself.
-2. **Buyer inquiry and privacy contract:** confirm the authenticated buyer fields, what the routed creator can see, whether replies stay platform-mediated, and the privacy notice. Guest inquiry remains disabled unless separately approved.
-3. **Resource and field authorization:** finish the detailed action/resource matrix, field visibility, assignment checks, conflicts, and privileged audit access. D-04–D-07 policy semantics are already approved.
-4. **Support operating model:** the proposed queue, case lifecycle, triage, access, escalation and appeal/takedown process is documented in [the support operating model](../operations/support-operating-model.md). Name the accountable owner and backup, assign escalation contacts, and demonstrate actual coverage before live intake. D-14 policy direction is already approved.
-5. **First-release workflow and screen cut:** approve the inquiry-first workflow and only the screens that support it. Pending mockups stay pending; do not implement quote/order elements from out-of-scope visuals.
-6. **Minimum evidence and decision ownership:** record a concrete buyer problem and a small credible product supply set with rights/license and fulfillment paths; assign the product decision owner.
+The inquiry-first MVP scope is approved. Do not treat the former scope-approval checklist as open work. Remaining product and operational items are now classified by the milestone they actually gate in **Section 4's lean delivery reset** and the readiness register above.
 
 ### Can wait if the MVP explicitly excludes commerce
 
