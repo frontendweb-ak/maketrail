@@ -1,7 +1,7 @@
 # Inquiry-first MVP screen specification
 
-**Status:** Working specification — proposed, not approved or frozen  
-**Version:** 0.1  
+**Status:** Screen-scope reconciliation — proposed, not approved or frozen  
+**Version:** 0.2  
 **Last updated:** 2026-12-01  
 **Scope basis:** [MVP scope](mvp-scope.md), [end-to-end workflows](user-journeys.md), [authorization matrix](authorization-matrix.md), and [information architecture](information-architecture.md)
 
@@ -15,27 +15,47 @@ Not included by implication: checkout, orders, payment collection, entitlements,
 
 A product inquiry is not an order. Listing approval is not code verification. Creator-declared compatibility is not independently tested compatibility.
 
-## 2. Screen inventory and release disposition
+## 2. Reconciled screen inventory and release disposition
 
-| Screen / task | Candidate route | MVP disposition | Existing mockup |
+This is the smallest coherent **inquiry-first MVP candidate** derived from the current workflow and approved D-01–D-14 product policies. It is a proposed screen cut, not approval of the overall MVP, route contract, or implementation.
+
+| Capability / screen | Candidate route or presentation | Disposition | Existing visual reference |
 |---|---|---|---|
-| Marketplace home | / | Include if it is the primary public entry point | MT-MKT-001 — APPROVED / FROZEN desktop visual |
-| Product catalog | /products | Include curated published listings; narrow filters | No standalone approved mockup identified |
-| Product detail | /products/{slug} | Include; core evaluation and inquiry entry point | MT-PDP-001 — APPROVED / FROZEN desktop visual |
-| Sign in / recovery | /sign-in, /recover | Include only the authentication paths required for private inquiry history and creator access | No approved mockup identified |
-| Buyer inquiries list | /buyer/inquiries | Include for authenticated buyer history | MT-BUY-INQ-001 — approval status remains as recorded in mockup register |
-| Buyer inquiry detail | /buyer/inquiries/{id} | Include; private thread/status and safe next actions | No separately approved detail mockup identified |
-| Creator profile setup | /studio/profile | Include only minimum public identity needed to publish | MT-CRT-PROFILE-001 — approval pending |
-| Creator product list | /studio/products | Include draft/submitted/published status and create/edit entry | MT-CRT-PROD-001 — APPROVED / FROZEN desktop visual |
-| Creator product editor / submission | /studio/products/new, /studio/products/{id}/edit | Include guided draft, validation, rights declaration and submit | MT-CRT-001 — APPROVED / FROZEN visual covers the initial publishing concept; it is not a complete form specification |
-| Creator submission status | /studio/submissions/{id} | Include review outcome, actionable feedback and resubmission | No separately approved mockup identified |
-| Creator inquiries list/detail | /studio/inquiries, /studio/inquiries/{id} | Include assigned inquiries and attributable response actions | MT-CRT-INQ-001 — APPROVED / FROZEN visual; verify whether it covers both list and detail before implementation |
-| Operations listing review queue/detail | /ops/listings, /ops/listings/{id} | Include assigned review work and decision evidence | MT-OPS-001 — APPROVED / FROZEN desktop visual |
-| Operations inquiry/support case | /ops/support/{id} | Include only if operator intervention is part of the operating model | No approved mockup identified |
-| Legal/help/policy pages | /legal/*, /help | Required policies and support entry points for the actual launch scope | Content pages; no visual approval assumed |
+| Public marketplace entry | `/` | Required if this is the primary public entry; can link directly into curated catalog | `MT-MKT-001` — APPROVED / FROZEN desktop visual |
+| Published product catalog | `/products` | Required; curated published listings, only reliable filters | No standalone approved catalog visual; may be a catalog state/extension of marketplace design, otherwise design a focused catalog view |
+| Product detail | `/products/{slug}` | Required; evaluation, authoritative license, compatibility limits and inquiry entry | `MT-PDP-001` — APPROVED / FROZEN desktop visual; purchase-oriented elements must not imply checkout |
+| Sign-in and account recovery | `/sign-in`, `/recover` | Required for authenticated buyer inquiries and private creator workspaces | No approved mockup |
+| Buyer inquiry creation | Product-context form or step on `/products/{slug}` | Required; authenticated buyer only until guest path is separately decided | No approved mockup |
+| Buyer inquiry list and detail | `/buyer/inquiries`, `/buyer/inquiries/{id}` | Required; buyer-owned history, private messages/status and safe actions | `MT-BUY-INQ-001` is **status-conflicted** in the register: its individual entry says APPROVED / FROZEN, but the register summary table says approval pending. Do not treat as implementation-ready until the register is reconciled; detail coverage also needs confirmation |
+| Creator product list | `/studio/products` | Required; drafts, submissions and published listing status | `MT-CRT-PROD-001` — APPROVED / FROZEN desktop visual |
+| Creator product create/edit | `/studio/products/new`, `/studio/products/{id}/edit` | Required; guided draft, rights/license fields and submit/resubmit | `MT-CRT-001` — APPROVED / FROZEN desktop visual for the publishing concept; it is not a complete field/form specification |
+| Creator submission status/detail | `/studio/submissions/{id}` or integrated submission detail | Required; immutable reviewed revision, outcome, feedback and resubmission | `MT-CRT-SUB-001` — APPROVED / FROZEN desktop visual |
+| Creator inquiry list and detail | `/studio/inquiries`, `/studio/inquiries/{id}` | Required; creator-authorized routed inquiries and attributable responses | `MT-CRT-INQ-001` — APPROVED / FROZEN desktop visual; preserve its inquiry-specific scope and remove quote/order-conversion assumptions |
+| Operations listing review queue/detail | `/ops/listings`, `/ops/listings/{id}` | Required; assigned review, evidence, separate approve/publish actions | `MT-OPS-001` — APPROVED / FROZEN desktop visual; publication must remain a distinct authorized action |
+| Operations inquiry/support handling | Existing restricted case process or `/ops/support/{id}` | Operationally required only to the extent the approved support model needs platform intervention; a dedicated UI is conditional, not automatically a new MVP page | No approved mockup; use a controlled existing process only if assignment, access, audit, escalation and coverage are demonstrably workable |
+| Public creator profile | `/creators/{slug}` | Conditional; include only if the selected category and buyer evidence show it materially improves evaluation | `MT-CRT-PROFILE-001` approval pending; do not use as a frozen target |
+| Help and legal/policy content | `/help`, `/legal/*` | Required content for the actual launch scope; may be simple content pages rather than workspace screens | No visual approval assumed |
 
-Mockup approval status must always be read from [the mockup register](../design-system/mockup-register.md). This table does not approve or freeze any pending mockup, and a screen ID does not prove the screen is required in the final release. Reconcile any ambiguity in the register before implementation.
+### 2.1 Explicitly deferred or not part of this screen cut
 
+| Existing concept / screen | Disposition | Reason |
+|---|---|---|
+| Buyer overview/dashboard (`MT-BUY-001`) | Defer | No buyer dashboard is needed to create and track inquiries; route buyers to their intended inquiry |
+| Buyer orders (`MT-BUY-ORD-001`) | Defer | No platform checkout/order capability is approved |
+| Buyer product library (`MT-BUY-PROD-001`, parent mapping `MT-BUY-ACC-001`) | Defer | No entitlements or acquired-product delivery in inquiry-first baseline |
+| Buyer implementation workspace (`MT-BUY-IMPL-001`) | Defer | Implementation project management is outside this baseline |
+| Buyer support center (`MT-BUY-SUP-001`) | Defer as a buyer portal | No order/entitlement support model is approved; required support may be handled through the inquiry and controlled operations process |
+| Creator overview/dashboard (`MT-CRT-OVW-001`) | Defer | No dashboard or earnings metrics needed; route creators to products, submissions or inquiries |
+| Creator orders (`MT-CRT-ORD-001`) | Defer | No transactions/orders |
+| Creator services (`MT-CRT-SVC-001`) | Defer | No service project-management workflow |
+| Creator earnings/payouts (`MT-CRT-EARN-001`) | Defer | No payment, wallet or payout model |
+| Creator verification dashboard (`MT-CRT-VER-001`) | Defer | No standalone verification product; listing rights evidence is handled in the submission/review workflow |
+| Creator analytics (`MT-CRT-ANL-001`) | Defer | No validated analytics need or reliable baseline data |
+| Creator team management (`MT-CRT-TEAM-001`) | Defer | Organization/team workspace is not required for the initial individual creator workflow |
+| Creator profile editor (`MT-CRT-PROFILE-001`) | Defer as a standalone page | Collect only minimum required public identity during authorized creator setup; a separate profile workspace needs evidence and approval |
+| Dedicated creator settings (`MT-CRT-SET-001`) | Defer | Only essential account/security controls need to exist; no broad creator settings area is implied |
+
+Mockup status must be checked against the [mockup register](../design-system/mockup-register.md). This screen cut does not change any mockup's approval status. In particular, resolve the conflicting `MT-BUY-INQ-001` status in the register before relying on it. Pending visuals remain pending, and approved visuals are authoritative only for their depicted desktop scope.
 ## 3. Shared interaction and data rules
 
 - Public pages render only the current published listing revision and explicitly public creator fields.
@@ -281,3 +301,12 @@ This screen specification is ready for approval only when:
 - Architecture discovery confirms viable identity, messaging/notification, audit and data boundaries.
 
 No screen in this document is implementation-authorized by its inclusion here.
+
+
+## 9. Screen-cut outcome and remaining gates
+
+The current required screen candidate set is: public entry/catalog, product detail, sign-in/recovery, buyer inquiry create/list/detail, creator product list/editor/submission status, creator inquiry list/detail, operations listing review, and launch-required help/legal content. A dedicated operations support screen is conditional on the actual operating procedure; support ownership and workable case handling remain mandatory before live inquiry intake.
+
+The only directly reusable approved desktop visuals for these core tasks are `MT-MKT-001`, `MT-PDP-001`, `MT-CRT-001`, `MT-CRT-PROD-001`, `MT-CRT-SUB-001`, `MT-CRT-INQ-001`, and `MT-OPS-001`. They still require responsive, interaction, accessibility and state specifications. Buyer inquiry visuals are not considered approved until the register conflict is resolved. Sign-in/recovery, buyer inquiry creation/detail, and any dedicated operations support experience have no confirmed approved visual target.
+
+This reconciliation does not approve the MVP scope, approve this screen specification, freeze routes, commission new mockups, or authorize implementation.
