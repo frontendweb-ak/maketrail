@@ -1,6 +1,6 @@
 # MKT-001 / MKT-002 — Public catalog and product detail
 
-**Status:** Draft feature specification — proposed, not approved for implementation  
+**Status:** Draft feature specification — D-04, D-10–D-13 policy alignment recorded; implementation not approved  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
@@ -54,7 +54,7 @@ A buyer needs to discover relevant reusable software and judge its fit before co
 2. Draft, submitted, changes-requested, rejected, suspended, archived, or otherwise unpublished revisions are never returned by public catalog, category, search, sitemap, feed, or public detail APIs.
 3. Public visibility is evaluated server-side for every request; client-side filtering is not a security boundary.
 4. A listing's public URL must not reveal whether a non-public listing exists. Return a consistent not-found or unavailable response according to the approved disclosure policy.
-5. When a listing is suspended/unpublished, new inquiries are blocked immediately after the authoritative state change. Cached content and search indexes must be invalidated or bounded by an approved freshness policy.
+5. When a listing is suspended/unpublished, new inquiries are blocked immediately after the authoritative state change. Cached content and search indexes must be invalidated or bounded by an approved freshness policy. For rights, legal, safety, security or creator-access concerns, affected open inquiries move to assigned support; temporary non-risk unavailability may remain with the currently authorized creator. Ambiguous cases default to support. No automatic historical transfer.
 6. Catalog pages use stable, deterministic pagination. Avoid duplicate/missing items when new listings are published during browsing; use cursor pagination or an equivalent stable strategy if required by the selected data architecture.
 7. Default sort must be deterministic and explainable (for example, curated/manual ordering or recently published). Do not claim popularity or quality ranking without reliable data and policy.
 8. Empty catalog and empty-filter results provide clear next steps without inventing product recommendations or sample inventory.
@@ -103,7 +103,7 @@ Required information for a listing to be publishable is determined by the select
 ### 5.5 Trust and verification language
 
 1. "Published" means the listing passed the defined marketplace publication review; it does not mean the code was executed or security-certified.
-2. Creator-declared ownership, compatibility, maintenance, and support claims must be identified as declarations unless independently evidenced.
+2. Creator-declared ownership, compatibility, maintenance, and support claims must be identified as declarations unless independently evidenced. Creator capability grant and profile review do not constitute identity, ownership or product verification.
 3. Independent verification, if offered, must reference a bounded verification record: exact product version, date, environment, checks performed, result, and limitations.
 4. No generic "verified" badge may appear without a public definition and corresponding current evidence.
 5. If verification evidence expires or a new version is published, the page must not imply the new version inherited prior verification unless policy explicitly says so.
@@ -192,17 +192,17 @@ Do not count clicks as purchases, verified demand, or successful integrations. D
 
 | Decision | Current proposal | Resolution gate |
 |---|---|---|
-| Initial category/taxonomy | Keep narrow; not selected | Buyer/creator evidence |
+| Initial category/taxonomy | D-11 policy approved: select one narrow category from credible supply and buyer evidence; category itself remains unselected | Buyer/creator evidence |
 | Catalog acquisition model | Curated published catalog | Product approval |
 | Search launch scope | Curated browse + simple text search only if useful; no dedicated search engine | Product/architecture discovery |
 | Initial filters | Category and primary technology only when data completeness supports them | Selected category and sample listing review |
 | Sorting | Deterministic curated or recent ordering; no popularity ranking | Product/design approval |
 | Required detail fields | Category-specific; unknown facts not inferred | Creator workflow and trust policy |
-| License presentation | Public summary plus authoritative terms; legal wording review | Legal/product |
+| License presentation | D-12 policy approved: creator-declared authoritative terms plus clearly non-authoritative explanation; qualified legal review remains a launch gate | Legal/product |
 | Verification labels | No generic verified badge without bounded evidence definition | Trust policy |
 | Price model | Fixed/quote/undisclosed as explicit values; no checkout | Business model decision |
 | External demos/docs | Allowed only under safe URL/media policy | Security/design |
-| Public creator profile | Minimal public identity in product context; separate directory deferred | Product |
+| Public creator profile | D-10 policy approved: minimal explicit public fields; final disclosure and display rules require privacy review | Product/privacy |
 | SEO/structured data | Public published pages only | Technical architecture/privacy |
 
 ## 12. Acceptance criteria
@@ -261,7 +261,7 @@ Before public release:
 
 ## 15. Approval boundary
 
-This is a proposed feature specification, not an approved implementation task. It does not authorize a search provider, database schema, SEO/analytics vendor, external media embed, code delivery, checkout, or deployment. Product, design, security, and operations owners must approve the launch category, public content policy, filters, trust language, and acceptance criteria before engineering begins.
+This is a proposed feature specification, not an approved implementation task. It does not authorize a search provider, database schema, SEO/analytics vendor, external media embed, code delivery, checkout, or deployment. D-04 and D-10–D-13 are approved product policies. The actual category, field matrix, public copy, legal terms, jurisdiction-specific disclosures and operational controls remain unresolved and must be reviewed before engineering/launch.
 
 ## Related documents
 
@@ -272,3 +272,13 @@ This is a proposed feature specification, not an approved implementation task. I
 - [MVP authorization matrix](../product/authorization-matrix.md)
 - [Conceptual domain model](../architecture/domain-model.md)
 - [Security baseline](../architecture/security.md)
+
+## 16. Approved policy alignment — D-04, D-10–D-13
+
+- **Suspension (D-04):** remove suspended listings from every public path and reject new inquiries against authoritative state. Risk-related suspensions route open inquiries to assigned support; temporary non-risk unavailability may remain with an authorized creator; ambiguous cases default to support. No automatic transfer to a successor.
+- **Creator profile (D-10):** public fields are limited to display name, short biography/capability summary, creator-supplied public portfolio links, attributed experience claims, and public listings. Private account/contact data, application evidence and internal trust notes remain private. Final field disclosure needs privacy review.
+- **Category (D-11):** one narrow category is the policy direction, but no category has been selected. Selection requires credible product supply, rights/license paths, a concrete buyer problem and review capacity. The required-field matrix must be category-specific.
+- **License (D-12):** display the creator-declared license and authoritative terms; any platform explanation is explicitly non-authoritative. Keep software license separate from implementation, support and maintenance terms. Qualified legal review is a launch gate.
+- **Jurisdiction (D-13):** do not represent the marketplace as globally available. A jurisdiction-specific operating model and review of platform/seller roles, privacy, consumer, tax, sanctions, IP and data-processing duties must precede live public inquiries or transactions.
+
+These approvals settle policy direction only; they do not supply category evidence, legal advice, final legal text, or launch authorization.
