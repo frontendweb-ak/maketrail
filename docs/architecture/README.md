@@ -16,6 +16,7 @@ This directory captures system boundaries, major data flows, security requiremen
 ## Documents
 
 - [Architecture strategy](architecture-strategy.md) — recommended product and technical architecture, trade-offs, and deferred decisions.
+- [Technology stack evaluation](technology-stack-evaluation.md) — compares MVP application, database, authentication, hosting and supporting-service options; recommendations pending owner approval, no vendor selected.
 - [Conceptual domain model](domain-model.md) — business concepts, relationships, ownership classes, and lifecycle invariants.
 - [System design](system-design.md) — proposed logical architecture, trust boundaries, data domains, integrations, and unresolved choices.
 - [Organization and resource-access model](tenancy-model.md) — optional organization model; Maketrail is not assumed to be tenant-first.
