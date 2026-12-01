@@ -60,7 +60,7 @@ Legend: **Yes** = allowed within stated relationship; **No** = denied; **Limited
 
 ## 4. Listing lifecycle permissions
 
-This table follows the approved product workflow semantics in [decision 0002](../decisions/0002-listing-publication-and-inquiry-workflow.md). The detailed authorization assignments and controls remain a working proposal, not an approved implementation policy.
+This table follows the approved product workflow semantics in [decision 0002](../decisions/0002-listing-publication-and-inquiry-workflow.md). The detailed authorization assignments and controls remain a working proposal, not an approved implementation policy. D-01–D-14 settle product-policy direction only; they do not freeze this matrix.
 
 | Transition/action | Authorized actor | Required controls |
 |---|---|---|
