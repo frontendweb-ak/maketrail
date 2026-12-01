@@ -145,7 +145,7 @@ A manually agreed acquisition outside the software workflow may be used only und
 2. **Find candidates:** browse the curated published catalog. MVP filters should be limited to validated fields such as category and supported technology; do not add advanced ranking or comparison tools by default.
 3. **Evaluate:** open product detail and inspect the problem solved, creator, product/version, compatibility claims, license, price/quote basis, docs/demo, delivery method, maintenance, known limitations, and support.
 4. **Resolve uncertainty:** submit a product-specific question or request a demo. The form asks only for information needed to route and answer the inquiry: project context, relevant stack/version, intended use, timeframe (optional), and a safe reply channel.
-5. **Receive acknowledgement:** see a clear confirmation and reference. The inquiry enters a visible status such as Submitted, Awaiting creator, Response received, Needs buyer information, Closed, or Withdrawn. Exact labels may change during UI specification.
+5. **Receive acknowledgement:** see a clear confirmation and reference. The inquiry follows the proposed next-actor status contract: Submitted, Awaiting creator, Awaiting buyer, Needs operator review, Closed, or Withdrawn. Message authorship is separate from status.
 6. **Continue privately:** buyer can view their own inquiry and authorized responses. No other buyer can discover it by changing an identifier or URL.
 7. **Decide next step:** buyer may continue discussion, decline, or proceed under separately agreed commercial terms. The MVP does not imply checkout unless that capability passes its own approval gate.
 8. **Close:** buyer or authorized operator closes/withdraws the inquiry; history and relevant audit events remain available according to retention policy.
@@ -180,8 +180,8 @@ A manually agreed acquisition outside the software workflow may be used only und
 
 1. Reviewer opens a queued submission and sees the creator, listing revision, declarations, and evidence references needed for review.
 2. Reviewer checks completeness, ownership/distribution-rights basis, license, third-party dependency notices, product claims, demo/docs, supported versions, delivery/support terms, and policy eligibility.
-3. Reviewer records a decision: request changes, approve for publication, reject with reason, or escalate/hold.
-4. Approval publishes only the reviewed revision. A later material change may require another review.
+3. Reviewer records a decision: request changes, approve the exact submitted revision, reject with reason, or escalate/hold. Approval does not itself publish.
+4. A separately authorized publishing actor publishes only the approved revision; approval alone does not make it public. A later material change may require another review.
 5. Reviewer records actor, timestamp, reason, decision, and evidence reference. Public labels describe publication/review status accurately and do not imply code verification.
 6. If a bounded independent verification is performed, it is a separate record with version, date, environment, checks, results, limitations, and reviewer. It is not implied by listing approval.
 
@@ -221,17 +221,18 @@ These are proposed business rules to validate before technical design:
 
 ### Proposed inquiry states
 
-| State | Meaning | Typical next states |
-|---|---|---|
-| Submitted | Buyer has sent the inquiry; routing/acknowledgement is pending | Awaiting creator, Needs operator review, Withdrawn |
-| Awaiting creator | Routed to creator for response | Response received, Needs buyer information, Closed |
-| Response received | Creator/operator has responded | Needs buyer information, Closed, Withdrawn |
-| Needs buyer information | A safe clarification is required | Awaiting creator, Closed, Withdrawn |
-| Needs operator review | Requires moderation/support intervention | Awaiting creator, Closed, Withdrawn |
-| Closed | Conversation concluded | Reopen only through an explicit support path |
-| Withdrawn | Buyer withdrew the inquiry | Closed |
+The shared proposal defines status by the next responsible actor:
 
-Exact state names, transition permissions, and notification behavior must be finalized in the feature specifications.
+| State | Meaning | Typical next outcomes |
+|---|---|---|
+| Submitted | Inquiry and initial message are persisted; routing/eligibility processing is pending | Awaiting creator, Needs operator review, Withdrawn |
+| Awaiting creator | Routed to an authorized creator; creator action is next | Awaiting buyer, Needs operator review, Closed, Withdrawn |
+| Awaiting buyer | Creator/support requested information; buyer action is next | Awaiting creator, Needs operator review, Closed, Withdrawn |
+| Needs operator review | Assigned support action is next | Awaiting creator, Awaiting buyer, Closed |
+| Closed | Concluded with attributed reason/outcome; support may explicitly reopen to operator review | Needs operator review |
+| Withdrawn | Buyer withdrew; terminal for ordinary party messaging | No ordinary transition |
+
+Creator decline is an explicit action that closes with a buyer-visible standard reason, actor and audit event; it is not a separate state. Support may reopen Closed with a reason. Historical access is not automatically transferred after creator changes. These are proposed semantics pending product/operations/security approval.
 
 ## 12. Decisions still required before workflow freeze
 
