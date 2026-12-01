@@ -137,7 +137,7 @@ A buyer may not:
 
 ## 7. Proposed inquiry lifecycle
 
-**Status:** Shared proposed contract aligned with [the cross-feature contract review](../architecture/feature-contract-review.md); not approved for implementation.
+**Status:** Shared product lifecycle semantics D-02/D-03 approved; detailed transition/authorization contract remains a working proposal.
 
 The canonical status describes **who is expected to act next**, not the author of the most recent message.
 
@@ -385,7 +385,7 @@ Before release:
 
 ## 20. Approval boundary
 
-This remains a draft feature specification, not an approved implementation task. D-02 and D-03 lifecycle semantics are approved in decision 0002; remaining product, privacy/legal, security and operations requirements are still gated. It does not authorize guest inquiries, real-time chat, attachments, direct contact disclosure, a notification provider, AI analysis, checkout, payment, quotes, orders, service agreements, a physical schema, or deployment. D-02–D-08 and D-13–D-14 are approved product policies. Account/guest model, contact disclosure, jurisdiction-specific privacy/retention review, named support owner, notification provider/channel, detailed operating procedures and feature acceptance criteria remain gated before engineering/launch.
+This remains a draft feature specification, not an approved implementation task. D-02/D-03 and D-04/D-06/D-08/D-09/D-13/D-14 policy direction is approved; privacy/legal, security and operations control work and unresolved inquiry-specific choices remain gated. It does not authorize guest inquiries, real-time chat, attachments, direct contact disclosure, a notification provider, AI analysis, checkout, payment, quotes, orders, service agreements, a physical schema, or deployment. D-02–D-08 and D-13–D-14 are approved product policies. Account/guest model, contact disclosure, jurisdiction-specific privacy/retention review, named support owner, notification provider/channel, detailed operating procedures and feature acceptance criteria remain gated before engineering/launch.
 
 ## Related documents
 
