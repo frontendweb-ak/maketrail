@@ -1,7 +1,7 @@
 # COMMS-003 — Buyer-to-creator product inquiry
 
-**Status:** Draft feature specification — inquiry contract recommendations documented; product-owner approval pending; implementation not approved  
-**Version:** 0.3  
+**Status:** Draft feature specification — inquiry product defaults approved; detailed authorization/operations/privacy dependencies and implementation authorization remain open  
+**Version:** 0.4  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
 **Owner:** Product, Trust & Operations (to be assigned)  
@@ -65,7 +65,7 @@ A prospective buyer needs a safe, attributable way to ask a creator about a spec
 
 ### 5.2 Required and optional fields
 
-The current detailed proposal is defined in [section 15.1](#151-creation-form-and-data-minimization): product/listing is server-derived; one message/question is required; intended use, stack/version and coarse timeline are optional; budget, a separate subject field, contact details and attachments are excluded from the initial form. These field choices remain pending product-owner approval and category evidence.
+The approved inquiry contract is defined in [section 15.1](#151-creation-form-and-data-minimization): product/listing is server-derived; one message/question is required; intended use, stack/version and coarse timeline are optional; budget, a separate subject field, contact details and attachments are excluded from the initial form. Any later change requires evidence and a product/privacy review.
 
 Do not collect organization name, phone number, personal address, repository credentials, production access, customer data or budget merely for sales qualification. Any later field requires an evidenced purpose, necessity, visibility, retention and privacy review. Free text must have length limits and clear guidance not to include secrets or sensitive data.
 
@@ -112,7 +112,7 @@ A creator may not:
 
 ### 6.3 Buyer response actions
 
-The proposed buyer actions and their exact distinction are defined in [section 15.3](#153-message-and-reply-rules) and [section 15.6](#156-product-decisions-and-recommended-defaults). The current recommendation is to retain both Close and Withdraw as separate actions, subject to product-owner approval and usability validation.
+The approved buyer actions and their exact distinction are defined in [section 15.3](#153-message-and-reply-rules) and [section 15.6](#156-product-decisions-and-recommended-defaults). Close and Withdraw remain separate actions with distinct meanings; usability feedback may inform a future formal change.
 
 A buyer may reply while the inquiry is active, report abuse or misleading claims, and use only the approved terminal action(s). A buyer may not change the assigned creator/operator, edit or delete creator messages or operator notes, reopen a closed inquiry directly, or bypass rate limits.
 
@@ -145,7 +145,7 @@ The canonical status describes **who is expected to act next**, not the author o
 10. Competing actions must not silently overwrite a newer state. A stale transition is rejected or returned as a conflict while preserving any separately valid message according to the final operation contract.
 11. Suspension, creator revocation and reassignment follow the explicit disposition policy in [the cross-feature contract review](../architecture/feature-contract-review.md); historical access is never transferred automatically.
 
-These semantics are proposed for cross-document consistency only. Product, operations, privacy and security owners must approve the transition graph and closure/withdrawal semantics before API or schema design.
+The shared lifecycle semantics D-02/D-03 are approved. Detailed actor-to-transition authorization remains a working proposal and must be confirmed for the first implementation slice before API or schema design.
 
 ## 8. Routing and ownership
 
@@ -466,21 +466,21 @@ Transition rules:
 - Use minimal content and authenticated links. Do not include full message bodies, project context, contact details, credentials or sensitive moderation information in email.
 - Failed notification delivery never rolls back a persisted inquiry or message; retries must not duplicate the underlying record.
 
-### 15.6 Product decisions and recommended defaults — approval pending
+### 15.6 Approved product decisions
 
-The following are recommendations for the product owner to accept, reject or amend. None is approved merely by being documented here.
+**Approved by the product owner on 2026-12-01; recorded in [decision 0006](../decisions/0006-inquiry-contract-defaults.md).** These defaults govern the inquiry-first MVP unless formally changed through a new decision.
 
 | Decision | Recommended default | Rationale and trade-off | Status |
 |---|---|---|---|
-| Creator-facing buyer identity | Show a buyer-chosen in-platform display name, separate from legal/account identity; provide a neutral fallback if none is set | Gives the creator a human-readable way to address the buyer without exposing legal name or contact details. A neutral “Buyer” label maximizes privacy but makes multiple threads/conversations harder to distinguish. The display name must be explicitly user-controlled, moderated, and never treated as verified identity. | Pending product-owner approval and privacy review |
-| Close versus Withdraw | Keep both actions with distinct meanings: **Close** means the conversation is complete; **Withdraw** means the buyer retracts the inquiry and does not want further engagement | Preserves the meaningful difference between a completed discussion and a retracted request. Two actions add UI complexity, so labels/help text must explain the distinction and the buyer should not be forced to choose between them without context. Both are terminal for ordinary party messaging; only Closed may be reopened by support under the approved policy. | Pending product-owner approval and usability validation |
-| Optional context fields | Keep intended use, stack/version and coarse timeline optional; omit budget and contact fields | Lets buyers submit with only a message while giving creators useful context when available. Making fields mandatory before the initial category is selected risks unnecessary friction and poor-quality data. Validate usefulness against real creator responses before changing requiredness. | Pending category evidence and product-owner approval |
+| Creator-facing buyer identity | Show a buyer-chosen in-platform display name, separate from legal/account identity; provide a neutral fallback if none is set | Gives the creator a human-readable way to address the buyer without exposing legal name or contact details. A neutral “Buyer” label maximizes privacy but makes multiple threads/conversations harder to distinguish. The display name must be explicitly user-controlled, moderated, and never treated as verified identity. | **Approved 2026-12-01** — privacy/legal review remains a launch dependency |
+| Close versus Withdraw | Keep both actions with distinct meanings: **Close** means the conversation is complete; **Withdraw** means the buyer retracts the inquiry and does not want further engagement | Preserves the meaningful difference between a completed discussion and a retracted request. Two actions add UI complexity, so labels/help text must explain the distinction and the buyer should not be forced to choose between them without context. Both are terminal for ordinary party messaging; only Closed may be reopened by support under the approved policy. | **Approved 2026-12-01** — usability feedback may support a future change |
+| Optional context fields | Keep intended use, stack/version and coarse timeline optional; omit budget and contact fields | Lets buyers submit with only a message while giving creators useful context when available. Making fields mandatory before the initial category is selected risks unnecessary friction and poor-quality data. Validate usefulness against real creator responses before changing requiredness. | **Approved 2026-12-01** — validate usefulness before changing requiredness |
 
 **Additional operational and compliance dependencies (not substitutes for these three product decisions):**
 - Unanswered inquiry ownership and escalation must follow the support operating model; named Support Owner and Backup Owner remain unassigned.
 - Record-class retention, privacy notice, lawful basis, deletion and jurisdiction-specific requirements remain legal/privacy gates under D-09/D-13.
 - Final creator display-name rules, abuse reporting/moderation and public/private profile fields must be consistent with the approved public creator profile policy (D-10).
-- Do not freeze API/schema fields or screen interactions until these decisions and their dependencies are approved.
+- Implement these approved defaults, while keeping API/schema and screen details subject to the remaining feature, authorization, privacy and security review.
 
 ### 15.7 Acceptance examples for the proposed contract
 
