@@ -22,6 +22,7 @@ This directory captures system boundaries, major data flows, security requiremen
 - [Security baseline](security.md) — minimum security and operational controls to design for.
 - [Threat model](threat-model.md) — initial STRIDE-informed threats, abuse cases, trust boundaries, and launch-blocking questions.
 - [Risk register](risk-register.md) — provisional market, business, security, legal, and operational risks.
+- [Support operating model](../operations/support-operating-model.md) — proposed queue, case handling, escalation and takedown procedure; not staffed or approved for live intake.
 
 ## Decision policy
 
@@ -34,4 +35,4 @@ This directory captures system boundaries, major data flows, security requiremen
 
 ## Current status
 
-D-01–D-14 product policy decisions are approved. No production stack, cloud provider, database, payment provider, or deployment topology has been approved; operational/legal control-owner work and MVP scope approval remain open.
+D-01–D-15 product policy and inquiry-first MVP scope are approved. Detailed workflows, authorization, category and evidence remain open. The support operating model is a proposal only; no named owner/backup or demonstrated coverage is recorded. No production stack, cloud provider, database, payment provider, or deployment topology has been approved.
