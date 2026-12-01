@@ -110,15 +110,16 @@ Controls:
 
 ## 6. Field-level visibility and disclosure
 
-| Information | Visitor | Buyer | Routed creator | Reviewer | Support |
-|---|---|---|---|---|---|
-| Published listing content | Public fields | Public fields | Own listing | Review fields | Case-relevant |
-| Creator private contact/account data | No | No | Own data | Only if necessary for assigned review | Only if necessary for assigned case |
-| Buyer project context | No | Own | Only inquiry fields needed to respond | No by default | Assigned case only |
-| Buyer email/contact channel | No | Own | Only if approved communication model requires it | No | Assigned case only |
-| Rights evidence and private documents | No | No | Own submitted evidence | Assigned review | Case-limited |
-| Internal review/support notes | No | No | Creator-visible feedback only | Assigned review | Assigned case |
-| Other buyers' inquiries | No | No | No | No by default | No, unless separately assigned and justified |
+| Information | Visitor | Buyer | Routed creator | Reviewer | Support | Platform administrator |
+|---|---|---|---|---|---|---|
+| Published listing content | Public fields | Public fields | Own listing | Review fields | Case-relevant | Public fields |
+| Creator private contact/account data | No | No | Own data | Only if necessary for assigned review | Only if necessary for assigned case | Exceptional, reasoned and audited |
+| Buyer project context and inquiry message | No | Own | Only fields/messages needed to respond | No by default | Assigned case only | Exceptional, reasoned and audited |
+| Buyer-chosen display identity | No | Own | **Unresolved — do not expose until approved** | No by default | Assigned case only | Exceptional, reasoned and audited |
+| Buyer email, phone, address, organization and external handles | No | Own account data | **No** | No | Assigned case only where necessary | Exceptional, reasoned and audited |
+| Rights evidence and private documents | No | No | Own submitted evidence | Assigned review | Case-limited | Exceptional, reasoned and audited |
+| Internal review/support notes | No | No | Creator-visible feedback only | Assigned review | Assigned case | Exceptional, reasoned and audited |
+| Other buyers' inquiries | No | No | No | No by default | No, unless separately assigned and justified | Exceptional, reasoned and audited |
 
 Platform-mediated replies are the approved MVP boundary. Creators must not receive buyer email, phone, address, organization details or external handles. Creator-facing display identity remains unresolved: show only a neutral non-identifying label until the product owner explicitly approves a buyer-chosen in-platform display name. Support sees contact data only when necessary for an assigned case. Exceptional administrator access requires purpose, elevated authorization and audit; it is not routine browsing.
 
