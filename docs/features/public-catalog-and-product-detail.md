@@ -270,6 +270,7 @@ This is a proposed feature specification, not an approved implementation task. I
 - [MVP screen specifications](../product/mvp-screen-specifications.md)
 - [End-to-end workflows](../product/user-journeys.md)
 - [MVP authorization matrix](../product/authorization-matrix.md)
+- [Product listing field policy](../product/listing-field-policy.md)
 - [Conceptual domain model](../architecture/domain-model.md)
 - [Security baseline](../architecture/security.md)
 
