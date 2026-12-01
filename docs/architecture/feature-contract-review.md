@@ -1,6 +1,6 @@
 # Cross-feature contract review
 
-**Status:** Review completed; proposed resolutions pending product/operations/security approval  
+**Status:** Review completed; D-01–D-03 approved by product owner; remaining resolutions pending  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Scope:** Identity/access, public catalog, creator publishing/review, buyer-creator inquiry, and their shared product/architecture documents
@@ -9,7 +9,7 @@ This is a reconciliation control, not a new feature specification or implementat
 
 ## 1. Review outcome
 
-The feature drafts now share a proposed transition contract across creator publishing, buyer inquiry, authorization and user journeys. This reduces document-level conflicts but does not constitute approval or implementation readiness. Product, operations, privacy and security decisions remain open.
+The feature drafts share a transition contract across creator publishing, buyer inquiry, authorization and user journeys. Product owner approval has resolved D-01–D-03. Remaining operations, privacy and security decisions remain open; this does not constitute implementation readiness.
 
 **No architecture freeze or implementation authorization is implied.** Recommendations below require approval. Do not implement conflicting interpretations until resolved.
 
@@ -178,13 +178,13 @@ Do not derive a physical schema, API endpoints, event broker, database, framewor
 
 ## 7.1 Decision disposition and approval path
 
-The recommendations below classify the remaining decisions so that reversible product behavior is not blocked by unrelated legal or operational questions. **Every item remains proposed until its named owner approves it.** This section does not create an ADR or authorize implementation.
+The recommendations below classify remaining decisions so reversible product behavior is not blocked by unrelated legal or operational questions. D-01–D-03 are accepted product decisions; D-04–D-14 remain proposed until their named owners approve them. This section does not authorize implementation.
 
 | Decision | Recommended disposition | Approval needed from | Gate |
 |---|---|---|---|
-| D-01 Approval vs publication | Retain separate reviewer approval and explicit publication of the exact approved revision. This is the safer default for a trust-sensitive marketplace. | Product + Operations + Security | Before listing workflow freeze |
-| D-02 Inquiry states | Retain the six shared semantic states; status means the next responsible actor. UI labels may be refined without changing semantics. | Product + Operations | Before inquiry workflow freeze |
-| D-03 Creator decline | Keep explicit decline as a close action with a standard buyer-visible reason, preserved history and audit. Do not add a separate top-level state initially. | Product + Operations | Before inquiry workflow freeze |
+| D-01 Approval vs publication | Separate reviewer approval and explicit publication of the exact approved revision. | **Approved by product owner — 2026-12-01**; operational/security controls still required | Before implementation-ready listing contract |
+| D-02 Inquiry states | Six shared semantic states; status means the next responsible actor. UI labels may be refined without changing semantics. | **Approved by product owner — 2026-12-01**; operational labels/controls still required | Before implementation-ready inquiry contract |
+| D-03 Creator decline | Explicit decline closes with a standard buyer-visible reason, preserved history and audit; no separate top-level state. | **Approved by product owner — 2026-12-01**; reason taxonomy and support review policy remain to define | Before implementation-ready inquiry contract |
 | D-04 Suspension disposition | For rights, safety, legal or access-risk suspensions, route open inquiries to assigned support. For ordinary temporary unavailability, allow support to preserve the conversation with a clear explanation. Never transfer access automatically. | Trust/Operations + Product + Security | Before moderation workflow freeze |
 | D-05 Creator capability grant | Require an explicit, auditable grant; a self-selected role or profile completion alone must not grant publishing capability. Define a lightweight eligibility check before onboarding launch. | Product + Trust/Operations | Before creator onboarding freeze |
 | D-06 Historical inquiry access | Revoke former creator access when the relationship ends. Preserve attribution and history; support retains case access; successor access requires explicit, audited reassignment. | Product + Operations + Security | Before inquiry authorization freeze |
@@ -204,7 +204,7 @@ The recommendations below classify the remaining decisions so that reversible pr
 3. **MVP content and onboarding:** D-10 and D-11. Resolve against the selected initial category and genuine listing candidates.
 4. **Launch policy gates:** D-08, D-09, D-12, D-13 and D-14. These require the relevant privacy/legal, business or operations owner; engineering must not guess them.
 
-A recommendation may be accepted, amended or rejected by its named owner. Record any approved policy in a numbered decision record under `docs/decisions/` and update its source feature documents. Until then, implementation must treat it as unresolved.
+A recommendation may be accepted, amended or rejected by its named owner. Approved policies are recorded under `docs/decisions/` and reflected in source feature documents. Implementation must not begin until the remaining scope-specific gates are resolved and separately authorized.
 
 ## 8. Stable working constraints for architecture discovery
 
