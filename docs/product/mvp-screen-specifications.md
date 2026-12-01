@@ -1,7 +1,7 @@
 # Inquiry-first MVP screen specification
 
 **Status:** Screen-scope reconciliation — proposed, not approved or frozen  
-**Version:** 0.2  
+**Version:** 0.3  
 **Last updated:** 2026-12-01  
 **Scope basis:** [MVP scope](mvp-scope.md), [end-to-end workflows](user-journeys.md), [authorization matrix](authorization-matrix.md), and [information architecture](information-architecture.md)
 
@@ -26,7 +26,7 @@ This is the smallest coherent **inquiry-first MVP candidate** derived from the c
 | Product detail | `/products/{slug}` | Required; evaluation, authoritative license, compatibility limits and inquiry entry | `MT-PDP-001` — APPROVED / FROZEN desktop visual; purchase-oriented elements must not imply checkout |
 | Sign-in and account recovery | `/sign-in`, `/recover` | Required for authenticated buyer inquiries and private creator workspaces | No approved mockup |
 | Buyer inquiry creation | Product-context form or step on `/products/{slug}` | Required; authenticated buyer only until guest path is separately decided | No approved mockup |
-| Buyer inquiry list and detail | `/buyer/inquiries`, `/buyer/inquiries/{id}` | Required; buyer-owned history, private messages/status and safe actions | `MT-BUY-INQ-001` is **status-conflicted** in the register: its individual entry says APPROVED / FROZEN, but the register summary table says approval pending. Do not treat as implementation-ready until the register is reconciled; detail coverage also needs confirmation |
+| Buyer inquiry list and detail | `/buyer/inquiries`, `/buyer/inquiries/{id}` | Required; buyer-owned history, private messages/status and safe actions | `MT-BUY-INQ-001` — **APPROVAL PENDING**; its current concept contains quote/order-conversion elements outside the inquiry-first baseline. Do not use as an approved visual target; a revised inquiry-only design and explicit approval are required. Detail coverage also needs confirmation |
 | Creator product list | `/studio/products` | Required; drafts, submissions and published listing status | `MT-CRT-PROD-001` — APPROVED / FROZEN desktop visual |
 | Creator product create/edit | `/studio/products/new`, `/studio/products/{id}/edit` | Required; guided draft, rights/license fields and submit/resubmit | `MT-CRT-001` — APPROVED / FROZEN desktop visual for the publishing concept; it is not a complete field/form specification |
 | Creator submission status/detail | `/studio/submissions/{id}` or integrated submission detail | Required; immutable reviewed revision, outcome, feedback and resubmission | `MT-CRT-SUB-001` — APPROVED / FROZEN desktop visual |
@@ -55,7 +55,7 @@ This is the smallest coherent **inquiry-first MVP candidate** derived from the c
 | Creator profile editor (`MT-CRT-PROFILE-001`) | Defer as a standalone page | Collect only minimum required public identity during authorized creator setup; a separate profile workspace needs evidence and approval |
 | Dedicated creator settings (`MT-CRT-SET-001`) | Defer | Only essential account/security controls need to exist; no broad creator settings area is implied |
 
-Mockup status must be checked against the [mockup register](../design-system/mockup-register.md). This screen cut does not change any mockup's approval status. In particular, resolve the conflicting `MT-BUY-INQ-001` status in the register before relying on it. Pending visuals remain pending, and approved visuals are authoritative only for their depicted desktop scope.
+Mockup status must be checked against the [mockup register](../design-system/mockup-register.md). This screen cut does not change any mockup's approval status. In particular, `MT-BUY-INQ-001` is recorded as approval pending; the register's stale individual approval entry has been corrected to match its approval summary. Pending visuals remain pending, and approved visuals are authoritative only for their depicted desktop scope.
 ## 3. Shared interaction and data rules
 
 - Public pages render only the current published listing revision and explicitly public creator fields.
