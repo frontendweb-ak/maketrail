@@ -1,6 +1,6 @@
 # IDN-001 / IDN-002 / IDN-004 — Account access and authorization
 
-**Status:** Draft feature specification — proposed, not approved for implementation  
+**Status:** Draft feature specification — D-04–D-07 and D-09–D-10 policy alignment recorded; implementation not approved  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
@@ -62,7 +62,7 @@ Maketrail needs to distinguish an authenticated human from the permissions that 
 
 1. A newly registered account receives no creator, reviewer, support, or administrator privilege by default.
 2. Buyer capability is the default authenticated participation context; it grants access only to resources owned by that user.
-3. Creator capability requires an explicit creator profile/resource relationship and an approved onboarding policy.
+3. Creator capability requires an explicit operator grant after the lightweight eligibility checks in D-05: reachable account/basic profile, rights-authority declaration, contact route, and acceptance of creator terms/IP rules. This is not proof of ownership and does not imply blanket KYC/KYB.
 4. Reviewer and support capabilities are granted only by an authorized administrator or controlled operations process.
 5. Platform administration is restricted, separate from routine reviewer/support work, and requires elevated safeguards.
 6. Role grants and revocations record grantor, recipient, scope, timestamp, reason, and resulting permissions.
@@ -97,10 +97,10 @@ This is a concise feature-level summary. The canonical resource/action and field
 ## 7. Data and privacy requirements
 
 - Store only account data needed for authentication, recovery, communication, and legal obligations.
-- Keep private contact details separate from public creator profile fields.
+- Keep private contact details separate from public creator profile fields. The public profile is limited to a display name/approved creator name, short biography/capability summary, creator-supplied public portfolio links, attributed experience claims, and public listings; exact field disclosure remains subject to privacy review.
 - Do not expose buyer email/contact details to creators by default.
 - Do not include credentials, recovery tokens, session secrets, or unnecessary personal data in application logs or audit metadata.
-- Provide a defined process for account closure, data access/deletion requests, and retention exceptions before public launch; legal basis and retention periods remain unresolved.
+- Provide a defined process for account closure, data access/deletion requests, and retention exceptions before production data collection. Retention must be defined by record class, purpose, jurisdiction, legal basis, trigger, deletion/anonymization behavior, backup expiry and legal-hold exception; no universal period is assumed.
 - Record privileged access to sensitive inquiry/evidence records with actor, target, purpose, time, and outcome.
 
 ## 8. Failure, abuse, and recovery states
@@ -208,7 +208,7 @@ Before any public release:
 
 ## 15. Approval boundary
 
-This is a proposed feature specification, not an approved implementation task. It does not authorize a provider choice, schema migration, UI implementation, deployment, or launch. Product, security, and operations owners must resolve the open decisions and explicitly approve the feature before engineering begins.
+This is a proposed feature specification, not an approved implementation task. It does not authorize a provider choice, schema migration, UI implementation, deployment, or launch. D-04–D-07 and D-09–D-10 are approved product policies. The detailed capability/field matrix, control-owner procedures, jurisdiction-specific retention schedule, and feature acceptance criteria remain to be reviewed and separately authorized before engineering begins.
 
 ## Related documents
 
@@ -218,3 +218,15 @@ This is a proposed feature specification, not an approved implementation task. I
 - [End-to-end workflows](../product/user-journeys.md)
 - [Security baseline](../architecture/security.md)
 - [Threat model](../architecture/threat-model.md)
+
+## 16. Approved policy alignment — D-04–D-07, D-09 and D-10
+
+The following policy decisions are approved in [decision 0003](../decisions/0003-trust-operations-and-access-control.md) and [decision 0004](../decisions/0004-mvp-launch-and-operating-policy.md):
+
+- Creator access is a separately granted capability; account creation or profile completion never grants it automatically.
+- Staff capabilities may coexist, but resource-level conflicts prohibit review/publication of a listing a person owns, authored or materially contributed to. Support is assigned-case only; exceptional administrator access is purpose-bound, audited and reviewable.
+- Former creator access is revoked immediately on subsequent server authorization checks. Open inquiries move to assigned support; successor access requires explicit, audited, scoped reassignment and privacy review. No automatic inheritance.
+- Public creator profile data is explicitly classified and minimal. Creator capability or profile review is not a “verified creator” claim.
+- Retention is defined by record class and purpose with jurisdiction-specific legal review, legal-hold handling and deletion of derived copies/backups. No retention period is selected here.
+
+These are approved product policies, not a completed staff operating procedure, privacy assessment, retention schedule, or implementation authorization.
