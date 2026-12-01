@@ -19,8 +19,8 @@ Do not retroactively present proposals as accepted decisions.
 | Record | Subject | Status |
 |---|---|---|
 | [0001 — Modular monolith evaluation](0001-modular-monolith-evaluation.md) | Architecture direction evaluation | Evaluation only; no architecture selection |
-| [0002 — Listing publication and inquiry workflow](0002-listing-publication-and-inquiry-workflow.md) | D-01 approval/publication, D-02 inquiry states, D-03 creator decline | Proposed; awaiting product approval |
+| [0002 — Listing publication and inquiry workflow](0002-listing-publication-and-inquiry-workflow.md) | D-01 approval/publication, D-02 inquiry states, D-03 creator decline | Accepted — D-01, D-02 and D-03 approved 2026-12-01 |
 
 ## Current status
 
-No formal architecture decisions or D-01–D-03 product workflow decisions have been accepted. Product direction and validation plan remain working hypotheses.
+No formal architecture decision has been accepted. Product workflow decisions D-01–D-03 are accepted; other product and operating policies remain open. Product direction and validation plan remain working hypotheses.
