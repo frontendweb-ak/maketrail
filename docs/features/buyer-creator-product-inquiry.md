@@ -1,7 +1,7 @@
 # COMMS-003 — Buyer-to-creator product inquiry
 
-**Status:** Draft feature specification — D-02–D-08, D-13–D-14 policy alignment recorded; implementation not approved  
-**Version:** 0.1  
+**Status:** Draft feature specification — inquiry contract proposed for product-owner review; implementation not approved  
+**Version:** 0.2  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
 **Owner:** Product, Trust & Operations (to be assigned)  
@@ -410,3 +410,98 @@ This remains a draft feature specification, not an approved implementation task.
 - **Support (D-14):** a named accountable owner, backup, assignment and escalation process are required before live inquiry intake. Do not promise response times until capacity is demonstrated.
 
 Still unresolved: authenticated-only versus guest inquiry, exact buyer fields disclosed to creators, channel/provider selection, legal schedules, and operational assignments. These are not silently decided by D-08–D-14.
+
+
+## 15. Proposed MVP inquiry contract — product-owner review required
+
+**Status:** Proposed baseline derived from the approved inquiry-first MVP boundary. This section is not yet approved as a detailed feature contract and does not authorize API/schema implementation. Where this section is more specific than earlier draft language, use it as the current proposal for review.
+
+### 15.1 Creation form and data minimization
+
+| Field | Requirement | Visibility / handling |
+|---|---|---|
+| Product/listing | Required, server-derived from the product page | Immutable relationship; client cannot select a creator recipient |
+| Message / question | Required; one free-text field | Visible to the buyer, currently routed creator, and assigned support |
+| Intended use / outcome | Optional short field | Visible only to the same authorized inquiry participants |
+| Relevant stack and versions | Optional; buyer may select/enter only what is relevant | Visible only to the same authorized inquiry participants |
+| Timeline | Optional, coarse preference (for example: no fixed date / within a month / later) | Explicitly not a creator delivery commitment |
+| Buyer identity | Authenticated account is required | Buyer sees own account identity; creator-facing identity/disclosure requires the privacy decision below |
+| Contact details | Not collected by this form | Email, phone, address, organization name and external handles are not exposed to creator |
+| Budget | Not collected in the initial MVP form | May be reconsidered only with evidence and a separate privacy/product review |
+| Attachments | Not supported | No files, credentials, repository links requiring access, or confidential third-party data |
+
+Do not require a separate subject field: the product title and a short message preview identify the inquiry in lists. The form should explain why each optional field is useful and allow submission without it. The message field must warn users not to include secrets, credentials, personal data they do not need to share, or confidential third-party information. Apply documented length limits and server-side validation.
+
+### 15.2 Identity and disclosure
+
+- Authentication is mandatory; the public visitor can browse but cannot create or read inquiries.
+- The server derives buyer ID, product ID, listing revision, and current authorized creator routing. Client-supplied buyer/creator IDs are ignored.
+- The creator sees only the submitted inquiry fields and subsequent party-visible messages needed to respond. They do not receive buyer email, phone, address, organization details, or external contact handles.
+- Platform-mediated messaging is the proposed communication channel. No direct email relay, contact reveal, or off-platform contact exchange is included in the initial form/workflow.
+- Whether the creator sees a buyer-chosen display name or a neutral “Buyer” label is unresolved and requires explicit privacy/product approval before the screen and API contracts are frozen.
+- Support access is limited to assigned cases and purpose; support messages are visibly labeled. Internal notes remain separate and hidden from both parties.
+- No field may be added merely because it is convenient for sales qualification. Any additional personal or project field needs a stated purpose, necessity, visibility, retention and privacy review.
+
+### 15.3 Message and reply rules
+
+- One persisted inquiry thread is scoped to one product listing and the listing revision asked about.
+- The initial message is created with the inquiry as one recoverable operation; success is shown only after persistence.
+- Party messages are plain text, append-only and attributed. A correction is a new message; ordinary users cannot edit or delete sent messages.
+- No attachments, arbitrary HTML, scripts, embeds, or automatic server-side link fetching.
+- Buyer and creator messages are visible only to the buyer, currently authorized routed creator, and assigned support under current access policy. A creator change never silently transfers historical access.
+- A creator may respond, request specific clarification, or explicitly decline with a safe buyer-visible reason. A decline closes the inquiry; there is no separate Declined status.
+- A buyer may reply while awaiting buyer/creator action, withdraw an active inquiry, or close it when no further response is needed. A closed/withdrawn thread cannot be reopened by either party.
+- Assigned support may intervene, route, close or reopen only under the approved policies, with actor, reason and audit history. Reopening a closed inquiry returns it to operator review; it does not erase prior history.
+- A message does not constitute a quote acceptance, contract, license grant, purchase, payment or delivery instruction.
+
+### 15.4 Canonical status and transition contract
+
+The canonical state means the next responsible actor. The six approved states are:
+
+| State | Next responsible actor | Meaning |
+|---|---|---|
+| Awaiting creator | Routed creator | Inquiry is persisted and available to the authorized creator |
+| Awaiting buyer | Buyer | Creator/support has asked for information or sent a response requiring buyer follow-up |
+| Needs operator review | Assigned support | Routing, safety, rights, access or support intervention is required |
+| Closed | None | Concluded with an attributed reason; only explicit support reopening is possible |
+| Withdrawn | None | Buyer has withdrawn; terminal for ordinary party actions |
+| Submitted | System / routing | Transient persisted state only while routing is completed; it must not remain stuck without an operational recovery path |
+
+Transition rules:
+1. Successful submission becomes Awaiting creator when eligibility and routing succeed; otherwise it becomes Needs operator review. Submitted is not a normal long-lived queue.
+2. A creator response or clarification request moves the inquiry to Awaiting buyer.
+3. A buyer reply moves Awaiting buyer to Awaiting creator only after current listing, account and creator authorization are rechecked. If the creator is no longer eligible, route to Needs operator review.
+4. Creator decline moves the inquiry to Closed with a buyer-visible safe reason and an audit event.
+5. Buyer withdrawal moves an active inquiry to Withdrawn. Buyer close moves an active inquiry to Closed with a buyer-attributed reason.
+6. Assigned support may route to a currently authorized creator, request buyer information, close with a reason, or reopen Closed to Needs operator review. Support cannot reopen Withdrawn for ordinary party messaging.
+7. Every transition checks current actor authorization, resource relationship, assignment, listing status where relevant, and expected current state. Stale concurrent transitions must fail safely rather than overwrite a newer state.
+8. Messages and status transitions are separate records; notification delivery does not determine or roll back status.
+
+### 15.5 Notification behavior
+
+- In-app inquiry history is authoritative. Notifications are asynchronous prompts to return.
+- Email is the only candidate channel for this MVP; provider, delivery guarantee and legal basis are not selected.
+- Notify only the relevant authorized party about a new inquiry, new reply, clarification request, withdrawal/closure, support intervention or reassignment.
+- Use minimal content and authenticated links. Do not include full message bodies, project context, contact details, credentials or sensitive moderation information in email.
+- Failed notification delivery never rolls back a persisted inquiry or message; retries must not duplicate the underlying record.
+
+### 15.6 Product decisions still required before contract freeze
+
+1. **Creator-facing buyer identity:** neutral “Buyer” label versus buyer-chosen in-platform display name. Do not expose legal name, email, phone or company by default.
+2. **Buyer close versus withdraw:** confirm whether both actions are needed in the UI or whether one clear “Close inquiry” action should be used for buyer-initiated completion. The state model distinguishes Closed from Withdrawn, but the user-facing distinction needs validation.
+3. **Optional context fields:** validate whether intended use, stack/version and coarse timeline materially improve creator responses in the chosen initial category. Keep them optional until evidence supports making any required.
+4. **Response operating model:** confirm who owns unanswered inquiries and escalation while the named support owner/backup remains unassigned.
+5. **Retention and privacy:** actual record-class periods, notice, lawful basis, deletion and jurisdiction remain legal/privacy gates under D-09/D-13.
+
+### 15.7 Acceptance examples for the proposed contract
+
+- An unauthenticated visitor can browse a published listing but cannot create or retrieve an inquiry.
+- A buyer can submit with only the required message; optional context can be left blank.
+- A client cannot redirect an inquiry to another creator or spoof the buyer identity.
+- The creator cannot retrieve buyer contact fields or another creator's inquiries.
+- A buyer cannot retrieve another buyer's inquiry by changing an identifier.
+- A creator who loses listing authorization immediately loses access to the inquiry; open cases follow the approved support-routing policy.
+- A duplicate network retry does not create a second inquiry/message.
+- A failed email does not undo the persisted inquiry or reply.
+- Closed and Withdrawn inquiries reject ordinary party messages; only the explicitly authorized support reopen path applies to Closed.
+- No inquiry UI or notification describes the interaction as purchase, order, quote acceptance, license grant or delivery entitlement.
