@@ -171,5 +171,6 @@ After implementation:
 - [System design](system-design.md)
 - [Security baseline](security.md)
 - [Risk register](risk-register.md)
+- [Workflow consistency and failure-mode review](workflow-consistency-review.md)
 - [Transaction lifecycle](../product/transaction-lifecycle.md)
 - [Market validation plan](../strategy/market-validation.md)
