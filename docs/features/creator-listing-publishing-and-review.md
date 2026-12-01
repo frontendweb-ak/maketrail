@@ -145,8 +145,9 @@ Creators cannot self-approve, self-publish, assign reviewers, edit review outcom
    - **Approve** with a checklist/outcome and any bounded public review statement permitted by policy.
 6. Reviewers cannot edit submitted content or represent creator declarations as independently verified.
 7. Reviewer decisions record actor, timestamp, revision ID, decision, reason, checklist outcome, evidence references, and policy version.
-8. A reviewer cannot publish their own listing. Whether approval automatically publishes or requires a separate authorized publication action is an open decision; the safer baseline is a distinct publish transition by an authorized publishing operator or policy-controlled service.
-9. Review assignment, reassignment, and override are restricted and audited.
+8. Reviewer approval and publication are separate proposed transitions. Approval does not make the listing public.
+9. An actor with explicit publishing permission (separate from reviewer permission) publishes the exact approved revision. The same person may hold both capabilities only if the resource-level conflict policy permits it; the reviewer cannot publish a listing they authored or materially contributed to.
+10. Review assignment, reassignment, and override are restricted and audited.
 
 ### 6.4 Publication and post-publication changes
 
