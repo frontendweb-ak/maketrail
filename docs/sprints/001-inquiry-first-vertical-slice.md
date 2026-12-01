@@ -33,7 +33,7 @@ Checkout, payment collection, orders, quote acceptance, entitlements, managed do
 ### 0. Start gate — resolve only the slice blockers
 
 - Select one initial category and record at least one concrete buyer problem plus a small credible set of candidate products with creator/rights/license evidence.
-- Approve the three inquiry defaults in section 15.6 of [the inquiry feature specification](../features/buyer-creator-product-inquiry.md): creator-facing identity, Close versus Withdraw, and optional context fields.
+- Implement the three approved inquiry defaults in section 15.6 of [the inquiry feature specification](../features/buyer-creator-product-inquiry.md) and decision 0006: creator-facing identity, Close versus Withdraw, and optional context fields.
 - Confirm the minimum first-slice resource and field-visibility rules from the [authorization matrix](../product/authorization-matrix.md). Do not expand this into a full future-role specification.
 - Confirm the delivery team, budget and constraints sufficiently to choose a simple, reversible implementation approach.
 - Select the screens actually needed. MT-PDP-001 and MT-CRT-INQ-001 are approved desktop references. MT-BUY-INQ-001 remains approval-pending and its existing quote/order-oriented concept is not an implementation target. Approve a revised inquiry-only buyer design before implementing that screen.
