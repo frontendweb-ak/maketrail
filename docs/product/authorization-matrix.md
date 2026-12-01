@@ -18,13 +18,13 @@ This document translates the proposed workflows in [User journeys](user-journeys
 7. No person may review, approve, independently verify or publish a listing they own, authored or materially contributed to; declared conflicts also disqualify.
 8. Every privileged decision and sensitive access records actor, timestamp, target, action, reason where applicable, and outcome.
 9. Client-supplied IDs, role names, status values, or organization claims are never trusted without server-side checks.
-10. Authenticated buyer inquiry is the working baseline. Guest/anonymous inquiry remains unresolved and disabled unless separately approved. Organization workspaces, checkout, order, payout, and entitlement permissions are outside this baseline.
+10. Authenticated buyer inquiry is required by the approved MVP scope. Guest/anonymous inquiry is excluded from this release. Organization workspaces, checkout, order, payout, and entitlement permissions are outside this baseline.
 
 ## 2. Actors
 
 | Actor | Meaning | Baseline access |
 |---|---|---|
-| Visitor | Unauthenticated public user | Published catalog and public listing/profile fields; may start an inquiry only if guest inquiry is later approved |
+| Visitor | Unauthenticated public user | Published catalog and public listing/profile fields; cannot create or read inquiries |
 | Buyer | Authenticated user who submitted an inquiry | Own inquiries and buyer-visible responses |
 | Creator | User authorized for a creator profile/listing | Own creator resources and inquiries routed to those listings |
 | Listing reviewer | Explicitly assigned reviewer permission | Assigned listing submissions, rights evidence, review decisions |
@@ -48,7 +48,7 @@ Legend: **Yes** = allowed within stated relationship; **No** = denied; **Limited
 | Read rights/review evidence | No | No | Own submitted evidence/status only | Assigned | Case-limited | Exceptional |
 | Request changes / approve / reject | No | No | No | Assigned; conflict check | No | Exceptional audited override |
 | Suspend / unpublish listing | No | No | Request only | Authorized reviewer | Escalate only | Emergency authority |
-| Create product inquiry | No (guest path not approved) | Yes, authenticated buyer only | Yes, only when acting as authenticated buyer | No | No | No |
+| Create product inquiry | No | Yes, authenticated buyer only | Yes, only when acting as authenticated buyer on another creator's product | No | No | No |
 | Read inquiry | No | Own only | Routed to own listing | No by default | Assigned case only | Exceptional |
 | Respond to inquiry | No | Own buyer response | Routed inquiry only | No | Only as operator, visibly attributed | Exceptional |
 | Change inquiry routing/status | No | Withdraw/close own inquiry within policy | Respond/request clarification/decline | No | Assigned case actions | Exceptional |
@@ -153,7 +153,7 @@ Audit records should be append-only to ordinary application roles. Retention is 
 
 | Decision | Current proposal | Must be resolved by |
 |---|---|---|
-| Buyer inquiry identity | Require authenticated account for private inquiry history; evaluate verified-email guest inquiry separately | Product/privacy |
+| Buyer inquiry identity | Authenticated account required; guest inquiry excluded from this MVP scope | Product/privacy |
 | Contact disclosure | Keep buyer contact private; use controlled communication first | Product/privacy |
 | Reviewer/support separation | D-07 approved: multiple grants allowed with resource-level conflicts; support assigned-case only | Security/operations |
 | Creator onboarding | D-05 approved: explicit operator grant after lightweight eligibility checks; exact operating procedure remains | Product/operations |
@@ -196,3 +196,8 @@ This matrix must implement the approved policies in [decision 0003](../decisions
 - **D-14 support:** named accountable owner, backup, assignment and escalation required before live inquiry intake; no unsupported SLA.
 
 The action/resource and field-level tables above remain a working matrix and require detailed security/operations review. These policy approvals do not constitute authorization-matrix freeze or implementation approval.
+
+
+## 12. Inquiry contract alignment
+
+The approved MVP scope excludes guest inquiry. The proposed detailed inquiry fields, message visibility, buyer identity presentation and status-transition behavior are specified in [COMMS-003](../features/buyer-creator-product-inquiry.md), section 15. That detailed contract remains pending product-owner review and security/operations review; this matrix does not freeze it. In particular, creator-facing buyer display identity and any contact disclosure beyond platform-mediated messaging must remain unresolved/denied until explicitly approved.
