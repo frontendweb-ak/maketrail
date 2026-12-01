@@ -60,40 +60,53 @@ Legend: **Yes** = allowed within stated relationship; **No** = denied; **Limited
 
 ## 4. Listing lifecycle permissions
 
+This table follows the proposed shared contract in [the cross-feature contract review](../architecture/feature-contract-review.md). It is not an approved implementation policy.
+
 | Transition/action | Authorized actor | Required controls |
 |---|---|---|
-| Draft → Submitted | Listing creator | Creator relationship verified; required fields and rights declaration complete; submitted revision captured |
-| Submitted → Changes requested | Assigned reviewer | Reason and actionable feedback required |
-| Submitted → Approved / Published | Assigned reviewer other than listing creator | Rights/license review outcome recorded; publication applies only to reviewed revision |
-| Submitted → Rejected | Assigned reviewer other than listing creator | Reason and policy basis recorded; appeal/escalation route defined |
-| Published → Suspended | Authorized reviewer or emergency operator | Scope, reason, effective time, affected inquiries, and notice decision recorded |
-| Suspended → Published | Authorized reviewer | Restriction resolved; fresh review where material changes occurred |
-| Any active state → Archived / Unpublished | Creator may request; authorized reviewer executes where policy requires | Existing inquiry handling and public discoverability addressed |
+| Draft → Submitted | Listing creator | Current creator capability and resource relationship; required fields/declarations complete; immutable submitted revision captured |
+| Submitted → In review | System or assigned reviewer workflow | Assignment and conflict checks; exact submitted revision fixed |
+| In review → Changes requested | Assigned reviewer | Actionable reason and field references; reviewer is not conflicted |
+| In review → Rejected | Assigned reviewer | Reason/policy basis and appeal route; reviewer is not conflicted |
+| In review → Approved | Assigned reviewer | Decision bound to exact immutable revision; approval does not publish |
+| Approved → Published | Actor with explicit publishing permission | Recheck approved revision, current listing state and suspension restrictions; record publisher and audit |
+| Published → New draft revision | Listing creator | Existing public revision remains unchanged until new revision is reviewed and published |
+| Published → Suspended / Unpublished | Authorized moderation/publishing operator | Scope, reason, effective time, inquiry disposition and audit; public reads fail closed |
+| Suspended → Approved / Published | Authorized reviewer then publishing actor | Restriction resolved; required fresh review; publication is a separate action |
+| Any eligible creator-owned draft/submission → Withdrawn | Listing creator, subject to policy | Preserve review/audit history; cannot withdraw a published record to erase history |
 
-Approval means the listing passed the defined publication review. It does not mean the software was executed, security-certified, independently compatibility-tested, or guaranteed production-safe.
+Approval means the exact revision passed the defined publication review. It does not mean the software was executed, security-certified, independently compatibility-tested, or guaranteed production-safe.
 
 ## 5. Inquiry lifecycle permissions
 
-The following transition rules apply to the proposed inquiry states in [User journeys](user-journeys.md). Exact labels can be finalized in feature specifications.
+The proposed canonical states are **Submitted, Awaiting creator, Awaiting buyer, Needs operator review, Closed, Withdrawn**. State represents the next responsible actor. This is a shared proposal, not an approved state machine.
 
 | From | To | Who may initiate | Conditions |
 |---|---|---|---|
-| Submitted | Awaiting creator | System/operator | Product is still eligible; inquiry passes abuse checks and is routed |
-| Submitted | Needs operator review | System/support | Moderation, routing, or policy issue requires intervention |
-| Submitted | Withdrawn | Buyer | Buyer owns inquiry |
-| Awaiting creator | Response received | Routed creator | Creator is authorized for the product; response is attributable |
-| Awaiting creator | Needs buyer information | Routed creator or assigned support | Specific clarification requested |
-| Awaiting creator | Closed | Buyer or assigned support | Buyer may close own inquiry; support records reason |
-| Response received | Needs buyer information | Routed creator or assigned support | Clarification is needed |
-| Response received | Closed | Buyer or assigned support | Closure reason captured where operator closes |
-| Needs buyer information | Awaiting creator | Buyer | Buyer supplies requested information; re-route to authorized creator |
-| Needs buyer information | Closed | Buyer or assigned support | Closure reason captured where operator closes |
-| Needs operator review | Awaiting creator | Assigned support | Issue resolved and creator routing remains valid |
+| Submitted | Awaiting creator | System/routing process | Listing is eligible; current authorized creator is resolved |
+| Submitted | Needs operator review | System or assigned support | Routing, abuse, eligibility or policy issue requires intervention |
+| Submitted | Withdrawn | Buyer | Buyer owns inquiry; initial processing has not made withdrawal invalid |
+| Awaiting creator | Awaiting buyer | Routed creator | Attributed response or explicit clarification request is persisted |
+| Awaiting creator | Needs operator review | Assigned support/system policy | Issue requires intervention; reason and assignment recorded |
+| Awaiting creator | Closed | Routed creator via explicit decline; buyer; or assigned support | Creator decline requires buyer-visible standard reason and audit; buyer/support closure requires reason where applicable |
+| Awaiting creator | Withdrawn | Buyer | Buyer owns inquiry; withdrawal is recorded and further party messaging blocked |
+| Awaiting buyer | Awaiting creator | Buyer | Requested information supplied; current creator routing revalidated |
+| Awaiting buyer | Needs operator review | Assigned support/system policy | Routing, abuse or policy issue requires intervention |
+| Awaiting buyer | Closed | Buyer or assigned support | Closure reason/outcome recorded |
+| Awaiting buyer | Withdrawn | Buyer | Buyer owns inquiry; terminal for ordinary party messaging |
+| Needs operator review | Awaiting creator | Assigned support | Issue resolved and current creator routing remains valid |
+| Needs operator review | Awaiting buyer | Assigned support | Buyer action is explicitly required |
 | Needs operator review | Closed | Assigned support | Resolution and reason recorded |
-| Closed | Reopened | Support only | Explicit support request and reason; preserve prior history |
-| Withdrawn | Closed | System/support | Terminal housekeeping; no further creator response |
+| Closed | Needs operator review | Assigned support | Explicit reopen request/reason; preserve closure history |
+| Withdrawn | — | — | Terminal for ordinary party messaging; no ordinary reopen |
 
-A creator must not silently close or erase a buyer inquiry. A buyer cannot change routing, operator notes, or another party's response. A support operator cannot impersonate a buyer or creator.
+Controls:
+- All transitions recheck current principal, capability, resource relationship, assignment, listing eligibility where relevant, and expected current state.
+- Messages and status changes are attributed separately; ordinary users cannot edit or erase another party's messages.
+- A creator cannot silently close an inquiry. Decline is an explicit close action with a reason.
+- Support cannot impersonate a buyer or creator.
+- Stale or concurrent transitions cannot overwrite a newer state; reject conflicts and preserve audit history.
+- The system must not automatically transfer historical inquiry access to a new creator.
 
 ## 6. Field-level visibility and disclosure
 
