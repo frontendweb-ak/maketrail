@@ -137,30 +137,34 @@ A buyer may not:
 
 ## 7. Proposed inquiry lifecycle
 
-| State | Meaning | Primary next action |
+**Status:** Shared proposed contract aligned with [the cross-feature contract review](../architecture/feature-contract-review.md); not approved for implementation.
+
+The canonical status describes **who is expected to act next**, not the author of the most recent message.
+
+| State | Meaning | Allowed next outcomes (subject to actor and conditions) |
 |---|---|---|
-| Submitted | Inquiry persisted; routing/abuse checks pending | System routes or sends to operator review |
-| Awaiting creator | Routed and waiting for creator response | Creator responds |
-| Response received | Creator has replied; buyer action may be needed | Buyer replies or closes |
-| Needs buyer information | Creator/support requested clarification | Buyer provides information |
-| Needs operator review | Routing, abuse, policy, or support intervention required | Assigned support reviews |
-| Closed | Conversation is no longer active | Support may reopen under policy |
-| Withdrawn | Buyer withdrew the inquiry | No further creator response |
+| Submitted | Inquiry and initial message are persisted; routing/eligibility processing is pending | Awaiting creator, Needs operator review, Withdrawn |
+| Awaiting creator | Inquiry is routed to an authorized creator; creator action is next | Awaiting buyer, Needs operator review, Closed, Withdrawn |
+| Awaiting buyer | Creator or support has requested buyer information; buyer action is next | Awaiting creator, Needs operator review, Closed, Withdrawn |
+| Needs operator review | Assigned support action is next | Awaiting creator, Awaiting buyer, Closed |
+| Closed | Inquiry is concluded with an attributed reason/outcome | Needs operator review only through an explicit support reopen action |
+| Withdrawn | Buyer withdrew the inquiry | Terminal for ordinary party messaging; administrative retention does not reopen party messaging |
 
-Lifecycle rules:
-- Status changes are server-controlled and validated against persisted state.
-- Every state transition records actor/system, time, reason where applicable, and prior/new state.
-- Sending a message and changing state must be consistent; if one operation fails, the UI must not claim both succeeded.
-- A creator response can move Awaiting creator to Response received. If the creator explicitly requests information, move to Needs buyer information.
-- A buyer reply to Needs buyer information returns the inquiry to Awaiting creator.
-- A buyer can withdraw their own active inquiry; the creator is notified and further creator responses are blocked.
-- A buyer or assigned support can close an active inquiry. Creator-initiated closure is not allowed in the baseline unless a policy-approved decline/closure action is modeled distinctly.
-- Support may reopen a closed inquiry only after an explicit request/reason; prior messages and closure history remain intact.
-- Withdrawn is terminal for normal party messaging; support may perform administrative closure only.
-- Listing suspension does not erase existing inquiries. It blocks new inquiries and routes existing open cases to a defined handling path (notify, pause, close, or support review) based on the suspension reason.
-- Creator capability revocation or removal from listing ownership stops new creator access. Existing inquiry handling must be reassigned or moved to support; it must not become orphaned or silently expose the buyer's data to a new party.
+### Transition rules
 
-The exact labels and permitted transitions must remain consistent with [the authorization matrix](../product/authorization-matrix.md).
+1. Successful creation persists the inquiry and initial message together, then routes it to **Awaiting creator** if the listing remains eligible and routing succeeds. If routing or policy review requires intervention, use **Needs operator review**. The transient Submitted state must not become a permanent orphaned queue.
+2. A creator response without a clarification request moves Awaiting creator to Awaiting buyer. A creator response requesting specific information also moves to Awaiting buyer.
+3. A buyer reply from Awaiting buyer moves to Awaiting creator, after rechecking the current authorized recipient.
+4. A creator may **decline** an inquiry as an explicit action. The inquiry moves to Closed with a standard buyer-visible reason, actual actor, timestamp and audit event. Decline is not a separate top-level state; creators cannot silently close or erase inquiries.
+5. A buyer may close or withdraw their own active inquiry under the approved UX policy. Withdrawal is terminal for ordinary party messaging.
+6. Assigned support may move an inquiry to Needs operator review, request buyer information, restore valid creator routing, close with a reason, or reopen Closed to Needs operator review. Support actions are visibly attributed and audited.
+7. No ordinary party message or status action is allowed after Closed or Withdrawn. A support reopen is an explicit new transition; it does not erase prior closure history.
+8. Every transition checks current account state, capability, resource relationship, support assignment, listing eligibility where relevant, and expected current state on the server.
+9. Messages are independently attributed and append-only for ordinary users. A message does not itself prove delivery of a notification.
+10. Competing actions must not silently overwrite a newer state. A stale transition is rejected or returned as a conflict while preserving any separately valid message according to the final operation contract.
+11. Suspension, creator revocation and reassignment follow the explicit disposition policy in [the cross-feature contract review](../architecture/feature-contract-review.md); historical access is never transferred automatically.
+
+These semantics are proposed for cross-document consistency only. Product, operations, privacy and security owners must approve the transition graph and closure/withdrawal semantics before API or schema design.
 
 ## 8. Routing and ownership
 
@@ -352,7 +356,7 @@ Audit records include actor/system, target inquiry/message, action, timestamp, o
 | Guest inquiry | Excluded; authenticated buyer only | Product/privacy |
 | Contact disclosure | Platform-mediated; private by default | Product/privacy/legal |
 | Creator recipient model | Listing owner/authorized creator resolved server-side | Creator publishing and ownership model |
-| Creator decline/closure | Distinct decline action or support-mediated close; no silent closure | Product/operations |
+| Creator decline/closure | Explicit decline closes with a buyer-visible reason, actor and audit; no silent closure | Product/operations |
 | Inquiry form fields | Short message plus optional use-case/stack/timeline context | Initial category and buyer evidence |
 | Budget field | Optional only if proven useful | Buyer validation/privacy |
 | Attachments | Excluded initially | Demonstrated need and secure storage design |
