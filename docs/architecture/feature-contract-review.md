@@ -1,7 +1,7 @@
 # Cross-feature contract review
 
 **Status:** Review completed; D-01–D-15 and inquiry contract defaults (decision 0006) approved; implementation-readiness gates remain  
-**Version:** 0.1  
+**Version:** 0.2  
 **Last updated:** 2026-12-01  
 **Scope:** Identity/access, public catalog, creator publishing/review, buyer-creator inquiry, and their shared product/architecture documents
 
