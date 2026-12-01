@@ -20,6 +20,7 @@ Do not retroactively present proposals as accepted decisions.
 |---|---|---|
 | [0001 — Modular monolith evaluation](0001-modular-monolith-evaluation.md) | Architecture direction evaluation | Evaluation only; no architecture selection |
 | [0002 — Listing publication and inquiry workflow](0002-listing-publication-and-inquiry-workflow.md) | D-01 approval/publication, D-02 inquiry states, D-03 creator decline | Accepted — D-01, D-02 and D-03 approved 2026-12-01 |
+| [0003 — Trust operations and access control](0003-trust-operations-and-access-control.md) | D-04 suspension, D-05 creator capability, D-06 historical inquiry access, D-07 staff role conflicts | Proposed; awaiting product/control-owner approval |
 
 ## Current status
 
