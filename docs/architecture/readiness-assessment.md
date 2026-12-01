@@ -1,7 +1,7 @@
 # Maketrail architecture readiness assessment
 
 **Status:** Working assessment — product policy decisions D-01–D-15 and inquiry contract defaults (decision 0006) approved; not an architecture approval  
-**Version:** 0.4  
+**Version:** 0.5  
 **Last updated:** 2026-12-01  
 **Working branch:** `develop`  
 **Purpose:** Identify the decisions and evidence needed to move from product definition into formal architecture without duplicating existing strategy, requirements, or design documents.
