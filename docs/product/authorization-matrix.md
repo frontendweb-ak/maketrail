@@ -1,7 +1,7 @@
 # MVP authorization and action matrix
 
 **Status:** Working proposal — D-01–D-15 and decision 0006 product policies approved; detailed authorization matrix not approved or frozen  
-**Version:** 0.2  
+**Version:** 0.3  
 **Last updated:** 2026-12-01  
 **Scope:** Inquiry-first productized MVP; commerce and organization permissions are excluded unless separately approved.
 
