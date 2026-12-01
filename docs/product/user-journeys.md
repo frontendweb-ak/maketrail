@@ -232,7 +232,7 @@ The shared proposal defines status by the next responsible actor:
 | Closed | Concluded with attributed reason/outcome; support may explicitly reopen to operator review | Needs operator review |
 | Withdrawn | Buyer withdrew; terminal for ordinary party messaging | No ordinary transition |
 
-Creator decline is an explicit action that closes with a buyer-visible standard reason, actor and audit event; it is not a separate state. Support may reopen Closed with a reason. Historical access is not automatically transferred after creator changes. These are proposed semantics pending product/operations/security approval.
+Creator decline is an explicit action that closes with a buyer-visible standard reason, actor and audit event; it is not a separate state. Support may reopen Closed with a reason. Historical access is not automatically transferred after creator changes. These semantics are approved product policy under decision 0002; detailed implementation controls remain subject to security/operations review.
 
 ## 12. Remaining workflow choices and implementation gates
 
