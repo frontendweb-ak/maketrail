@@ -1,6 +1,6 @@
 # Maketrail MVP end-to-end workflows
 
-**Status:** Working workflow definition — D-01–D-14 product policies approved; end-to-end workflow not approved or frozen  
+**Status:** Working workflow definition — inquiry-first MVP scope approved; detailed workflow and feature contracts not approved or frozen  
 **Version:** 0.2  
 **Last updated:** 2026-12-01  
 **Scope source:** [MVP scope](mvp-scope.md)  
@@ -17,7 +17,7 @@ These workflows refine the existing journey hypotheses into a candidate first-re
 3. Buyer opens a product detail page.
 4. Buyer reviews demo, documentation, changelog, compatibility, dependencies, license, maintenance, limitations, and support.
 5. Buyer compares shortlisted products.
-6. Buyer asks a technical question or requests a demo.
+6. An authenticated buyer submits a product-specific inquiry or requests a demo.
 7. Buyer decides whether to purchase, reject, or request implementation help.
 
 **Success outcome:** Buyer can make an informed decision without relying on unsupported quality claims.
@@ -120,8 +120,8 @@ The first release should prove the repeatable path from a visitor's software nee
 
 - Public visitors can browse published listings and open product details.
 - Product detail pages expose creator, product/version, supported environment claims, license, price or quote basis, demo/docs, delivery method, maintenance, support, and known limitations.
-- A visitor can submit a product-specific inquiry with project context and contact/follow-up details appropriate to the approved privacy model.
-- An authenticated buyer can review their own submitted inquiries and their status. Whether anonymous inquiry is allowed remains a product/privacy decision; do not expose inquiry data publicly.
+- Only an authenticated buyer can submit a product-specific inquiry; guest inquiry is excluded from the approved MVP scope.
+- An authenticated buyer can review only their own submitted inquiries, messages and status. Visitors cannot create or read inquiries.
 - A creator can create and maintain a creator profile, draft a product listing, submit it for review, and see review feedback.
 - A creator can respond to inquiries routed to that creator, subject to platform policy and controlled disclosure of buyer information.
 - An authorized operator can review listing completeness, rights declarations, licensing information, and policy compliance; request changes, approve, reject, suspend, or unpublish a listing; and manage inquiry/support cases.
@@ -144,7 +144,7 @@ A manually agreed acquisition outside the software workflow may be used only und
 1. **Enter discovery:** arrive through the marketplace home, a category/search result, or a shared product URL.
 2. **Find candidates:** browse the curated published catalog. MVP filters should be limited to validated fields such as category and supported technology; do not add advanced ranking or comparison tools by default.
 3. **Evaluate:** open product detail and inspect the problem solved, creator, product/version, compatibility claims, license, price/quote basis, docs/demo, delivery method, maintenance, known limitations, and support.
-4. **Resolve uncertainty:** submit a product-specific question or request a demo. The form asks only for information needed to route and answer the inquiry: project context, relevant stack/version, intended use, timeframe (optional), and a safe reply channel.
+4. **Resolve uncertainty:** authenticate, then submit a product-specific question or request a demo. The proposed minimal form requires one message; intended use, relevant stack/version and a coarse timeframe remain optional pending category evidence. Contact details and budget are not collected in the form.
 5. **Receive acknowledgement:** see a clear confirmation and reference. The inquiry follows the proposed next-actor status contract: Submitted, Awaiting creator, Awaiting buyer, Needs operator review, Closed, or Withdrawn. Message authorship is separate from status.
 6. **Continue privately:** buyer can view their own inquiry and authorized responses. No other buyer can discover it by changing an identifier or URL.
 7. **Decide next step:** buyer may continue discussion, decline, or proceed under separately agreed commercial terms. The MVP does not imply checkout unless that capability passes its own approval gate.
@@ -282,3 +282,8 @@ The policy baseline is approved; this workflow document is being reconciled to i
 - MVP screen set and feature-level acceptance/security test approval.
 
 These are implementation/launch gates and unresolved product choices, not a reopening of D-01–D-14 policy approvals.
+
+
+## 11. Inquiry contract alignment
+
+The approved MVP scope requires authenticated-only inquiry creation and excludes guest inquiry. The proposed detailed form, field visibility, messaging and state-transition contract is maintained in [COMMS-003](../features/buyer-creator-product-inquiry.md), section 15. That contract remains pending product-owner review; this journey document does not independently approve it. Do not reintroduce guest inquiry or buyer contact disclosure through screen copy or implementation.
