@@ -12,6 +12,7 @@
 - [Transaction lifecycle](product/transaction-lifecycle.md) — conceptual payment and fulfillment states
 
 - [Product listing field policy](product/listing-field-policy.md) — proposed shared listing core and category-specific field-selection method; initial category and mandatory fields remain unapproved
+- [Initial category evidence comparison](product/category-evidence-comparison.md) — desk-research coverage only; no category selected and no buyer/creator validation claimed
 
 ## Strategy
 - [Market validation plan](strategy/market-validation.md)
