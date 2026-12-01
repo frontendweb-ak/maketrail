@@ -1,7 +1,7 @@
 # Maketrail architecture readiness assessment
 
 **Status:** Working assessment — product policy decisions D-01–D-15 approved; not an architecture approval  
-**Version:** 0.3  
+**Version:** 0.4  
 **Last updated:** 2026-12-01  
 **Working branch:** `develop`  
 **Purpose:** Identify the decisions and evidence needed to move from product definition into formal architecture without duplicating existing strategy, requirements, or design documents.
@@ -29,7 +29,7 @@ This assessment is an index and readiness control, not a replacement for the lin
 | Product vision and target users | [Vision](../product/vision.md), [PRD](../product/prd.md), [personas](../product/personas.md) | Documented hypotheses; not validated | Yes — launch workflow must be grounded |
 | Market demand and supply | [Market validation plan](../strategy/market-validation.md) | Experiment proposed; no results are recorded in the plan | Yes |
 | MVP workflow and boundaries | [MVP scope](../product/mvp-scope.md), [user journeys](../product/user-journeys.md), [decision log](../decisions/README.md) | D-01–D-15 product policies/scope approved; detailed workflows and selected screen set remain unapproved | Yes |
-| Inquiry-first operating model | [MVP scope](../product/mvp-scope.md), [user journeys](../product/user-journeys.md), [decision 0004](../decisions/0004-mvp-launch-and-operating-policy.md) | Inquiry-first scope approved; detailed inquiry disclosure, authorization and support procedures remain open | Yes — for live inquiry intake and scope approval |
+| Inquiry-first operating model | [MVP scope](../product/mvp-scope.md), [user journeys](../product/user-journeys.md), [decision 0004](../decisions/0004-mvp-launch-and-operating-policy.md) | Inquiry-first scope approved; detailed inquiry disclosure and authorization remain open; support procedure is proposed | No — scope approval is complete; remaining controls gate implementation readiness or live intake |
 | Commerce and payment operating model | [Business model](../strategy/business-model.md), [transaction lifecycle](../product/transaction-lifecycle.md) | Seller/merchant responsibilities, payment provider, collection/payout, refunds and disputes unresolved | No — unless checkout or other commerce enters MVP scope |
 | Launch jurisdictions | [MVP scope — unresolved decisions](../product/mvp-scope.md), [decision 0004](../decisions/0004-mvp-launch-and-operating-policy.md) | Actual operating jurisdiction/corridor and applicable privacy/legal obligations not selected | Yes — before live public inquiry intake; commerce review additionally required for transactions |
 | Domain concepts and invariants | [Domain model](domain-model.md) | Conceptual concepts, record ownership, inquiry-first data flows, candidate consistency boundaries and transaction guidance documented; still proposed and unvalidated | No for discovery; yes for schema freeze |
@@ -67,9 +67,27 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 
 ## 4. Final product-policy and feature-contract gap review
 
-**Review outcome:** D-01–D-14 remain approved and are not reopened by this review. The remaining work has been separated by the milestone it actually blocks; unresolved commerce decisions must not be treated as blockers to an explicitly inquiry-first, no-checkout MVP.
+**Review outcome:** D-01–D-14 remain approved and are not reopened by this review; D-15 approved the inquiry-first MVP scope. The remaining work has been separated by the milestone it actually blocks; unresolved commerce decisions must not be treated as blockers to an explicitly inquiry-first, no-checkout MVP.
 
-### Must resolve for MVP scope and feature-contract approval
+### Resolve only what blocks the next milestone
+
+The MVP scope is already approved. Do not hold the project in product-definition indefinitely. Resolve only the small set of decisions needed for the next implementation slice; defer the rest to the relevant feature build or public-launch gate.
+
+**Before implementation authorization:**
+- Select one initial category and verify at least one real buyer problem plus a small, credible supply set with rights/license evidence.
+- Confirm the inquiry form's three proposed defaults in [the inquiry feature contract](../features/buyer-creator-product-inquiry.md): creator-facing display identity, Close versus Withdraw, and optional context fields. These can be approved as a narrow product decision; do not reopen the approved MVP boundary.
+- Agree the minimum resource/field authorization rules for the first slice. Do not attempt to specify every future role or every hypothetical state before implementation.
+- Select only the screens required for that slice and use the existing mockup register; do not create mockups for deferred capabilities.
+- Capture team, budget and delivery constraints sufficient to choose a simple, reversible architecture.
+
+**Before live public inquiry intake:**
+- Assign a real support owner and backup, confirm coverage and escalation contacts, and demonstrate the minimum support walkthrough.
+- Complete jurisdiction-specific privacy/legal review, user notices, retention and notification requirements.
+- Verify the implemented authorization, audit, abuse controls, recovery and incident procedures for the actual release.
+
+**Not a prerequisite for the first build:** full commerce design, multi-jurisdiction payments, exhaustive future-state workflow contracts, detailed support staffing for capabilities not in MVP, or a complete specification of every failure scenario. Keep the existing analysis as reference; turn relevant scenarios into tests when implementing the affected feature.
+
+### Must resolve for MVP scope and feature-contract approval (historical checklist; scope itself is approved)
 
 1. **Initial category and listing contract:** select one evidence-led category and publish its required/optional field matrix. The category is not chosen by D-11 itself.
 2. **Buyer inquiry and privacy contract:** confirm the authenticated buyer fields, what the routed creator can see, whether replies stay platform-mediated, and the privacy notice. Guest inquiry remains disabled unless separately approved.
@@ -108,7 +126,7 @@ These activities are useful before every business decision is settled, provided 
 5. **Technology evaluation criteria:** define criteria before scoring vendors or frameworks: team familiarity, security support, deployment/rollback, observability, data integrity, regional support, cost and exit/portability.
 6. **Mockup reconciliation:** resolve the remaining screen approvals in the mockup register and specify only screens that survive MVP scope selection. Do not design every future feature in detail.
 
-These are discovery tasks, not permission to create production infrastructure or application code.
+These are discovery tasks, not permission to create production infrastructure or application code. Do not expand this list into additional documentation rounds unless a concrete blocker or new evidence requires it.
 
 ## 6. Architecture freeze exit criteria
 
@@ -141,7 +159,23 @@ Passing this checklist authorizes an architecture review, not automatically an i
 | 6 | Specify only MVP screens and interaction states | [Mockup register](../design-system/mockup-register.md), [design foundations](../design-system/foundations.md) | Approved implementation-ready specifications |
 | 7 | Conduct architecture review | This assessment plus linked sources | Recorded approval, accepted risks and explicit implementation authorization |
 
-## 8. Governance and status changes
+## 8. Lean delivery reset — recommendation
+
+The recent documentation sequence has become more detailed than the current evidence and MVP stage justify. The repository already contains sufficient reference material for product boundaries, roles, lifecycle risks, threat scenarios and support operations. Further expansion of these documents is not the next priority.
+
+From this point:
+
+1. **Freeze documentation expansion, not product learning.** Do not create another policy, architecture or workflow document unless it resolves a specific blocker, records a real decision, or supports an implementation task.
+2. **Treat approved scope as fixed.** Do not revisit D-01–D-15 without new evidence and a formal change request.
+3. **Use proposals as working assumptions.** The three inquiry choices in section 15.6 of the inquiry feature spec need a focused approval, not another round of analysis. If approved, carry them into the first implementation slice.
+4. **Build one vertical slice after explicit authorization.** The recommended first slice is: published product detail → authenticated buyer inquiry → creator receives and replies → buyer sees the persisted response. Include only the minimum creator listing/review and operator controls needed to seed and safely operate that path.
+5. **Apply security proportionately, not optionally.** Server-side authorization, private buyer data, audit of privileged actions, rate limiting, safe content handling, backup/recovery and a support escalation path remain essential. Implement and test each control with the feature that needs it; do not attempt to prove every hypothetical failure before any code exists.
+6. **Keep public launch separate from first build.** Named support coverage, jurisdiction-specific legal/privacy review and operational walkthrough are required before live public inquiry intake, not reasons to keep expanding pre-build documentation.
+7. **Report only evidence.** Each implementation step must identify the changed files, tests actually run, known gaps and next concrete task. No claim of validation, user demand or production readiness without evidence.
+
+This is a working delivery recommendation, not approval to start implementation. A separate explicit build authorization is still required.
+
+## 9. Governance and status changes
 
 - The product owner must be assigned before scope and market gates can be approved.
 - Legal/compliance review must be performed by appropriately qualified professionals for the selected launch jurisdictions; this document is not legal advice.
@@ -150,7 +184,7 @@ Passing this checklist authorizes an architecture review, not automatically an i
 - Record the date, evidence, reviewer and decision. If evidence changes, reopen the affected gate rather than silently rewriting history.
 - This assessment must remain an index and readiness control. Detailed requirements, validation notes, threat scenarios, screen mappings and technical decisions stay in their existing source documents.
 
-## 9. Related source documents
+## 10. Related source documents
 
 - [Product requirements](../product/prd.md)
 - [MVP scope proposal](../product/mvp-scope.md)
