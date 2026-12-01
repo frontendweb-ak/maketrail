@@ -1,6 +1,6 @@
 # MVP authorization and action matrix
 
-**Status:** Working proposal — not approved or frozen  
+**Status:** Working proposal — D-01–D-03 workflow semantics approved; authorization matrix not yet approved or frozen  
 **Version:** 0.1  
 **Last updated:** 2026-11-26  
 **Scope:** Inquiry-first productized MVP; commerce and organization permissions are excluded unless separately approved.
@@ -60,7 +60,7 @@ Legend: **Yes** = allowed within stated relationship; **No** = denied; **Limited
 
 ## 4. Listing lifecycle permissions
 
-This table follows the proposed shared contract in [the cross-feature contract review](../architecture/feature-contract-review.md). It is not an approved implementation policy.
+This table follows the approved product workflow semantics in [decision 0002](../decisions/0002-listing-publication-and-inquiry-workflow.md). The detailed authorization assignments and controls remain a working proposal, not an approved implementation policy.
 
 | Transition/action | Authorized actor | Required controls |
 |---|---|---|
