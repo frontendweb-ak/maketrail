@@ -163,7 +163,7 @@ A manually agreed acquisition outside the software workflow may be used only und
 3. **Provide listing information:** enter problem/use case, description, product/version, supported stack and versions, dependencies, demo/docs, license and distribution-rights declaration, price/quote basis, delivery method, maintenance status, known limitations, and support terms.
 4. **Save and resume:** incomplete drafts remain private; validation errors identify missing or inconsistent required fields.
 5. **Submit:** creator confirms accuracy and submits the selected listing version. Submitted content becomes read-only or revision-controlled while under review; the exact edit model is a UI/technical decision.
-6. **Review outcome:** creator sees Pending review, Changes requested, Approved/Published, Rejected, or Suspended as applicable, with a reason and safe remediation path.
+6. **Review outcome:** creator sees Pending review, Changes requested, Approved (not yet public), Published, Rejected, or Suspended as applicable, with a reason and safe remediation path.
 7. **Revise:** when changes are requested, creator edits a new draft/revision and resubmits. Prior review decisions remain auditable.
 8. **Respond to inquiries:** creator receives only inquiries assigned to their product and may respond, request clarification, or decline. Contact details are disclosed only as needed by the approved communication policy.
 9. **Maintain listing:** creator can submit version/compatibility/documentation updates. Material changes may trigger re-review and must not silently overwrite historical order/license terms if commerce is later enabled.
