@@ -10,6 +10,7 @@ This directory captures system boundaries, major data flows, security requiremen
 ## Readiness
 
 - [Architecture readiness assessment](readiness-assessment.md) — current readiness, required decisions, exit criteria, and work order. This is an index/control document; detailed requirements remain in their source documents.
+- [Cross-feature contract review](feature-contract-review.md) — reconciles identity, catalog, creator publishing, inquiry, permissions, lifecycle conflicts, and architecture discovery constraints; proposed resolutions pending approval.
 
 ## Documents
 
