@@ -1,7 +1,7 @@
 # Maketrail feature map
 
-**Status:** Proposed feature inventory — not an approved engineering scope  
-**Version:** 0.1  
+**Status:** Proposed feature inventory — inquiry-first MVP candidate reconciled; not an approved engineering scope  
+**Version:** 0.2  
 **Last updated:** 2026-11-24
 
 ## 1. Purpose
@@ -173,26 +173,36 @@ The current project stage remains market validation and product definition. Prio
 
 This is a candidate scope to validate, not a commitment to build all listed capabilities.
 
-### Buyer path
-- Public catalog and product detail pages.
-- Search and a small number of meaningful filters.
-- Clear license, price, supported stack/version, delivery, and support information.
-- Product inquiry or purchase-intent workflow.
-- A supported purchase and delivery path if payment/legal review permits it.
-- Order and entitlement visibility for paid products.
+### Inquiry-first MVP candidate (current working direction)
 
-### Creator path
-- Creator profile.
-- Product listing draft and submission.
-- Ownership and license declarations.
-- Listing review feedback and publication status.
-- A practical way to deliver the product and fulfill buyer questions.
+This candidate reflects the current product-policy baseline and screen reconciliation. It remains subject to separate MVP approval and validation gates.
 
-### Operations path
-- Admin roles and listing review queue.
-- Ownership/license review and takedown process.
-- Clear community-published versus independently verified status.
-- Auditable order/support/refund handling appropriate to the launch model.
+**Buyer path**
+- Public curated catalog and product detail.
+- Narrow discovery filters only where listing data supports them.
+- Clear creator-declared license, compatibility, version, price/quote basis, delivery and support information without implying a completed purchase.
+- Authenticated product-specific inquiry creation and private inquiry history.
+- No checkout, order, entitlement, managed download, quote acceptance or payment state.
+
+**Creator path**
+- Explicitly enabled creator capability after lightweight eligibility checks.
+- Minimum public identity required for listing publication.
+- Product draft, rights/license declarations, submission, review feedback and resubmission.
+- Respond to inquiries routed to currently authorized creator resources.
+- No order fulfilment dashboard, earnings, payout or service project-management workflow.
+
+**Operations path**
+- Least-privilege account/capability administration.
+- Assigned listing review with separate approval and publication actions.
+- Suspension, rights/takedown handling and audit controls.
+- Assigned inquiry/support intervention through a dedicated UI or a demonstrably controlled existing process.
+- Named accountable support owner, backup, assignment and escalation before live inquiry intake.
+
+**Conditional / separately gated**
+- Checkout, payment, orders, license acceptance, entitlements and secure product delivery.
+- Implementation-service contracting and project management.
+- Direct buyer contact disclosure, guest inquiry or attachments.
+- Independent technical verification, code execution or security certification.
 
 ### Explicitly defer unless validation proves essential
 - Real-time chat.
@@ -264,4 +274,4 @@ A priority label alone does not move a feature to approved.
 
 ## 10. Next step
 
-Use the validation plan to select the first buyer problem and product category. Then write detailed specifications only for the smallest end-to-end journey that addresses that evidence. Do not turn this entire inventory into a single implementation sprint.
+Use the validation plan to select the first buyer problem and product category. Then review and approve only the inquiry-first feature specifications and their authorization/acceptance coverage that support the selected workflow. Commerce, order, entitlement, payout, implementation-service and other expansion features remain separately gated. Do not turn this entire inventory into a single implementation sprint.
