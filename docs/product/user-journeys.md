@@ -1,8 +1,8 @@
 # Maketrail MVP end-to-end workflows
 
-**Status:** Working workflow definition — D-01–D-03 approved; remaining workflow not approved or frozen  
+**Status:** Working workflow definition — D-01–D-14 product policies approved; end-to-end workflow not approved or frozen  
 **Version:** 0.2  
-**Last updated:** 2026-11-26  
+**Last updated:** 2026-12-01  
 **Scope source:** [MVP scope](mvp-scope.md)  
 **Decision owner:** Product (to be assigned)
 
@@ -234,18 +234,18 @@ The shared proposal defines status by the next responsible actor:
 
 Creator decline is an explicit action that closes with a buyer-visible standard reason, actor and audit event; it is not a separate state. Support may reopen Closed with a reason. Historical access is not automatically transferred after creator changes. These are proposed semantics pending product/operations/security approval.
 
-## 12. Decisions still required before workflow freeze
+## 12. Remaining workflow choices and implementation gates
 
-1. Whether buyer inquiry requires an account, supports verified email/guest submission, or both.
+1. Whether buyer inquiry requires an account or a verified-email guest path; D-01–D-14 do not decide guest inquiry.
 2. Which buyer contact fields are necessary and when creators can see them.
 3. Whether creator-to-buyer communication is in-product, email-mediated, or operator-mediated for the first release.
 4. Whether creators can publish only individual listings or require an operator-assisted onboarding step.
-5. Which listing fields are mandatory for the first selected product category.
+5. The actual initial category and its category-specific mandatory fields (D-11 selection principle is approved; category is not selected).
 6. Whether price is fixed, quote-based, or both for the first release.
-7. Who can review, approve, suspend, and handle appeals; whether reviewer and support roles are separate at launch.
-8. Which public verification/publication labels can be operationally supported.
+7. The named reviewers/support owner, actual assignment procedure, appeals process and staff operating coverage (D-07/D-14 policy direction is approved).
+8. Which public verification/publication labels can be supported by actual evidence and operational capability (D-10/D-12 do not authorize a verified badge).
 9. Which exact mockup screens correspond to the included workflows and which pending mockups should be deferred.
-10. Whether any order/payment/delivery capability is actually required for the first launch corridor.
+10. Whether any order/payment/delivery capability is required for a later launch corridor; no commerce is approved by D-13.
 
 ## 13. Workflow acceptance criteria for the next review
 
@@ -259,4 +259,26 @@ The workflow definition can be considered ready for product approval when:
 - Open decisions have an owner and a clear resolution gate.
 - Product, security, and operations owners have reviewed the workflow.
 
-D-01–D-03 are approved product workflow decisions recorded in [decision 0002](../decisions/0002-listing-publication-and-inquiry-workflow.md). The broader workflow remains proposed until its remaining product, operations, privacy and security decisions are resolved.
+D-01–D-14 product-policy decisions are approved in [decision 0002](../decisions/0002-listing-publication-and-inquiry-workflow.md), [decision 0003](../decisions/0003-trust-operations-and-access-control.md), and [decision 0004](../decisions/0004-mvp-launch-and-operating-policy.md). The broader workflow remains proposed until the approved policies are reconciled into detailed requirements, evidence-dependent choices are made, control owners complete their work, and the MVP scope is separately approved.
+
+## 14. Approved policy alignment — D-01–D-14
+
+The policy baseline is approved; this workflow document is being reconciled to it, not re-opening those decisions.
+
+- **Listing/inquiry states and publication (D-01–D-03):** reviewer approval and publication are separate; inquiry status describes the next responsible actor; creator decline closes with a standard buyer-visible reason and audit.
+- **Suspension and access (D-04–D-07):** suspension blocks public discovery/new inquiries and applies risk-based support routing; creator capability is explicitly granted; former creator access is revoked with no automatic successor inheritance; staff conflicts are checked per resource and support remains assigned-case only.
+- **Notifications and records (D-08–D-09):** notifications are minimal asynchronous hints (email candidate, no provider/guarantee); retention is record-class/purpose-specific with jurisdictional legal review, legal holds and derived-copy/backup expiry.
+- **Public profile and listing content (D-10–D-12):** minimal explicit public creator fields; one evidence-led initial category (not yet selected); creator-declared authoritative license terms with non-authoritative platform explanation and qualified legal review.
+- **Launch/support (D-13–D-14):** no assumed global launch or commerce; jurisdiction-specific operating model review precedes live public inquiry intake/transactions; a named accountable support owner and workable assignment/escalation process are required before live inquiries; no unsupported SLA.
+
+### Explicit gates still open
+
+- Authenticated-only versus verified-email guest inquiry and the exact buyer/contact fields disclosed to creators.
+- Actual category, candidate product evidence and category-specific required-field matrix.
+- Jurisdiction/corridor, operator/seller roles, privacy/legal assessment and record-class retention schedules.
+- Named operations owner/backup, support assignment, escalation, appeals and capacity.
+- Notification provider/channel, sender identity, consent/preferences and deliverability validation.
+- Legal review of platform terms, creator terms, license display and complaint/takedown wording.
+- MVP screen set and feature-level acceptance/security test approval.
+
+These are implementation/launch gates and unresolved product choices, not a reopening of D-01–D-14 policy approvals.
