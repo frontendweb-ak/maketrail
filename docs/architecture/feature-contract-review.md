@@ -176,6 +176,36 @@ Do not derive a physical schema, API endpoints, event broker, database, framewor
 | D-13 | Launch jurisdictions/operating model | Review seller/platform roles and data processing | Launch/commerce |
 | D-14 | Support ownership/expectations | Assign accountable operator and realistic response model | Inquiry/operations |
 
+## 7.1 Decision disposition and approval path
+
+The recommendations below classify the remaining decisions so that reversible product behavior is not blocked by unrelated legal or operational questions. **Every item remains proposed until its named owner approves it.** This section does not create an ADR or authorize implementation.
+
+| Decision | Recommended disposition | Approval needed from | Gate |
+|---|---|---|---|
+| D-01 Approval vs publication | Retain separate reviewer approval and explicit publication of the exact approved revision. This is the safer default for a trust-sensitive marketplace. | Product + Operations + Security | Before listing workflow freeze |
+| D-02 Inquiry states | Retain the six shared semantic states; status means the next responsible actor. UI labels may be refined without changing semantics. | Product + Operations | Before inquiry workflow freeze |
+| D-03 Creator decline | Keep explicit decline as a close action with a standard buyer-visible reason, preserved history and audit. Do not add a separate top-level state initially. | Product + Operations | Before inquiry workflow freeze |
+| D-04 Suspension disposition | For rights, safety, legal or access-risk suspensions, route open inquiries to assigned support. For ordinary temporary unavailability, allow support to preserve the conversation with a clear explanation. Never transfer access automatically. | Trust/Operations + Product + Security | Before moderation workflow freeze |
+| D-05 Creator capability grant | Require an explicit, auditable grant; a self-selected role or profile completion alone must not grant publishing capability. Define a lightweight eligibility check before onboarding launch. | Product + Trust/Operations | Before creator onboarding freeze |
+| D-06 Historical inquiry access | Revoke former creator access when the relationship ends. Preserve attribution and history; support retains case access; successor access requires explicit, audited reassignment. | Product + Operations + Security | Before inquiry authorization freeze |
+| D-07 Staff role conflicts | Permit multiple staff capabilities only when needed, with per-resource conflict checks. A person must not review their own listing or act as creator and reviewer on the same resource. | Security + Operations | Before staff authorization freeze |
+| D-08 Notifications | Keep notification delivery asynchronous and minimal. Do not select a provider or promise a channel until privacy, jurisdiction and operational capability are reviewed. | Product + Privacy/Legal + Architecture | Before notification implementation |
+| D-09 Retention/deletion | Do not invent a universal retention period. Define schedules by record class, purpose, applicable law, deletion exceptions and legal hold. | Privacy/Legal + Operations | Before collecting production personal data |
+| D-10 Public creator profile | Publish only fields necessary to evaluate legitimacy and capability; keep private contact/account data hidden. Exact required fields need product and privacy review. | Product + Privacy/Legal | Before creator profile/public catalog freeze |
+| D-11 Initial category/required fields | Select one narrow initial category and derive required listing fields from real candidate products and buyer evaluation needs. Avoid a generic mandatory-field catalogue. | Product | Before listing form freeze |
+| D-12 License presentation/terms | Show the creator-declared license and authoritative terms clearly; do not paraphrase legal rights as a platform guarantee. Obtain legal review of wording and platform terms. | Product + Privacy/Legal | Before public listing launch |
+| D-13 Launch jurisdictions/operating model | Keep jurisdiction and transaction model explicitly undecided. Review platform/seller roles, consumer obligations, taxes, sanctions and data processing before enabling transactions. | Business owner + Privacy/Legal + Finance/Operations | Before commerce or public launch |
+| D-14 Support ownership/expectations | Name an accountable support owner, define assignment/escalation and publish no response-time promise until capacity is demonstrated. | Business owner + Operations | Before accepting live inquiries |
+
+### Approval sequence
+
+1. **Product workflow decisions:** D-01, D-02 and D-03. These define the core listing and inquiry behavior and should be resolved together.
+2. **Trust and access operations:** D-04, D-05, D-06 and D-07. Resolve before staff workflows and resource authorization are frozen.
+3. **MVP content and onboarding:** D-10 and D-11. Resolve against the selected initial category and genuine listing candidates.
+4. **Launch policy gates:** D-08, D-09, D-12, D-13 and D-14. These require the relevant privacy/legal, business or operations owner; engineering must not guess them.
+
+A recommendation may be accepted, amended or rejected by its named owner. Record any approved policy in a numbered decision record under `docs/decisions/` and update its source feature documents. Until then, implementation must treat it as unresolved.
+
 ## 8. Stable working constraints for architecture discovery
 
 - One human account; buyer default; creator/reviewer/support/admin capabilities explicit and distinct.
