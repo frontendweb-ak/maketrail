@@ -1,11 +1,11 @@
 # Listing publication and inquiry workflow policy
 
-**Status:** Proposed — awaiting explicit product approval  
-**Version:** 0.1  
+**Status:** Accepted — product owner approval recorded  
+**Version:** 0.2  
 **Date:** 2026-12-01  
 **Decision IDs:** D-01, D-02, D-03  
 **Scope:** Creator listing review/publication and buyer–creator inquiry lifecycle  
-**Authority:** This proposal is not an approved ADR, workflow freeze, or implementation authorization.
+**Authority:** D-01, D-02 and D-03 are approved product workflow decisions. This does not freeze every dependent feature contract or authorize implementation.
 
 ## 1. Context
 
@@ -126,15 +126,16 @@ If approved, the workflow must satisfy all of the following:
 
 ## 6. Approval record
 
-| Decision | Proposed result | Status |
+| Decision | Approved result | Status |
 |---|---|---|
-| D-01 | Separate approval and publication | Awaiting product approval |
-| D-02 | Six inquiry states; status means next responsible actor | Awaiting product approval |
-| D-03 | Explicit creator decline closes with a safe reason and audit | Awaiting product approval |
+| D-01 | Separate approval and publication | **Approved** — 2026-12-01 |
+| D-02 | Six inquiry states; status means next responsible actor | **Approved** — 2026-12-01 |
+| D-03 | Explicit creator decline closes with a safe reason and audit | **Approved** — 2026-12-01 |
 
-**Approver:** Product owner  
-**Approval date:** Not approved  
-**Amendments:** None recorded
+**Approver:** User / Maketrail product owner  
+**Approval date:** 2026-12-01  
+**Approval recorded:** Explicit approval of D-01, D-02 and D-03 as written  
+**Amendments:** None; approved without changes
 
 Approval of this proposal resolves only D-01 through D-03. It does not approve suspension disposition, creator eligibility, staff role conflicts, privacy/retention, notifications, launch jurisdictions, payment/commerce, architecture, or implementation.
 
