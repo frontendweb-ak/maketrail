@@ -1,6 +1,6 @@
 # Trust operations and access-control policy
 
-**Status:** Proposed — awaiting product, operations and security approval  
+**Status:** Accepted — product owner approval recorded; control-owner follow-through remains  
 **Version:** 0.1  
 **Date:** 2026-12-01  
 **Decision IDs:** D-04, D-05, D-06, D-07  
@@ -125,13 +125,14 @@ If approved:
 
 | Decision | Proposed result | Status |
 |---|---|---|
-| D-04 | Risk-based suspension disposition; preserve history; sensitive cases to assigned support | Awaiting product, operations and security approval |
-| D-05 | Explicit operator-granted creator capability after lightweight eligibility check | Awaiting product and operations approval |
-| D-06 | Revoke former creator; support queue; explicit scoped successor reassignment | Awaiting product, operations, security and privacy/legal approval |
-| D-07 | Multiple staff capabilities allowed with resource-level conflict checks and assigned support | Awaiting security and operations approval |
+| D-04 | Risk-based suspension disposition; preserve history; sensitive cases to assigned support | Approved by product owner — 2026-12-01; operational/security controls remain |
+| D-05 | Explicit operator-granted creator capability after lightweight eligibility check | Approved by product owner — 2026-12-01; operational eligibility procedure remains |
+| D-06 | Revoke former creator; support queue; explicit scoped successor reassignment | Approved by product owner — 2026-12-01; privacy/legal review remains a production gate |
+| D-07 | Multiple staff capabilities allowed with resource-level conflict checks and assigned support | Approved by product owner — 2026-12-01; security/operations control design remains |
 
-**Approver:** Product owner and named control owners  
-**Approval date:** Not approved  
+**Approver:** Product owner  
+**Approval date:** 2026-12-01  
+**Approval scope:** D-04–D-07 approved as written at product-policy level. Named control owners must complete operational, security and privacy/legal follow-through before production use.  
 **Amendments:** None recorded
 
 Approval of this proposal would resolve only D-04–D-07. It would not approve retention schedules, contact disclosure, notification channels, creator appeal policy, jurisdiction, commerce, a technology stack, or implementation.
