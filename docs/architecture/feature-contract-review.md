@@ -1,6 +1,6 @@
 # Cross-feature contract review
 
-**Status:** Review completed; D-01–D-03 approved by product owner; remaining resolutions pending  
+**Status:** Review completed; D-01–D-07 approved by product owner; D-08–D-14 remain proposed  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Scope:** Identity/access, public catalog, creator publishing/review, buyer-creator inquiry, and their shared product/architecture documents
@@ -9,7 +9,7 @@ This is a reconciliation control, not a new feature specification or implementat
 
 ## 1. Review outcome
 
-The feature drafts share a transition contract across creator publishing, buyer inquiry, authorization and user journeys. Product owner approval has resolved D-01–D-03. Remaining operations, privacy and security decisions remain open; this does not constitute implementation readiness.
+The feature drafts share a transition contract across creator publishing, buyer inquiry, authorization and user journeys. Product owner approval has resolved D-01–D-07 at product-policy level. Operational, security and privacy/legal control follow-through remains open; D-08–D-14 remain proposed. This does not constitute implementation readiness.
 
 **No architecture freeze or implementation authorization is implied.** Recommendations below require approval. Do not implement conflicting interpretations until resolved.
 
