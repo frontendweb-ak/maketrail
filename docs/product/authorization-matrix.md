@@ -2,7 +2,7 @@
 
 **Status:** Working proposal — D-01–D-14 product policies approved; detailed authorization matrix not approved or frozen  
 **Version:** 0.1  
-**Last updated:** 2026-11-26  
+**Last updated:** 2026-12-01  
 **Scope:** Inquiry-first productized MVP; commerce and organization permissions are excluded unless separately approved.
 
 This document translates the proposed workflows in [User journeys](user-journeys.md) into resource-level access rules. It is a product/security handoff, not an implementation-specific RBAC design. Every rule must be enforced server-side; hiding a button or route is not authorization.
@@ -18,7 +18,7 @@ This document translates the proposed workflows in [User journeys](user-journeys
 7. No person may review, approve, independently verify or publish a listing they own, authored or materially contributed to; declared conflicts also disqualify.
 8. Every privileged decision and sensitive access records actor, timestamp, target, action, reason where applicable, and outcome.
 9. Client-supplied IDs, role names, status values, or organization claims are never trusted without server-side checks.
-10. Guest inquiry, organization workspaces, checkout, order, payout, and entitlement permissions are not part of this baseline; guest inquiry remains an unresolved product decision, not an approved capability.
+10. Authenticated buyer inquiry is the working baseline. Guest/anonymous inquiry remains unresolved and disabled unless separately approved. Organization workspaces, checkout, order, payout, and entitlement permissions are outside this baseline.
 
 ## 2. Actors
 
@@ -48,7 +48,7 @@ Legend: **Yes** = allowed within stated relationship; **No** = denied; **Limited
 | Read rights/review evidence | No | No | Own submitted evidence/status only | Assigned | Case-limited | Exceptional |
 | Request changes / approve / reject | No | No | No | Assigned; conflict check | No | Exceptional audited override |
 | Suspend / unpublish listing | No | No | Request only | Authorized reviewer | Escalate only | Emergency authority |
-| Create product inquiry | Not in baseline pending guest decision | Yes | Yes, only as buyer | No | No | No |
+| Create product inquiry | No (guest path not approved) | Yes, authenticated buyer only | Yes, only when acting as authenticated buyer | No | No | No |
 | Read inquiry | No | Own only | Routed to own listing | No by default | Assigned case only | Exceptional |
 | Respond to inquiry | No | Own buyer response | Routed inquiry only | No | Only as operator, visibly attributed | Exceptional |
 | Change inquiry routing/status | No | Withdraw/close own inquiry within policy | Respond/request clarification/decline | No | Assigned case actions | Exceptional |
