@@ -46,4 +46,4 @@
 - [ADR-0001: Modular application evaluation](decisions/0001-modular-monolith-evaluation.md) — proposed, not accepted
 
 ## Operations
-Operational policies for moderation, verification, payments, support, and incident response will be developed before those capabilities launch.
+- [Support operating model](operations/support-operating-model.md) — proposed inquiry-first support queue, case handling, triage, access, escalation, appeals and takedown procedure; owner/backup and demonstrated coverage remain pending.
