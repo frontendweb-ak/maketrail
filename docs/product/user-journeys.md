@@ -1,7 +1,7 @@
 # Maketrail MVP end-to-end workflows
 
 **Status:** Working workflow definition — approved MVP scope and product-policy decisions reconciled; detailed workflow and authorization contracts remain open  
-**Version:** 0.2  
+**Version:** 0.3  
 **Last updated:** 2026-12-01  
 **Scope source:** [MVP scope](mvp-scope.md)  
 **Decision owner:** Product (to be assigned)
