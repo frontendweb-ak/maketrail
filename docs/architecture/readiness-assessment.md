@@ -2,7 +2,7 @@
 
 **Status:** Working assessment — not an architecture approval  
 **Version:** 0.1  
-**Last updated:** 2026-11-25  
+**Last updated:** 2026-12-01  
 **Working branch:** `develop`  
 **Purpose:** Identify the decisions and evidence needed to move from product definition into formal architecture without duplicating existing strategy, requirements, or design documents.
 
@@ -32,7 +32,7 @@ This assessment is an index and readiness control, not a replacement for the lin
 | Commerce and legal operating model | [Business model](../strategy/business-model.md), [transaction lifecycle](../product/transaction-lifecycle.md) | Commercial and payment assumptions unresolved | Yes |
 | Launch jurisdictions | [MVP scope — unresolved decisions](../product/mvp-scope.md) | Countries and applicable obligations not selected | Yes |
 | Domain concepts and invariants | [Domain model](domain-model.md) | Conceptual model exists; physical schema intentionally deferred | No for discovery; yes for schema freeze |
-| Identity, organization and authorization | [Organization/access model](tenancy-model.md), [security baseline](security.md) | Principles proposed; permission matrix not approved | Yes before detailed access design |
+| Identity, organization and authorization | [Organization/access model](tenancy-model.md), [security baseline](security.md), [MVP authorization matrix](../product/authorization-matrix.md), [cross-feature contract review](feature-contract-review.md) | Working resource/action matrix and four feature drafts exist; cross-feature state/permission conflicts remain unresolved | Yes before detailed access design |
 | Logical architecture | [Architecture strategy](architecture-strategy.md), [system design](system-design.md) | Reversible direction proposed; no stack or deployment selected | No for discovery; yes for architecture freeze |
 | Threats and operational risks | [Threat model](threat-model.md), [risk register](risk-register.md) | Initial qualitative drafts; not validated assessments | Yes before public launch; material threats before design freeze |
 | Design system and screen behavior | [Foundations](../design-system/foundations.md), [mockup register](../design-system/mockup-register.md) | Visual concepts in progress; responsive and interaction specifications incomplete | No for domain discovery; yes for implementation readiness |
@@ -55,7 +55,7 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 | AR-07 | Validate collection and payout feasibility | Provider and flow unselected | Provider capability review, supported countries/currencies, fees, onboarding, payout, refund and dispute flow | Commerce gate |
 | AR-08 | Approve product license and service agreement boundaries | Principles documented; terms unresolved | Commercial terms model distinguishing software license, implementation service and support | Commerce gate |
 | AR-09 | Approve the conditional productized MVP | Proposal only | Prioritized scope, exclusions, measurable acceptance criteria and named decision owner | Scope gate |
-| AR-10 | Approve resource authorization and role matrix | Principles documented; detailed matrix missing | Action/resource matrix for buyers, creators, optional organization members and platform operators | Security/design gate |
+| AR-10 | Approve resource authorization and role matrix | Working matrix exists; cross-feature reconciliation identifies unresolved transitions and field-level policy | Approved action/resource matrix aligned with listing, inquiry and support lifecycles | Security/design gate |
 | AR-11 | Confirm team and delivery constraints | Unknown | Team skills/capacity, operating budget, launch timeline, support coverage and risk tolerance | Technical gate |
 | AR-12 | Select technology and deployment approach | Options only | Comparative ADRs based on approved workflow, team capability, cost, security and operational burden | Architecture gate |
 | AR-13 | Define service-level and recovery requirements | No usage profile or launch commitment | Initial availability, recovery, backup, monitoring and incident objectives appropriate to launch | Architecture/launch gate |
