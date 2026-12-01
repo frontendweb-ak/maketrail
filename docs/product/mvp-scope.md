@@ -1,6 +1,6 @@
 # Maketrail MVP scope proposal
 
-**Status:** Active MVP definition draft — product-policy decisions D-01–D-14 approved; MVP scope not approved or frozen  
+**Status:** Approved MVP product scope — inquiry-first release; architecture and implementation not approved  
 **Version:** 0.3  
 **Last updated:** 2026-12-01  
 **Decision owner:** Product owner (assignment/confirmation pending)
@@ -17,7 +17,7 @@ This document separates two stages:
 1. **Concierge validation pilot:** manually deliver the buyer outcome using a curated catalog and compliant existing arrangements. This is the immediate recommended activity; it does not require a full marketplace application.
 2. **Productized MVP:** a small software product that supports the repeated, validated parts of that workflow. It may proceed only after the evidence and launch gates in this document are met.
 
-No engineering work is authorized by this proposal. Product-policy approval D-01–D-14 does not approve this MVP scope or authorize implementation.
+The product owner approved this MVP scope on 2026-12-01. This approval does not authorize implementation, freeze architecture, select technology, or approve public launch. Product-policy decisions D-01–D-14 remain separate.
 
 ## 2. Target users and roles
 
@@ -76,7 +76,7 @@ The pilot is complete only when the experiment outputs in [the market validation
 
 ## 5. Productized MVP — bounded inquiry-first candidate
 
-The following is the bounded inquiry-first productized MVP candidate. It can be evaluated and approved independently of checkout, payouts, or platform-managed delivery. Implementation still requires minimum buyer/supply evidence, a viable operating model, and the separate authorization gates below.
+This is the approved bounded inquiry-first productized MVP scope. It excludes checkout, payouts, and platform-managed delivery. Implementation still requires minimum buyer/supply evidence, a viable operating model, and the separate authorization gates below.
 
 ### A. Public discovery
 - A curated public catalog containing only listings that have passed the defined review and separate publication steps.
@@ -223,9 +223,9 @@ Separate actual results from targets, estimates, and expressions of interest.
 
 ## 11. Current working direction — MVP definition and architecture discovery
 
-**Status of this direction:** proposed working approach; not a final product, architecture, or launch approval.
+**Status of this direction:** the inquiry-first product boundary is approved; architecture, implementation and launch remain unapproved.
 
-The project is moving from research preparation into bounded MVP definition and architecture discovery. The 30-day interview and transaction targets remain useful validation goals, but completing every target is not a prerequisite to define the MVP, begin reversible architecture discovery, or prepare implementation specifications.
+The approved inquiry-first MVP scope establishes the product boundary for the next definition and architecture-discovery work. The 30-day interview and transaction targets remain useful validation goals, but completing every target is not a prerequisite to begin reversible architecture discovery or prepare implementation specifications.
 
 Do not confuse these milestones:
 - **MVP definition:** decide the smallest coherent buyer/creator/operator workflow and its acceptance criteria.
@@ -235,7 +235,7 @@ Do not confuse these milestones:
 
 ### Working release shape to evaluate
 
-The following is a starting proposal for product-definition review, not an approved scope:
+The following describes the approved first-release workflow boundary; detailed feature contracts and implementation specifications remain subject to their own review:
 
 **Core first-release workflow**
 1. Public visitor discovers a small, curated set of published listings in one evidence-led category.
@@ -271,7 +271,7 @@ This is a minimum evidence bar, not a claim that these conditions are already me
 
 ### Immediate sequence
 
-1. Product owner reviews and approves or revises this bounded inquiry-first scope.
+1. Scope approval is recorded in decision 0005; do not reopen it unless new evidence or a material change justifies a formal scope change.
 2. Resolve the initial category and category-specific required/optional listing fields from credible buyer and creator evidence.
 3. Finalize the buyer inquiry fields, creator-visible data, privacy notice and platform-mediated reply model.
 4. Approve the resource/action and field-visibility authorization matrix; name the support owner and backup.
