@@ -1,6 +1,6 @@
 # Cross-feature contract review
 
-**Status:** Review completed; D-01–D-14 approved by product owner; implementation-readiness gates remain  
+**Status:** Review completed; D-01–D-15 and inquiry contract defaults (decision 0006) approved; implementation-readiness gates remain  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Scope:** Identity/access, public catalog, creator publishing/review, buyer-creator inquiry, and their shared product/architecture documents
@@ -9,9 +9,9 @@ This is a reconciliation control, not a new feature specification or implementat
 
 ## 1. Review outcome
 
-The feature drafts share a transition contract across creator publishing, buyer inquiry, authorization and user journeys. Product owner approval has resolved D-01–D-14 at product-policy level. Operational, security, privacy/legal, jurisdiction-specific and evidence-dependent follow-through remains open. This does not constitute implementation readiness.
+The feature drafts share a transition contract across creator publishing, buyer inquiry, authorization and user journeys. Product owner approval has resolved D-01–D-15 and the inquiry contract defaults in decision 0006 at product-policy level. Detailed workflow/authorization specifications, operational controls, security tests, privacy/legal review, jurisdiction-specific follow-through and market evidence remain open. This does not constitute implementation readiness.
 
-**No architecture freeze or implementation authorization is implied.** Recommendations below require approval. Do not implement conflicting interpretations until resolved.
+**No architecture freeze or implementation authorization is implied.** Approved product policies are authoritative; remaining recommendations and detailed controls must not be treated as approved until their relevant owners resolve them.
 
 ## 2. Shared end-to-end contract
 
@@ -36,9 +36,9 @@ An inquiry is not a quote, order, contract, license grant, payment, or service a
 | Listing authorship | Creator manages own drafts; submitted revisions immutable during review | [Creator publishing](../features/creator-listing-publishing-and-review.md) |
 | Review/publication | No self-review; approval and publication separate by default | [Creator publishing](../features/creator-listing-publishing-and-review.md) |
 | Inquiry creation | Authenticated buyer; eligible published listing; recipient derived server-side | [Inquiry](../features/buyer-creator-product-inquiry.md) |
-| Inquiry visibility | Buyer sees own inquiry; creator sees routed inquiries they are authorized to manage; support sees assigned cases | [Authorization matrix](../product/authorization-matrix.md) |
+| Inquiry visibility | Buyer sees own inquiry; creator sees routed inquiries and the buyer-chosen in-platform display name (or neutral “Buyer”); buyer contact fields remain private; support sees assigned cases | [Authorization matrix](../product/authorization-matrix.md) |
 | Messaging | Asynchronous, inquiry-scoped, attributable, append-only for ordinary users; support messages identified | [Inquiry](../features/buyer-creator-product-inquiry.md) |
-| Contact privacy | Buyer contact private by default; platform-mediated communication | [Identity](../features/identity-and-access.md) and [inquiry](../features/buyer-creator-product-inquiry.md) |
+| Contact privacy | Platform-mediated communication; buyer-chosen display name or neutral “Buyer”; no creator access to buyer email/phone/address/organization/external handles by default | [Identity](../features/identity-and-access.md) and [inquiry](../features/buyer-creator-product-inquiry.md) |
 | Suspension | Blocks public discovery/new inquiries; existing inquiries retained and dispositioned | [Catalog](../features/public-catalog-and-product-detail.md) and [inquiry](../features/buyer-creator-product-inquiry.md) |
 | Notifications | Delivery hint only; persisted business state is authoritative; retry cannot duplicate business events | [Inquiry](../features/buyer-creator-product-inquiry.md) |
 | Audit | Append-only history with actor, target, action, timestamp, outcome and reason; no secrets/message-body duplication | [Authorization matrix](../product/authorization-matrix.md) |
@@ -205,6 +205,18 @@ The recommendations below classify remaining decisions so reversible product beh
 4. **Launch policy gates:** D-08, D-09, D-12, D-13 and D-14. These require the relevant privacy/legal, business or operations owner; engineering must not guess them.
 
 A recommendation may be accepted, amended or rejected by its named owner. Approved policies are recorded under `docs/decisions/` and reflected in source feature documents. Implementation must not begin until the remaining scope-specific gates are resolved and separately authorized.
+
+## 7.2 Approved scope and inquiry defaults
+
+The inquiry-first MVP product boundary is approved in [decision 0005](../decisions/0005-inquiry-first-mvp-scope.md). The following inquiry defaults are approved in [decision 0006](../decisions/0006-inquiry-contract-defaults.md):
+
+- Authenticated buyer inquiry only; no guest inquiry.
+- Creator sees a buyer-chosen in-platform display name, or neutral “Buyer” if none is set; legal identity/contact details remain private.
+- Close means the conversation is complete; Withdraw means the buyer retracts the inquiry. Both end ordinary party messaging; only Closed may be reopened by authorized support.
+- One message/question is required. Intended use, stack/version and coarse timeline are optional. No budget or contact details in the initial form.
+- No checkout, payments, orders, entitlements, managed downloads, payouts, escrow or implementation project management in the approved MVP.
+
+These approvals settle product defaults, not the complete authorization matrix, field-level enforcement, launch jurisdiction, legal terms, staffing, architecture or implementation.
 
 ## 8. Stable working constraints for architecture discovery
 
