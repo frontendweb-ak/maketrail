@@ -10,7 +10,6 @@
 - [MVP screen specifications](product/mvp-screen-specifications.md) — proposed inquiry-first screen inventory, task requirements, states, and acceptance checks; not approved or implementation-authorized
 - [Information architecture](product/information-architecture.md) — proposed sitemap, navigation, routes, and surface boundaries
 - [Transaction lifecycle](product/transaction-lifecycle.md) — conceptual payment and fulfillment states
-
 - [Product listing field policy](product/listing-field-policy.md) — proposed shared listing core and category-specific field-selection method; initial category and mandatory fields remain unapproved
 - [Initial category evidence comparison](product/category-evidence-comparison.md) — desk-research coverage only; no category selected and no buyer/creator validation claimed
 
@@ -32,6 +31,7 @@
 - [Architecture readiness assessment](architecture/readiness-assessment.md) — decision/evidence checklist before architecture freeze
 - [Architecture overview](architecture/README.md)
 - [Architecture strategy](architecture/architecture-strategy.md) — recommended direction and trade-offs; no technology stack selected
+- [Technology stack evaluation](architecture/technology-stack-evaluation.md) — MVP stack options and recommendations for owner review; no technology or vendor approved
 - [Conceptual domain model](architecture/domain-model.md) — proposed entities, relationships, ownership, and lifecycle invariants
 - [Proposed system design](architecture/system-design.md) — logical architecture; no stack selected
 - [Security baseline](architecture/security.md) — proposed security and operational controls
