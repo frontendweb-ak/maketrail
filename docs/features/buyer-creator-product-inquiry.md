@@ -1,7 +1,7 @@
 # COMMS-003 — Buyer-to-creator product inquiry
 
-**Status:** Draft feature specification — inquiry product defaults approved; detailed authorization/operations/privacy dependencies and implementation authorization remain open  
-**Version:** 0.4  
+**Status:** Draft feature specification — inquiry product defaults (decisions 0002, 0005 and 0006) approved; detailed authorization/operations/privacy dependencies and implementation authorization remain open  
+**Version:** 0.5  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
 **Owner:** Product, Trust & Operations (to be assigned)  
@@ -22,7 +22,7 @@ A prospective buyer needs a safe, attributable way to ask a creator about a spec
 - Route the inquiry to the creator authorized for that listing at submission time.
 - Let the buyer and routed creator exchange attributable, asynchronous messages in a persistent inquiry record.
 - Support a small, explicit status lifecycle and clear next actions for both parties.
-- Keep buyer contact details private unless a later approved policy requires specific disclosure.
+- Keep buyer legal identity and contact details private; show the buyer-chosen in-platform display name or neutral “Buyer” fallback to the routed creator (decision 0006).
 - Provide assigned support staff with minimum necessary intervention tools and visible operator attribution.
 - Preserve inquiry history and sensitive-action audit events.
 - Notify parties of relevant events without treating email as the authoritative record.
@@ -55,7 +55,7 @@ A prospective buyer needs a safe, attributable way to ask a creator about a spec
 
 ### 5.1 Eligibility and identity
 
-1. Inquiry submission requires an authenticated buyer account under the current working baseline. Guest inquiry is excluded until a separate product/privacy decision.
+1. Inquiry submission requires an authenticated buyer account. Guest inquiry is excluded from the approved MVP scope (decision 0005).
 2. The listing must be currently published, not suspended/unpublished, and explicitly accepting new inquiries at the time the server processes submission.
 3. The creator recipient is derived from the listing's authoritative creator relationship. A client-supplied creator ID or recipient address is ignored.
 4. The buyer cannot submit an inquiry on behalf of another user by changing request fields.
@@ -334,12 +334,12 @@ Audit records include actor/system, target inquiry/message, action, timestamp, o
 
 | Decision | Current proposal | Resolution gate |
 |---|---|---|
-| Guest inquiry | Excluded; authenticated buyer only | Product/privacy |
-| Contact disclosure | Platform-mediated; private by default | Product/privacy/legal |
+| Guest inquiry | Excluded; authenticated buyer only | Resolved by decision 0005 |
+| Contact disclosure | Platform-mediated; buyer legal identity/contact private; buyer-chosen display name or neutral fallback | Product default approved by decision 0006; privacy/legal review before live intake |
 | Creator recipient model | Listing owner/authorized creator resolved server-side | Creator publishing and ownership model |
 | Creator decline/closure | **Approved:** explicit decline closes with a buyer-visible safe reason, actor and audit; no silent closure | Resolved by decision 0002 |
 | Inquiry form fields | Short message plus optional use-case/stack/timeline context | Initial category and buyer evidence |
-| Budget field | Optional only if proven useful | Buyer validation/privacy |
+| Budget field | Excluded from initial inquiry form | Resolved by decision 0006; revisit only with evidence and formal change |
 | Attachments | Excluded initially | Demonstrated need and secure storage design |
 | Message formatting | Plain text/narrow safe subset | UX/security |
 | Message edit/delete | No ordinary edit/delete; audited redaction only if necessary | Privacy/legal |
@@ -354,7 +354,7 @@ Audit records include actor/system, target inquiry/message, action, timestamp, o
 ## 19. Rollout and operational requirements
 
 Before release:
-- Confirm authenticated-only inquiry and contact-disclosure policy.
+- Implement authenticated-only inquiry and the approved display-name/contact-privacy defaults; complete jurisdiction-specific privacy review before live intake.
 - Define creator recipient/ownership changes and handling for suspended listings.
 - Approve inquiry fields, prohibited-content guidance, message retention, and abuse reporting.
 - Define support assignment, intervention permissions, escalation, and response expectations.
@@ -366,7 +366,7 @@ Before release:
 
 ## 20. Approval boundary
 
-This remains a draft feature specification, not an approved implementation task. D-02/D-03 and D-04/D-06/D-08/D-09/D-13/D-14 policy direction is approved; privacy/legal, security and operations control work and unresolved inquiry-specific choices remain gated. It does not authorize guest inquiries, real-time chat, attachments, direct contact disclosure, a notification provider, AI analysis, checkout, payment, quotes, orders, service agreements, a physical schema, or deployment. D-02–D-08 and D-13–D-14 are approved product policies. Account/guest model, contact disclosure, jurisdiction-specific privacy/retention review, named support owner, notification provider/channel, detailed operating procedures and feature acceptance criteria remain gated before engineering/launch.
+This remains a draft feature specification, not an approved implementation task. Decisions 0002–0006 approve the inquiry state semantics, creator decline, authenticated-only buyer model, buyer display-name/contact-privacy defaults, Close/Withdraw distinction and minimal form fields. Detailed resource authorization, privacy/legal review, named support owner, notification provider/channel, retention schedules, operating procedures and feature acceptance criteria remain gated before engineering/launch. It does not authorize real-time chat, attachments, direct contact disclosure, AI analysis, checkout, payment, quotes, orders, service agreements, a physical schema, or deployment.
 
 ## Related documents
 
@@ -390,12 +390,12 @@ This remains a draft feature specification, not an approved implementation task.
 - **Jurisdiction (D-13):** do not accept live public inquiries or transactions until the operating jurisdiction/corridor and relevant legal/privacy obligations are reviewed. Inquiry-first does not imply checkout or payment capability.
 - **Support (D-14):** a named accountable owner, backup, assignment and escalation process are required before live inquiry intake. Do not promise response times until capacity is demonstrated.
 
-Still unresolved: product-owner approval of the three recommendations in section 15.6; final creator-visible identity; optional field evidence; channel/provider selection; legal schedules; and operational assignments. Authenticated-only inquiry and platform-mediated, contact-private messaging are the approved MVP boundary, not open guest/contact-disclosure choices.
+Still unresolved: category-specific evidence for optional field usefulness; channel/provider selection; legal schedules; and operational assignments. Product-owner approval of the inquiry defaults and creator-facing display identity is already recorded in decision 0006. Authenticated-only inquiry and platform-mediated, contact-private messaging are the approved MVP boundary, not open guest/contact-disclosure choices.
 
 
-## 15. Proposed MVP inquiry contract — product-owner review required
+## 15. MVP inquiry contract — approved product defaults; implementation details pending
 
-**Status:** Proposed baseline derived from the approved inquiry-first MVP boundary. This section is not yet approved as a detailed feature contract and does not authorize API/schema implementation. Where this section is more specific than earlier draft language, use it as the current proposal for review.
+**Status:** Inquiry product defaults in this section are approved by decisions 0005 and 0006. Detailed API/schema, resource authorization, operational and privacy controls remain draft and are not authorized for implementation.
 
 ### 15.1 Creation form and data minimization
 
@@ -418,8 +418,9 @@ Do not require a separate subject field: the product title and a short message p
 - Authentication is mandatory; the public visitor can browse but cannot create or read inquiries.
 - The server derives buyer ID, product ID, listing revision, and current authorized creator routing. Client-supplied buyer/creator IDs are ignored.
 - The creator sees only the submitted inquiry fields and subsequent party-visible messages needed to respond. They do not receive buyer email, phone, address, organization details, or external contact handles.
-- Platform-mediated messaging is the proposed communication channel. No direct email relay, contact reveal, or off-platform contact exchange is included in the initial form/workflow.
-- Whether the creator sees a buyer-chosen display name or a neutral “Buyer” label is unresolved and requires explicit privacy/product approval before the screen and API contracts are frozen.
+- Platform-mediated messaging is the approved MVP communication boundary. No direct email relay, contact reveal, or off-platform contact exchange is included in the initial form/workflow.
+- The creator sees the buyer-chosen in-platform display name, or neutral “Buyer” if none is set, plus only the submitted inquiry fields and party-visible messages needed to respond. This display name is not a verified identity claim.
+- The creator does not receive buyer email, phone, address, organization details, legal identity or external contact handles by default. Support access to contact data is limited to what is necessary for an assigned case.
 - Support access is limited to assigned cases and purpose; support messages are visibly labeled. Internal notes remain separate and hidden from both parties.
 - No field may be added merely because it is convenient for sales qualification. Any additional personal or project field needs a stated purpose, necessity, visibility, retention and privacy review.
 
@@ -431,7 +432,7 @@ Do not require a separate subject field: the product title and a short message p
 - No attachments, arbitrary HTML, scripts, embeds, or automatic server-side link fetching.
 - Buyer and creator messages are visible only to the buyer, currently authorized routed creator, and assigned support under current access policy. A creator change never silently transfers historical access.
 - A creator may respond, request specific clarification, or explicitly decline with a safe buyer-visible reason. A decline closes the inquiry; there is no separate Declined status.
-- A buyer may reply while awaiting buyer/creator action, withdraw an active inquiry, or close it when no further response is needed. A closed/withdrawn thread cannot be reopened by either party.
+- A buyer may reply when the inquiry is awaiting buyer action, withdraw an active inquiry, or close it when no further response is needed. Both Close and Withdraw end ordinary party messaging. Only Closed may be reopened by explicitly authorized support; Withdrawn remains terminal for ordinary party messaging.
 - Assigned support may intervene, route, close or reopen only under the approved policies, with actor, reason and audit history. Reopening a closed inquiry returns it to operator review; it does not erase prior history.
 - A message does not constitute a quote acceptance, contract, license grant, purchase, payment or delivery instruction.
 
