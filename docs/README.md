@@ -22,6 +22,9 @@
 - [Master feature map](features/feature-map.md)
 - [Feature specification guide](features/README.md)
 
+## Quality
+- [First-slice cross-feature acceptance matrix](quality/first-slice-acceptance-matrix.md) — proposed end-to-end acceptance scenarios and traceability across the first inquiry-first slice; not approved or executable
+
 ## Architecture
 - [Architecture readiness assessment](architecture/readiness-assessment.md) — decision/evidence checklist before architecture freeze
 - [Architecture overview](architecture/README.md)
