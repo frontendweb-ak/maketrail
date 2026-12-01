@@ -290,7 +290,45 @@ Resolve before feature specs are approved:
 
 These are product/operational decisions, not reasons to start coding around assumptions.
 
-## 8. Handoff and completion criteria
+
+## 8. Feature and acceptance/security coverage crosswalk
+
+This crosswalk reuses the existing feature specifications and authorization matrix; it does not duplicate their requirements. Feature IDs are traceability references, not approval of every capability in the feature inventory.
+
+| Screen/task group | Existing feature specification / IDs | Acceptance and security coverage to apply |
+|---|---|---|
+| Sign-in, recovery and protected workspace entry | `identity-and-access.md` — IDN-001, IDN-002, IDN-004 | Authentication/session recovery, role separation, revoked-session behavior, deny-by-default resource authorization, no privilege escalation, safe return destinations |
+| Public catalog and product detail | `public-catalog-and-product-detail.md` — MKT-001, MKT-002 | Published-only visibility, current revision, no stale suspended listing inquiry, safe external links, no private-field leakage, no fabricated trust/commerce claims |
+| Creator product list, editor and submission status | `creator-listing-publishing-and-review.md` — CRT-002–CRT-006; identity prerequisite IDN-004/CRT-001 as applicable | Creator capability grant, own-resource isolation, immutable submitted revision, reviewer conflict checks, separate approval/publication, audited decisions, safe rights/evidence handling |
+| Buyer inquiry creation, list and detail | `buyer-creator-product-inquiry.md` — COMMS-003; identity prerequisite IDN-001/IDN-004 | Authenticated buyer ownership, idempotent creation, listing eligibility recheck, participant-only message visibility, no direct contact disclosure by default, no attachment/chat/quote/order assumptions |
+| Creator inquiry list and detail | `buyer-creator-product-inquiry.md` — COMMS-003; creator authorization IDN-004 | Current routed creator authorization, former-creator revocation, no automatic successor inheritance, attributed responses, closed/withdrawn state enforcement |
+| Operations listing review | `creator-listing-publishing-and-review.md` — CRT-005/CRT-006; OPS-001/OPS-002/OPS-003/OPS-008 | Assigned reviewer only, self-review/material-contribution conflict denial, exact revision decision, approval separate from publication, reasoned/audited action |
+| Operations inquiry/support handling | `buyer-creator-product-inquiry.md` — COMMS-003; OPS-001/OPS-005/OPS-008 where applicable | Assigned-case-only access, minimum necessary fields, explicit support attribution, purpose-logged sensitive access, no impersonation, support owner/backup and escalation |
+
+### 8.1 Minimum cross-feature negative security suite
+
+These scenarios must carry into feature-level implementation plans. They are not evidence that tests have been implemented or run.
+
+1. **Horizontal access:** buyer A cannot read, mutate, close or enumerate buyer B's inquiry; creator A cannot read or respond to creator B's routed inquiry.
+2. **Vertical access:** buyer/creator cannot invoke reviewer, publisher, support or administrator actions by changing route, payload, role claims or client state.
+3. **Revocation:** revoked creator, reviewer or support assignee loses access on the next protected server request; stale sessions, cached views and queued jobs cannot restore access.
+4. **Publication race:** stale publish actions cannot publish a superseded revision, bypass suspension, or combine reviewer approval with publication.
+5. **Listing eligibility:** draft, rejected, suspended or unpublished products cannot appear through direct routes, cached pages, search or background processing, and cannot accept inquiries.
+6. **Inquiry idempotency/concurrency:** retries do not create duplicate inquiries/messages; concurrent state changes cannot overwrite newer state or permit messages after closure/withdrawal.
+7. **Privacy boundary:** buyer contact, internal notes, private rights evidence and other parties' records never appear in unauthorized page data, APIs, exports, search, logs or notifications.
+8. **Staff separation:** creators with reviewer capability cannot review their own or materially contributed listings; support cannot approve/publish or browse unassigned cases.
+9. **Audit integrity:** sensitive transitions/access are attributable; required audit failure cannot silently accompany a successful high-impact action.
+10. **Notification safety:** delivery/retry/reordering cannot duplicate business state, expose message content or grant access after revocation.
+
+### 8.2 Coverage gaps that remain gates
+
+- The authorization matrix remains a working proposal requiring security/operations review and approval.
+- Existing feature specifications contain acceptance and test sections, but detailed criteria and cross-feature invariants are not approved as a release baseline.
+- Buyer communication model, contact disclosure, authenticated-only versus guest inquiry, and attachment prohibition remain subject to stated product/privacy/security gates.
+- A dedicated operations support UI is not required if a controlled existing process satisfies assignment, access, audit, escalation, retention and support coverage.
+- Executable test design, API contracts, persistence constraints and concurrency controls follow only after feature contracts and architecture are approved.
+
+## 9. Handoff and completion criteria
 
 This screen specification is ready for approval only when:
 - Product confirms the included route/screen set and inquiry identity/contact model.
@@ -303,7 +341,7 @@ This screen specification is ready for approval only when:
 No screen in this document is implementation-authorized by its inclusion here.
 
 
-## 9. Screen-cut outcome and remaining gates
+## 10. Screen-cut outcome and remaining gates
 
 The current required screen candidate set is: public entry/catalog, product detail, sign-in/recovery, buyer inquiry create/list/detail, creator product list/editor/submission status, creator inquiry list/detail, operations listing review, and launch-required help/legal content. A dedicated operations support screen is conditional on the actual operating procedure; support ownership and workable case handling remain mandatory before live inquiry intake.
 
