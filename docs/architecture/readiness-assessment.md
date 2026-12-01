@@ -75,7 +75,7 @@ The MVP scope is already approved. Do not hold the project in product-definition
 
 **Before implementation authorization:**
 - Select one initial category and verify at least one real buyer problem plus a small, credible supply set with rights/license evidence.
-- Confirm the inquiry form's three proposed defaults in [the inquiry feature contract](../features/buyer-creator-product-inquiry.md): creator-facing display identity, Close versus Withdraw, and optional context fields. These can be approved as a narrow product decision; do not reopen the approved MVP boundary.
+- Inquiry contract defaults are approved in [decision 0006](../decisions/0006-inquiry-contract-defaults.md). Implement those defaults; do not reopen the approved MVP boundary without evidence and a formal change.
 - Agree the minimum resource/field authorization rules for the first slice. Do not attempt to specify every future role or every hypothetical state before implementation.
 - Select only the screens required for that slice and use the existing mockup register; do not create mockups for deferred capabilities.
 - Capture team, budget and delivery constraints sufficient to choose a simple, reversible architecture.
