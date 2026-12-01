@@ -1,7 +1,7 @@
 # IDN-001 / IDN-002 / IDN-004 — Account access and authorization
 
-**Status:** Draft feature specification — D-04–D-07 and D-09–D-10 policy alignment recorded; implementation not approved  
-**Version:** 0.1  
+**Status:** Draft feature specification — approved identity/access policies D-04–D-07 and D-09–D-10 reconciled; implementation not approved  
+**Version:** 0.2  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
 **Owner:** Product and Security (to be assigned)  
@@ -29,7 +29,7 @@ Maketrail needs to distinguish an authenticated human from the permissions that 
 
 - Organization accounts, team membership, shared workspaces, SSO, enterprise provisioning.
 - Payment, payout, finance, order, or entitlement permissions.
-- Public guest inquiry; current working assumption is authenticated inquiry pending explicit product/privacy approval.
+- Guest inquiry; the approved MVP requires an authenticated buyer account (decision 0005).
 - Choosing an identity provider, passwordless/MFA method, session cookie/token strategy, or database schema.
 - Fine-grained configurable policy engine or customer-defined roles.
 - Automated risk scoring or behavioral profiling.
@@ -37,7 +37,7 @@ Maketrail needs to distinguish an authenticated human from the permissions that 
 ## 4. User stories
 
 - As a visitor, I can browse public listings without creating an account.
-- As a buyer, I can authenticate and access only inquiries I submitted.
+- As a buyer, I can authenticate, use a buyer-chosen in-platform display name (or neutral “Buyer” fallback), and access only inquiries I submitted.
 - As a creator, I can access creator functions only after creator capability is explicitly granted and can manage only my own resources.
 - As a reviewer, I can review only assigned submissions and cannot review my own listing.
 - As support, I can access only assigned cases and cannot approve or publish listings.
@@ -147,12 +147,12 @@ Analytics must not collect passwords, tokens, full recovery links, or message co
 
 | Decision | Current position | Owner / gate |
 |---|---|---|
-| Buyer inquiry identity | Authenticated account is the working baseline; guest inquiry not included | Product/privacy approval |
+| Buyer inquiry identity | Authenticated-only; guest inquiry excluded by approved MVP scope | Resolved by decision 0005 |
 | Authentication method/provider | Not selected | Architecture discovery |
 | Session model and revocation | Required behavior specified; mechanism open | Architecture/security |
 | Email verification | Required channel for recovery; mandatory account verification policy open | Product/security |
 | MFA / step-up | Evaluate for reviewer/admin actions | Security risk assessment |
-| Creator onboarding | Explicit grant/approval required; self-serve vs operator-assisted unresolved | Product/operations |
+| Creator onboarding | Explicit operator grant after lightweight eligibility checks; operational checklist and accountable grantor remain to be assigned | Operations |
 | Privileged role provisioning | Restricted, audited grant/revoke required | Operations/security |
 | Account closure and retention | Policy and jurisdiction review required | Legal/privacy |
 | Support/admin exceptional access | Purpose-bound, audited; exact approval path open | Security/operations |
@@ -208,7 +208,7 @@ Before any public release:
 
 ## 15. Approval boundary
 
-This is a proposed feature specification, not an approved implementation task. It does not authorize a provider choice, schema migration, UI implementation, deployment, or launch. D-04–D-07 and D-09–D-10 are approved product policies. The detailed capability/field matrix, control-owner procedures, jurisdiction-specific retention schedule, and feature acceptance criteria remain to be reviewed and separately authorized before engineering begins.
+This is a draft feature specification, not an approved implementation task. It does not authorize a provider choice, schema migration, UI implementation, deployment, or launch. The approved product-policy baseline includes explicit creator grants, resource-level conflict checks, assigned-case support, authenticated-only buyer inquiries, and the decision 0006 buyer display-name/privacy defaults. The detailed capability/field matrix, control-owner procedures, jurisdiction-specific retention schedule, security review and feature acceptance criteria remain to be reviewed before engineering authorization.
 
 ## Related documents
 
@@ -219,7 +219,7 @@ This is a proposed feature specification, not an approved implementation task. I
 - [Security baseline](../architecture/security.md)
 - [Threat model](../architecture/threat-model.md)
 
-## 16. Approved policy alignment — D-04–D-07, D-09 and D-10
+## 16. Approved policy alignment — D-04–D-07, D-09–D-10 and inquiry identity defaults
 
 The following policy decisions are approved in [decision 0003](../decisions/0003-trust-operations-and-access-control.md) and [decision 0004](../decisions/0004-mvp-launch-and-operating-policy.md):
 
@@ -227,6 +227,6 @@ The following policy decisions are approved in [decision 0003](../decisions/0003
 - Staff capabilities may coexist, but resource-level conflicts prohibit review/publication of a listing a person owns, authored or materially contributed to. Support is assigned-case only; exceptional administrator access is purpose-bound, audited and reviewable.
 - Former creator access is revoked immediately on subsequent server authorization checks. Open inquiries move to assigned support; successor access requires explicit, audited, scoped reassignment and privacy review. No automatic inheritance.
 - Public creator profile data is explicitly classified and minimal. Creator capability or profile review is not a “verified creator” claim.
-- Retention is defined by record class and purpose with jurisdiction-specific legal review, legal-hold handling and deletion of derived copies/backups. No retention period is selected here.
+- Retention is defined by record class and purpose with jurisdiction-specific legal review, legal-hold handling and deletion of derived copies/backups. No retention period is selected here.\n- Buyer inquiry requires an authenticated account; creators see the buyer-chosen in-platform display name or neutral “Buyer” fallback, never legal identity/contact details by default.
 
 These are approved product policies, not a completed staff operating procedure, privacy assessment, retention schedule, or implementation authorization.
