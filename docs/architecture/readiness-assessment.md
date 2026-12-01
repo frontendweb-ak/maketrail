@@ -34,7 +34,7 @@ This assessment is an index and readiness control, not a replacement for the lin
 | Domain concepts and invariants | [Domain model](domain-model.md) | Conceptual concepts, record ownership, inquiry-first data flows, candidate consistency boundaries and transaction guidance documented; still proposed and unvalidated | No for discovery; yes for schema freeze |
 | Identity, organization and authorization | [Organization/access model](tenancy-model.md), [security baseline](security.md), [MVP authorization matrix](../product/authorization-matrix.md), [cross-feature contract review](feature-contract-review.md) | Working resource/action matrix and four feature drafts exist; cross-feature state/permission conflicts remain unresolved | Yes before detailed access design |
 | Logical architecture | [Architecture strategy](architecture-strategy.md), [system design](system-design.md) | Reversible direction proposed; no stack or deployment selected | No for discovery; yes for architecture freeze |
-| Threats and operational risks | [Threat model](threat-model.md), [risk register](risk-register.md) | Initial qualitative drafts; not validated assessments | Yes before public launch; material threats before design freeze |
+| Threats and operational risks | [Threat model](threat-model.md), [workflow consistency review](workflow-consistency-review.md), [risk register](risk-register.md) | Initial threat model plus 16 inquiry-first failure scenarios and expected correctness properties; desk-based only, not implementation-tested | Yes before public launch; material threats before design freeze |
 | Design system and screen behavior | [Foundations](../design-system/foundations.md), [mockup register](../design-system/mockup-register.md) | Visual concepts in progress; responsive and interaction specifications incomplete | No for domain discovery; yes for implementation readiness |
 | Team, budget and operating constraints | Not yet captured in one approved source | Unknown | Yes for stack, hosting and delivery decisions |
 
@@ -66,10 +66,11 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 These activities are useful before every business decision is settled, provided they remain exploratory and reversible:
 
 1. **Domain walkthrough:** the inquiry-first creator submission, review/publication, buyer inquiry, messaging, suspension and access-revocation paths are now mapped in the [domain model](domain-model.md). The future purchase/payment/entitlement/delivery path remains conceptual and is not an MVP workflow. Validate the mapped boundaries and resolve the remaining state/authorization decisions before schema design.
-2. **Trust-boundary mapping:** identify sensitive data, untrusted uploads, privileged operations, external payment events and resource ownership using the existing threat model.
-3. **Architecture option comparison:** compare a modular monolith with credible alternatives against the actual team and workflow once those constraints are known. Do not assume microservices or a specific framework.
-4. **Technology evaluation criteria:** define criteria before scoring vendors or frameworks: team familiarity, security support, deployment/rollback, observability, data integrity, regional support, cost and exit/portability.
-5. **Mockup reconciliation:** resolve the remaining screen approvals in the mockup register and specify only screens that survive MVP scope selection. Do not design every future feature in detail.
+2. **Failure-mode review:** 16 race, retry, revocation, audit, notification and stale-projection scenarios are recorded in the [workflow consistency review](workflow-consistency-review.md). Product/operations/security must resolve its open transition and policy decisions before engineering derives implementation controls.
+3. **Trust-boundary mapping:** identify sensitive data, untrusted uploads, privileged operations, external payment events and resource ownership using the existing threat model.
+4. **Architecture option comparison:** compare a modular monolith with credible alternatives against the actual team and workflow once those constraints are known. Do not assume microservices or a specific framework.
+5. **Technology evaluation criteria:** define criteria before scoring vendors or frameworks: team familiarity, security support, deployment/rollback, observability, data integrity, regional support, cost and exit/portability.
+6. **Mockup reconciliation:** resolve the remaining screen approvals in the mockup register and specify only screens that survive MVP scope selection. Do not design every future feature in detail.
 
 These are discovery tasks, not permission to create production infrastructure or application code.
 
