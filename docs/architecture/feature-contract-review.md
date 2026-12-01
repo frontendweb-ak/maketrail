@@ -1,0 +1,215 @@
+# Cross-feature contract review
+
+**Status:** Review completed; proposed resolutions pending product/operations/security approval  
+**Version:** 0.1  
+**Last updated:** 2026-12-01  
+**Scope:** Identity/access, public catalog, creator publishing/review, buyer-creator inquiry, and their shared product/architecture documents
+
+This is a reconciliation control, not a new feature specification or implementation approval. It records shared contracts, conflicts found in the drafts, and recommended resolutions. Detailed requirements remain in their existing source documents.
+
+## 1. Review outcome
+
+The four feature drafts describe a coherent inquiry-first direction, but they are not yet implementation-ready as one system. The main gaps are cross-document state and permission inconsistencies, not missing feature breadth.
+
+**No architecture freeze or implementation authorization is implied.** Recommendations below require approval. Do not implement conflicting interpretations until resolved.
+
+## 2. Shared end-to-end contract
+
+1. A visitor reads only the current published listing revision and explicitly public creator fields.
+2. An authenticated buyer submits an inquiry only while the listing accepts inquiries.
+3. The system derives the creator recipient from the listing's authoritative ownership/management relationship.
+4. Buyer and authorized creator exchange asynchronous, inquiry-scoped messages; support intervenes only in assigned cases.
+5. Creator edits to a published listing create a separate draft revision.
+6. A conflict-free reviewer assesses an immutable submitted revision; a separately authorized publication action makes an approved revision public.
+7. Suspension removes the listing from public discovery, blocks new inquiries, and routes existing inquiries through a defined support disposition.
+8. Private reads, privileged actions, status transitions, and notification attempts are protected and auditable.
+
+An inquiry is not a quote, order, contract, license grant, payment, or service agreement. Publication review is not independent technical verification.
+
+## 3. Cross-feature contract matrix
+
+| Concern | Shared contract | Detailed source |
+|---|---|---|
+| Human identity | One account per person; buyer is default; creator and operator capabilities are explicitly granted | [Identity and access](../features/identity-and-access.md) |
+| Resource access | Capability plus resource relationship, current state, action and field scope; deny by default | [Authorization matrix](../product/authorization-matrix.md) |
+| Public listing | Only current approved-and-published revision; private revisions/evidence never leak through APIs, SEO, caches or errors | [Public catalog](../features/public-catalog-and-product-detail.md) |
+| Listing authorship | Creator manages own drafts; submitted revisions immutable during review | [Creator publishing](../features/creator-listing-publishing-and-review.md) |
+| Review/publication | No self-review; approval and publication separate by default | [Creator publishing](../features/creator-listing-publishing-and-review.md) |
+| Inquiry creation | Authenticated buyer; eligible published listing; recipient derived server-side | [Inquiry](../features/buyer-creator-product-inquiry.md) |
+| Inquiry visibility | Buyer sees own inquiry; creator sees routed inquiries they are authorized to manage; support sees assigned cases | [Authorization matrix](../product/authorization-matrix.md) |
+| Messaging | Asynchronous, inquiry-scoped, attributable, append-only for ordinary users; support messages identified | [Inquiry](../features/buyer-creator-product-inquiry.md) |
+| Contact privacy | Buyer contact private by default; platform-mediated communication | [Identity](../features/identity-and-access.md) and [inquiry](../features/buyer-creator-product-inquiry.md) |
+| Suspension | Blocks public discovery/new inquiries; existing inquiries retained and dispositioned | [Catalog](../features/public-catalog-and-product-detail.md) and [inquiry](../features/buyer-creator-product-inquiry.md) |
+| Notifications | Delivery hint only; persisted business state is authoritative; retry cannot duplicate business events | [Inquiry](../features/buyer-creator-product-inquiry.md) |
+| Audit | Append-only history with actor, target, action, timestamp, outcome and reason; no secrets/message-body duplication | [Authorization matrix](../product/authorization-matrix.md) |
+
+## 4. Conflicts and gaps found
+
+### CF-01 — Listing approval versus publication
+
+**Conflict:** Creator publishing separates Approved from Published and recommends a distinct publishing operator. The authorization matrix currently says Submitted → Approved / Published by an assigned reviewer. The user journey says approval publishes the listing.
+
+**Recommendation:** Use two transitions: reviewer decision to Approved, then separately authorized publication to Published. If automatic publication is later chosen, record it as an explicit policy with service identity and safeguards.
+
+**Owner:** Product, Operations, Security.
+
+### CF-02 — Creator decline versus inquiry lifecycle
+
+**Conflict:** Inquiry specification offers creator decline but has no Declined state or complete transition. It also says creators cannot close inquiries.
+
+**Recommendation:** Add a distinct creator Decline action that closes the inquiry with a buyer-visible standard reason, actor and audit event. Do not add a separate top-level state initially. Preserve history; creator cannot silently close or erase an inquiry.
+
+**Owner:** Product, Operations.
+
+### CF-03 — Inquiry status semantics are asymmetric
+
+**Conflict:** Response received means creator replied, but the buyer's next reply has no defined state. The state describes the last message type rather than who must act next.
+
+**Recommendation:** Define status as the next responsible party. Use Submitted, Awaiting creator, Awaiting buyer, Needs operator review, Closed, and Withdrawn. Treat Needs buyer information as a display label for Awaiting buyer, or select one canonical label. Attribute messages separately from status.
+
+**Owner:** Product, Operations, Engineering.
+
+### CF-04 — Listing suspension and open inquiries
+
+**Gap:** Suspension blocks new inquiries, but disposition of existing inquiries is left open.
+
+**Recommendation:** For rights, safety, legal, or creator-access concerns, preserve history and move open inquiries to Needs operator review. For temporary non-risk unavailability, support may leave an inquiry open with an explanation. No automatic transfer to a new creator.
+
+**Owner:** Trust/Operations, Product.
+
+### CF-05 — Creator ownership/capability changes
+
+**Gap:** Recipient is snapshotted at inquiry submission, but full behavior on account disablement, product ownership change, or capability revocation is undefined.
+
+**Recommendation:** Revoke former creator access immediately. Do not transfer historical inquiry access automatically. Move open inquiries to assigned support; successor access requires explicit audited reassignment and privacy review. Preserve historical attribution.
+
+**Owner:** Product, Operations, Security.
+
+### CF-06 — Creator capability and profile onboarding
+
+**Gap:** Creator access requires explicit onboarding, and publication requires a minimum public profile, but grant authority and exact public fields are undefined.
+
+**Recommendation:** Creator capability remains a controlled grant; a profile form or self-selected role must not grant it. Define lightweight eligibility and minimum public profile fields. No organization workspace or identity verification is implied.
+
+**Owner:** Product, Trust/Operations.
+
+### CF-07 — Reviewer/support separation
+
+**Gap:** One staff member may hold multiple capabilities, but per-resource conflict and assignment operations are not fully defined.
+
+**Recommendation:** Allow multiple grants only where necessary; enforce per-resource conflict checks. A person cannot review their own listing or act as creator and reviewer on the same resource. Support remains case-assigned. Exceptional admin access requires purpose, elevated authorization, audit and subsequent review.
+
+**Owner:** Security, Operations.
+
+### CF-08 — Notification and privacy contract
+
+**Gap:** Email is a candidate notification channel, but verification, consent, retention and preference policy remain unresolved.
+
+**Recommendation:** Persist business state first. Notifications are asynchronous, minimal-content delivery attempts with authenticated links and repeated authorization. Do not expose full inquiry content or private contact details in email. Select provider/channel only after launch-region and privacy review.
+
+**Owner:** Product, Privacy/Legal, Architecture.
+
+## 5. Canonical proposed state semantics
+
+These are shared business semantics for review, not approved enum names or a physical schema.
+
+### Listing
+
+Draft → Submitted → In review → Changes requested → Resubmitted → In review → Approved → Published.
+
+Exception/terminal states: Rejected, Withdrawn, Suspended, Unpublished.
+
+Rules:
+- Approved is not public.
+- Published selects one exact approved revision.
+- Editing a published listing creates a new draft; public content remains unchanged until replacement publication.
+- Suspension blocks public visibility and new inquiry creation.
+- Restore requires an authorized decision and an approved revision.
+
+### Inquiry
+
+Recommended semantic states:
+- **Submitted:** persisted, awaiting routing/abuse decision.
+- **Awaiting creator:** routed; creator action is next.
+- **Awaiting buyer:** creator/support requested information or buyer action is next.
+- **Needs operator review:** assigned support action is next.
+- **Closed:** completed, declined or closed with actor/reason recorded.
+- **Withdrawn:** buyer withdrew; terminal for ordinary party messaging.
+
+Rules:
+- State represents the next responsible party, not the last message author.
+- Messages are independently attributed and append-only for ordinary users.
+- Buyer reply after Awaiting buyer returns to Awaiting creator.
+- Creator response without a question moves to Awaiting buyer.
+- Creator decline closes with an explicit reason; support may review/reopen under policy.
+- Support may reopen Closed to Needs operator review; Withdrawn is terminal for ordinary support flow.
+- Exact transition graph and labels require approval before API/state implementation.
+
+## 6. Architecture implications — discovery only
+
+1. **Identity/authorization:** authenticated principal, capability grants, resource relationships, field-level response shaping and revocation.
+2. **Revisioned listing lifecycle:** stable product identity, immutable submitted revision, review decision and current published revision pointer.
+3. **Inquiry aggregate:** buyer, listing/revision context, recipient snapshot, next-actor status, append-only messages, support assignment and audit history.
+4. **Reliable notification delivery:** business state persists independently of email delivery; retries are idempotent. This is a logical requirement, not a mandate for a specific outbox implementation.
+5. **Audit trail:** business events and sensitive access are recorded separately from user-visible messages.
+6. **Public/private read boundary:** public projections must enforce publication and field visibility.
+7. **Operational moderation:** assigned review/support queues and suspension/takedown controls are needed before open self-service publishing.
+
+Do not derive a physical schema, API endpoints, event broker, database, framework, hosting topology or provider choice from this list.
+
+## 7. Decisions required before implementation-ready contracts
+
+| ID | Decision | Recommendation | Blocking scope |
+|---|---|---|---|
+| D-01 | Approval vs publication | Separate reviewer approval and publishing permission | Creator publishing |
+| D-02 | Canonical inquiry states | State represents next responsible actor | Inquiry UI/API/tests |
+| D-03 | Creator decline | Close with explicit reason and audit | Inquiry |
+| D-04 | Suspension disposition | Support review for sensitive suspensions; preserve history | Listing + inquiry |
+| D-05 | Creator capability grant | Explicit controlled grant; define lightweight eligibility | Identity + creator |
+| D-06 | Historical inquiry access after creator change | No automatic transfer; support queue then explicit reassignment | Inquiry + authorization |
+| D-07 | Multi-role staff conflicts | Multiple grants allowed; per-resource conflicts denied | Identity + operations |
+| D-08 | Notification policy | Minimal email candidate; provider/legal policy deferred | Notifications |
+| D-09 | Retention/deletion | Record-type schedule and legal-hold rules | All private data |
+| D-10 | Minimum public creator profile | Define required fields and disclosure | Creator + catalog |
+| D-11 | Initial category/required fields | Select from evidence; avoid generic mandatory fields | Catalog + creator |
+| D-12 | License presentation/terms | Legal review of summary and authoritative terms | Public catalog |
+| D-13 | Launch jurisdictions/operating model | Review seller/platform roles and data processing | Launch/commerce |
+| D-14 | Support ownership/expectations | Assign accountable operator and realistic response model | Inquiry/operations |
+
+## 8. Stable working constraints for architecture discovery
+
+- One human account; buyer default; creator/reviewer/support/admin capabilities explicit and distinct.
+- Public visitors read published listing data only.
+- Creators manage own listings; submitted review revisions are immutable.
+- No self-review and no routine admin browsing of private inquiry content.
+- Buyer inquiries are authenticated, product-specific, asynchronous and private.
+- Buyer contact data is private by default; platform-mediated communication.
+- No guest inquiry, real-time chat, attachments, checkout, payment, order, payout or entitlement in this feature set.
+- Submitted code/packages are not executed in trusted environments.
+- Modular monolith remains an architecture hypothesis, not a selected implementation.
+
+## 9. Exit criteria
+
+Before implementation-ready contracts:
+- Product/operations approve listing and inquiry state semantics.
+- Authorization matrix matches approved transitions and field visibility.
+- Creator eligibility/profile minimum, reviewer assignment and support ownership are defined.
+- Suspension and creator-access revocation behavior for open inquiries is approved.
+- Retention, contact disclosure and notification policies receive privacy/legal review.
+- Initial category and category-specific listing fields are selected from evidence.
+- MVP scope and screen specifications match the approved workflows.
+- Architecture discovery compares constraints and alternatives without prematurely selecting vendors or stack.
+
+## Related documents
+
+- [Feature specifications](../features/README.md)
+- [Identity and access](../features/identity-and-access.md)
+- [Public catalog and product detail](../features/public-catalog-and-product-detail.md)
+- [Creator listing publishing and review](../features/creator-listing-publishing-and-review.md)
+- [Buyer-to-creator product inquiry](../features/buyer-creator-product-inquiry.md)
+- [MVP authorization matrix](../product/authorization-matrix.md)
+- [End-to-end user journeys](../product/user-journeys.md)
+- [MVP scope](../product/mvp-scope.md)
+- [Architecture readiness](readiness-assessment.md)
+- [Security baseline](security.md)
+- [Threat model](threat-model.md)
