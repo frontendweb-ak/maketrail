@@ -1,6 +1,6 @@
 # Maketrail MVP end-to-end workflows
 
-**Status:** Working workflow definition — proposed, not approved or frozen  
+**Status:** Working workflow definition — D-01–D-03 approved; remaining workflow not approved or frozen  
 **Version:** 0.2  
 **Last updated:** 2026-11-26  
 **Scope source:** [MVP scope](mvp-scope.md)  
@@ -259,4 +259,4 @@ The workflow definition can be considered ready for product approval when:
 - Open decisions have an owner and a clear resolution gate.
 - Product, security, and operations owners have reviewed the workflow.
 
-This document remains a proposed workflow until the decision owner explicitly approves it.
+D-01–D-03 are approved product workflow decisions recorded in [decision 0002](../decisions/0002-listing-publication-and-inquiry-workflow.md). The broader workflow remains proposed until its remaining product, operations, privacy and security decisions are resolved.
