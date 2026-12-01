@@ -1,106 +1,84 @@
 # Maketrail MVP end-to-end workflows
 
-**Status:** Working workflow definition — inquiry-first MVP scope approved; detailed workflow and feature contracts not approved or frozen  
+**Status:** Working workflow definition — approved MVP scope and product-policy decisions reconciled; detailed workflow and authorization contracts remain open  
 **Version:** 0.2  
 **Last updated:** 2026-12-01  
 **Scope source:** [MVP scope](mvp-scope.md)  
 **Decision owner:** Product (to be assigned)
 
-These workflows refine the existing journey hypotheses into a candidate first-release operating model. They are not route contracts, UI specifications, API contracts, or authorization implementation. Conditional commerce steps remain excluded until the payment and seller model is approved.
+These workflows describe the approved inquiry-first MVP boundary and incorporate product decisions 0002–0006. They remain business-level workflows, not route contracts, UI specifications, API contracts, or implementation-ready authorization rules. Commerce and implementation-service management are excluded from this release.
 
-## 1. Buyer discovers and evaluates a product
+## 1. Buyer discovers, evaluates and inquires
 
-**Actor:** Agency owner, technical lead, or SaaS engineering lead.
+**Actor:** Public visitor, then authenticated buyer.
 
-1. Buyer arrives with a concrete problem or searches the catalog.
-2. Buyer filters by category, stack, supported versions, price, license, and verification level.
-3. Buyer opens a product detail page.
-4. Buyer reviews demo, documentation, changelog, compatibility, dependencies, license, maintenance, limitations, and support.
-5. Buyer compares shortlisted products.
-6. An authenticated buyer submits a product-specific inquiry or requests a demo.
-7. Buyer decides whether to purchase, reject, or request implementation help.
+1. A visitor enters the curated marketplace or opens a shared published-product link.
+2. The visitor browses only currently published listings and uses only reliable, supported filters.
+3. The visitor opens a product detail page and evaluates the creator, current version, declared compatibility and limitations, authoritative license, price/quote basis, documentation/demo, delivery approach, maintenance and support boundaries.
+4. If interested, the visitor signs in or creates an account. Inquiry creation is authenticated-only; guest inquiry is excluded.
+5. The buyer submits one required question/message. Intended use, stack/version and coarse timeline are optional. The buyer's display identity is their chosen in-platform display name, or the neutral label “Buyer” if none is set. Legal identity, email, phone and budget are not included in the creator-facing inquiry by default.
+6. The system persists the inquiry and initial message, confirms submission, and routes it to the currently authorized creator. The buyer can see only their own inquiry and its authorized responses.
+7. Buyer and creator continue asynchronously. State reflects the next responsible actor. Minimal notifications may prompt a return to the authenticated workspace; persisted inquiry state remains authoritative.
+8. The buyer may close a completed conversation or withdraw/retract the inquiry. These are distinct actions; both end ordinary party messaging. Only Closed may be reopened by authorized support under policy; Withdrawn is terminal for ordinary party messaging.
+9. The inquiry ends with a clear next step outside the platform if the parties choose to proceed under separately agreed terms. The MVP does not take payment, create an order, grant a license, deliver software, or manage implementation.
 
-**Success outcome:** Buyer can make an informed decision without relying on unsupported quality claims.
+**Success outcome:** The buyer can evaluate a legitimate listing, ask a private product-specific question, receive an attributable response, and understand the next step without mistaking an inquiry for a transaction.
 
-**Failure cases:** Missing license, unclear ownership, unsupported stack, stale product, no demo/docs, creator unresponsive, unclear price.
+**Failure/recovery cases:** No suitable listing; missing/unclear license; unsupported or stale compatibility claim; product becomes suspended; creator does not respond; invalid/abusive message; account recovery issue; notification delivery failure; creator access revoked. Each case must preserve private history and provide a safe next action.
 
-## 2. Creator submits a product
+## 2. Creator onboarding and listing publication
 
-**Actor:** Independent developer or studio.
+**Actor:** Individual developer or studio representative using one human account.
 
-1. Creator creates an account and profile.
-2. Creator starts a product listing.
-3. Creator enters product description, supported stack, versions, dependencies, demo, docs, license, pricing, delivery method, maintenance status, and support terms.
-4. Creator declares ownership and distribution rights.
-5. Creator submits the listing.
-6. Operations reviews completeness, policy, and rights information.
-7. Listing is approved, rejected, or returned with requested changes.
-8. Approved listing becomes visible with an accurate publication/verification label.
+1. The person creates an account and requests creator capability; signup or profile completion does not grant publishing access.
+2. An authorized onboarding operator checks reachable account/basic profile, rights-authority declaration, contact route and acceptance of creator terms/IP rules. This lightweight eligibility check is not ownership certification or KYC/KYB.
+3. If granted creator capability, the creator creates a private draft and supplies the category-relevant product, version, compatibility, license, price/quote, delivery, maintenance, limitations and support information.
+4. The creator may save an incomplete draft. Before submission, they affirm their authority to distribute/license the product and the accuracy of the submitted revision.
+5. Submission captures an immutable revision. The assigned, non-conflicted reviewer checks completeness, rights/license declarations, claims and policy compliance, then requests changes, rejects, or approves that exact revision with an attributable reason.
+6. Approval does not publish. A separately authorized, non-conflicted publishing actor publishes the exact approved revision after checking current eligibility and suspension state.
+7. The creator sees review/publication status and safe feedback. A requested change creates a new revision; the currently published revision remains unchanged until a later revision is reviewed and separately published.
+8. Creator capability may be restricted or revoked independently of account login. The creator loses access to protected creator resources on subsequent server-authorized requests.
 
-**Success outcome:** A legitimate, understandable listing is available to buyers.
+**Success outcome:** A creator with an explicit capability grant can submit a rights-declared listing and understand review and publication outcomes.
 
-**Failure cases:** Rights cannot be established, license conflicts, prohibited content, missing required details, misleading claims.
+**Failure/recovery cases:** Eligibility not granted; incomplete submission; rights evidence insufficient; license conflict; misleading/prohibited claim; requested changes; rejection/appeal; suspension/takedown; creator capability revoked; account compromise.
 
-## 3. Buyer purchases a product
+## 3. Operations, support and moderation
 
-**Actor:** Buyer with a qualified requirement.
+**Actors:** Assigned listing reviewer/publisher, assigned support operator, authorized trust/operations decision-maker.
 
-1. Buyer selects a product and reviews its commercial terms.
-2. Buyer confirms license, price, taxes/fees where applicable, delivery, and refund terms.
-3. Buyer completes checkout or the approved purchase process.
-4. Payment provider confirms the transaction through a trusted server-side event or reconciliation process.
-5. Order and entitlement records are created idempotently.
-6. Buyer receives authorized download access or delivery instructions.
-7. Creator receives the order notification and applicable fulfillment details.
-8. Buyer can access order and license information later.
+1. A reviewer handles only assigned submissions and evidence, checks resource-level conflicts, and records a decision against the immutable revision.
+2. A separate authorized publisher performs publication. Review approval and publication are distinct; a person may hold both capabilities but cannot perform a conflicting action on their own/authored/materially contributed resource.
+3. A support case is created for buyer/creator reports, rights complaints, access changes, moderation escalations or inquiry routing failures. Case status is distinct from the six buyer–creator inquiry states.
+4. Each active support case has one eligible assignee. Assignment/reassignment is reasoned and audited; support sees only the assigned case and minimum necessary linked data. Support does not impersonate a party or rewrite messages.
+5. On a rights, legal, safety, security, fraud or creator-access suspension, the listing is removed from public discovery, new inquiries are blocked, and affected open inquiries move to assigned support. For temporary non-risk unavailability, an eligible creator may continue an existing inquiry with a neutral explanation. Ambiguous/mixed cases default to support review.
+6. If creator capability/account/listing relationship is revoked or changed, former creator access is revoked. Open inquiries route to assigned support. A successor receives no history by default; any later access requires explicit, audited, scoped reassignment and privacy/legal review.
+7. Support may close or reopen cases and may transition an inquiry only under assigned permissions, with a reason and audit. Emergency restrictions are attributable and reviewable; restoration requires resolution of the restriction and fresh review/publication where material content or rights changed.
+8. Rights complaints, appeals and takedowns are preserved and handled under the selected jurisdiction's reviewed process. No unsupported legal conclusions or response-time promises are made.
 
-**Success outcome:** Payment, order, license entitlement, and delivery state are consistent and auditable.
+**Success outcome:** Listing publication, inquiry continuity, access changes and complaints are handled by accountable, non-conflicted people with least-privilege access and preserved history.
 
-**Critical controls:** Never grant paid access based only on a client redirect. Handle duplicate, delayed, failed, and out-of-order payment events. Do not promise payouts or escrow until provider/legal arrangements are approved.
+**Critical controls:** No self-review or conflicted publication; no automatic historical inquiry transfer; no routine unrestricted administrator browsing; no execution of submitted software in trusted environments.
 
-## 4. Buyer gets implementation help
+## 4. Explicitly out of scope for this MVP
 
-**Actor:** Buyer and creator or qualified implementation partner.
+- Checkout, payment collection, refunds, chargebacks, commissions, seller onboarding for payments and payouts.
+- Orders, invoices, entitlements, paid downloads, managed artifact delivery or platform-held funds.
+- Implementation-service contracting, milestone/project management or service payments.
+- Buyer organizations/team workspaces, guest inquiry, real-time chat and attachments.
+- Automated code execution, hosting, certification or broad independent verification.
 
-1. Buyer identifies implementation needs.
-2. Buyer reviews service provider, scope, deliverables, indicative price, and availability.
-3. Buyer and provider agree technical requirements, access, milestones, acceptance criteria, and support responsibilities.
-4. Work proceeds under an explicit agreement.
-5. Buyer reviews the result against agreed acceptance criteria.
-6. Support and maintenance obligations continue only as contracted.
+These capabilities require separate scope and operating decisions; they must not appear as completed workflows or implied promises in MVP screens.
 
-**Success outcome:** Product purchase and implementation responsibilities are clear and the buyer reaches a working integration.
+## Cross-journey requirements
 
-**Failure cases:** Unclear scope, incompatible environment, missing access, IP dispute, missed deliverables, ambiguous support boundary.
-
-## 5. Operations reviews a listing
-
-**Actor:** Marketplace moderator or verifier.
-
-1. Reviewer opens a submitted listing and creator declaration.
-2. Reviewer checks completeness, rights evidence, license, claims, and policy compliance.
-3. If independent verification is requested, reviewer records the exact version, environment, checks, results, and limitations.
-4. Reviewer approves, rejects, or requests changes.
-5. System records reviewer, timestamp, status transition, and reason.
-6. Public listing displays only the claims supported by recorded evidence.
-
-**Success outcome:** Buyers see accurate publication and verification information.
-
-**Critical controls:** Reviewer actions are auditable. Submitted code is untrusted and must not be executed in production or on primary application infrastructure.
-
-## 6. Refund, dispute, or takedown
-
-**Actor:** Buyer, creator, operations, or payment provider.
-
-1. A report or dispute is received.
-2. Operations classifies the issue: payment, delivery, license/ownership, quality claim, abuse, or support.
-3. Relevant listing/order evidence is preserved.
-4. Access or listing status is restricted when necessary to reduce harm.
-5. The issue is handled under published terms and payment-provider rules.
-6. Parties receive a clear outcome and next steps.
-7. Repeated or serious violations may lead to listing removal or account restrictions.
-
-**Success outcome:** Issues are handled consistently with evidence and an auditable record.
+- Clear identity, explicit capabilities and resource-level authorization.
+- Published listing revision is authoritative for public reads; private revisions and evidence never leak.
+- Inquiry and support-case lifecycles are separate, attributable and auditable.
+- Buyer contact/account identity is private by default; creator sees the approved buyer display name and inquiry content only.
+- Notification delivery is asynchronous and minimal; persisted business state is authoritative.
+- Every workflow has accessible loading, empty, error, denied and recovery states.
+- No unsubstantiated ratings, sales, downloads, verification badges, creator commitments or quality claims.
 
 ## Cross-journey requirements
 
@@ -206,7 +184,7 @@ A manually agreed acquisition outside the software workflow may be used only und
 
 ## 11. Cross-workflow state and access rules
 
-These are proposed business rules to validate before technical design:
+These are approved business-policy rules; detailed implementation controls remain to be specified and tested:
 
 - A listing is publicly visible only when its current revision is approved and published.
 - Drafts, review evidence, private creator data, inquiries, and operator notes are never public.
@@ -221,7 +199,7 @@ These are proposed business rules to validate before technical design:
 
 ### Proposed inquiry states
 
-The shared proposal defines status by the next responsible actor:
+The approved inquiry contract defines status by the next responsible actor:
 
 | State | Meaning | Typical next outcomes |
 |---|---|---|
@@ -236,20 +214,30 @@ Creator decline is an explicit action that closes with a buyer-visible standard 
 
 ## 12. Remaining workflow choices and implementation gates
 
-1. Whether buyer inquiry requires an account or a verified-email guest path; D-01–D-14 do not decide guest inquiry.
-2. Which buyer contact fields are necessary and when creators can see them.
-3. Whether creator-to-buyer communication is in-product, email-mediated, or operator-mediated for the first release.
-4. Whether creators can publish only individual listings or require an operator-assisted onboarding step.
-5. The actual initial category and its category-specific mandatory fields (D-11 selection principle is approved; category is not selected).
-6. Whether price is fixed, quote-based, or both for the first release.
-7. The named reviewers/support owner, actual assignment procedure, appeals process and staff operating coverage (D-07/D-14 policy direction is approved).
-8. Which public verification/publication labels can be supported by actual evidence and operational capability (D-10/D-12 do not authorize a verified badge).
-9. Which exact mockup screens correspond to the included workflows and which pending mockups should be deferred.
-10. Whether any order/payment/delivery capability is required for a later launch corridor; no commerce is approved by D-13.
+Resolved by approved decisions and not to be reopened without new evidence/formal change:
+- Inquiry is authenticated-only; no guest path (approved MVP scope, decision 0005).
+- Creator-facing buyer identity is a buyer-chosen in-platform display name or neutral “Buyer”; no default contact disclosure (decision 0006 and approved policy).
+- Close and Withdraw are distinct buyer actions; Withdrawn is terminal for ordinary party messaging (decision 0006).
+- Initial inquiry requires only a message/question; intended use, stack/version and coarse timeline are optional; no budget/contact fields (decision 0006).
+- Listing approval and publication are separate; inquiry states represent next responsible actor; creator decline closes with a safe reason (decision 0002).
+- Risk-based suspension, explicit creator capability grant, scoped historical inquiry reassignment and per-resource staff conflict controls (decision 0003).
+- Minimal asynchronous notifications, record-class retention, minimal public creator profile, evidence-led category selection, authoritative license presentation, jurisdiction-specific operating model and named support accountability (decision 0004).
+
+Still open and gated:
+1. Select the actual initial category and produce its required/optional field matrix from buyer and creator evidence.
+2. Identify real candidate listings and verify credible rights/license, documentation and delivery paths; do not treat desk research as qualification.
+3. Select the launch jurisdiction/corridor and complete qualified privacy/legal review for the actual data and communications model.
+4. Assign a named support owner and backup, confirm coverage/escalation contacts, and demonstrate the support walkthrough before live inquiry intake.
+5. Define actual record-class retention schedules and legal-hold/deletion procedures with qualified privacy/legal advice.
+6. Select notification provider/sender and consent/preferences only after jurisdiction, privacy, security and deliverability review.
+7. Complete feature-level resource/action and field-disclosure authorization, including exact reviewer/publisher/support assignments and negative tests.
+8. Reconcile the MVP screen set with the mockup register and complete implementation-ready responsive, interaction, accessibility and failure-state specifications.
+9. Confirm team, budget and delivery constraints before technology/deployment decisions.
+10. Obtain explicit implementation authorization after the relevant feature, security, architecture and operational gates pass.
 
 ## 13. Workflow acceptance criteria for the next review
 
-The workflow definition can be considered ready for product approval when:
+The workflow definition can be considered ready for implementation specification when:
 - Buyer, creator, and operator happy paths are unambiguous.
 - Every private resource has an explicit owner/authorized audience.
 - Listing and inquiry states, transitions, and failure paths are documented.
@@ -259,7 +247,7 @@ The workflow definition can be considered ready for product approval when:
 - Open decisions have an owner and a clear resolution gate.
 - Product, security, and operations owners have reviewed the workflow.
 
-D-01–D-14 product-policy decisions are approved in [decision 0002](../decisions/0002-listing-publication-and-inquiry-workflow.md), [decision 0003](../decisions/0003-trust-operations-and-access-control.md), and [decision 0004](../decisions/0004-mvp-launch-and-operating-policy.md). The broader workflow remains proposed until the approved policies are reconciled into detailed requirements, evidence-dependent choices are made, control owners complete their work, and the MVP scope is separately approved.
+Product policies D-01–D-14 are approved in [decisions 0002–0004](../decisions/README.md); the inquiry-first MVP scope is approved in [decision 0005](../decisions/0005-inquiry-first-mvp-scope.md); inquiry contract defaults are approved in [decision 0006](../decisions/0006-inquiry-contract-defaults.md). The remaining work is implementation-level workflow, authorization, evidence and operating readiness—not another round of product-policy approval.
 
 ## 14. Approved policy alignment — D-01–D-14
 
@@ -286,4 +274,4 @@ These are implementation/launch gates and unresolved product choices, not a reop
 
 ## 11. Inquiry contract alignment
 
-The approved MVP scope requires authenticated-only inquiry creation and excludes guest inquiry. The proposed detailed form, field visibility, messaging and state-transition contract is maintained in [COMMS-003](../features/buyer-creator-product-inquiry.md), section 15. That contract remains pending product-owner review; this journey document does not independently approve it. Do not reintroduce guest inquiry or buyer contact disclosure through screen copy or implementation.
+The approved MVP scope requires authenticated-only inquiry creation and excludes guest inquiry. Decisions 0002 and 0006 approve the inquiry state semantics, creator decline, buyer display identity, Close/Withdraw distinction and minimal form fields. The detailed resource authorization and field-disclosure implementation contract remains in [COMMS-003](../features/buyer-creator-product-inquiry.md); do not reintroduce guest inquiry, budget collection or buyer contact disclosure through screen copy or implementation.
