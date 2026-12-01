@@ -17,7 +17,7 @@ This assessment is an index and readiness control, not a replacement for the lin
 ### Current recommendation
 
 - Proceed with bounded MVP definition and architecture discovery in parallel, using the active MVP scope draft as the workflow input.
-- Keep market validation proportional: obtain minimum credible buyer, supply, rights, and transaction evidence; the full interview/transaction targets are not prerequisites to define the MVP.
+- Keep market validation proportional: obtain minimum credible buyer, supply, rights, and acquisition/fulfillment evidence; the full interview/transaction targets are not prerequisites to define the MVP.
 - Do not select a production stack, commit to a payment provider, procure infrastructure, design a final physical schema, or start application implementation yet.
 - Do not treat the 23 registered screen concepts as an approved product scope. The mockup register remains the source of truth for each screen's approval status.
 - Reassess readiness when the blocking evidence below has been recorded and reviewed.
@@ -50,7 +50,7 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 | AR-01 | Confirm the repeated buyer problem and initial buyer segment | Hypothesis | Evidence-backed problem statement with real examples and alternatives used | Product gate |
 | AR-02 | Select the first product category/wedge | Policy D-11 approved; category not selected | One narrow launch wedge supported by buyer demand and credible supply | Product gate |
 | AR-03 | Confirm creator supply and product legitimacy | No validated supply results recorded here | Qualified candidate set with ownership, license, documentation and creator availability evidence | Product gate |
-| AR-04 | Define the first end-to-end buyer outcome | D-01–D-14 policy decisions approved; productized MVP workflow remains unapproved | Approved workflow, including evaluation, rights acquisition, delivery and integration outcome | Product gate |
+| AR-04 | Define the first end-to-end buyer outcome | D-01–D-14 policy decisions approved; productized MVP workflow remains unapproved | Approved inquiry-first workflow, including evaluation, authenticated inquiry, creator response and accountable next-step handoff; do not imply the platform itself completes acquisition or integration | Product gate |
 | AR-05 | Select launch jurisdiction and participant disclosure model | D-13 approved; actual operating jurisdiction and data-processing context unresolved | Initial operating jurisdiction/corridor, data flows/processors and applicable privacy/legal review | Live inquiry/launch gate |
 | AR-06 | Define seller, platform and merchant responsibilities | Unresolved; no checkout approved | If commerce is included: contracting party, invoicing, tax, refunds, disputes and seller obligations. Otherwise record explicit no-checkout boundary | Commerce gate only |
 | AR-07 | Validate collection and payout feasibility | Provider and flow unselected | If commerce is included: provider, supported countries/currencies, fees, onboarding, payout, refund and dispute feasibility | Commerce gate only |
