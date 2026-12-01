@@ -11,6 +11,8 @@
 - [Information architecture](product/information-architecture.md) — proposed sitemap, navigation, routes, and surface boundaries
 - [Transaction lifecycle](product/transaction-lifecycle.md) — conceptual payment and fulfillment states
 
+- [Product listing field policy](product/listing-field-policy.md) — proposed shared listing core and category-specific field-selection method; initial category and mandatory fields remain unapproved
+
 ## Strategy
 - [Market validation plan](strategy/market-validation.md)
 - [Market validation operating kit](strategy/validation-operations.md) — anonymized fieldwork trackers, evidence templates, transaction outcomes, and privacy rules; no results prefilled
