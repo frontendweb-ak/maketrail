@@ -2,7 +2,7 @@ export type PrincipalKind = "VISITOR" | "BUYER" | "CREATOR" | "REVIEWER" | "PUBL
 
 export interface Principal {
   userId: string | null;
-  kind: PrincipalKind;
+  roles: readonly PrincipalKind[];
   capabilities: readonly string[];
 }
 
@@ -20,22 +20,24 @@ export interface ListingAccessResource {
   suspended: boolean;
 }
 
+const hasRole = (principal: Principal, role: PrincipalKind): boolean => principal.roles.includes(role);
+
 const hasCapability = (principal: Principal, capability: string): boolean =>
   principal.capabilities.includes(capability);
 
 export function canReadInquiry(principal: Principal, inquiry: InquiryAccessResource): boolean {
   if (!principal.userId) return false;
 
-  if (principal.kind === "BUYER") return principal.userId === inquiry.buyerId;
+  if (hasRole(principal, "BUYER") && principal.userId === inquiry.buyerId) return true;
 
-  if (principal.kind === "CREATOR") {
+  if (hasRole(principal, "CREATOR")) {
     return (
       principal.userId === inquiry.routedCreatorId &&
       hasCapability(principal, "creator.respond_to_routed_inquiry")
     );
   }
 
-  if (principal.kind === "SUPPORT") {
+  if (hasRole(principal, "SUPPORT")) {
     return (
       principal.userId === inquiry.assignedSupportId &&
       hasCapability(principal, "support.handle_assigned_case")
@@ -49,7 +51,7 @@ export function canReadBuyerContact(principal: Principal, buyerId: string): bool
   // Contact data is never disclosed to creators/reviewers/publishers.
   // Buyer can access their own account data; support needs a separately
   // authorized, purpose-bound access path which is not part of this baseline.
-  return principal.kind === "BUYER" && principal.userId === buyerId;
+  return hasRole(principal, "BUYER") && principal.userId === buyerId;
 }
 
 export function canReviewListing(
@@ -58,7 +60,7 @@ export function canReviewListing(
   hasConflict: boolean,
 ): boolean {
   return (
-    principal.kind === "REVIEWER" &&
+    hasRole(principal, "REVIEWER") &&
     principal.userId !== null &&
     principal.userId === listing.assignedReviewerId &&
     principal.userId !== listing.creatorId &&
@@ -73,7 +75,7 @@ export function canPublishListing(
   hasConflict: boolean,
 ): boolean {
   return (
-    principal.kind === "PUBLISHER" &&
+    hasRole(principal, "PUBLISHER") &&
     principal.userId !== null &&
     principal.userId !== listing.creatorId &&
     !hasConflict &&
