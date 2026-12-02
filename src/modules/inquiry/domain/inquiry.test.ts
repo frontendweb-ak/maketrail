@@ -53,6 +53,15 @@ describe("decideInquiryTransition", () => {
     })).toEqual({ allowed: true, nextStatus: "CLOSED" });
   });
 
+  it("denies creator actions after the current creator capability is revoked", () => {
+    expect(decideInquiryTransition({ ...baseInquiry, creatorCanRespond: false }, {
+      actor: { id: "creator_1", type: "CREATOR" },
+      action: "CREATOR_DECLINE",
+      expectedStatus: "AWAITING_CREATOR",
+      reason: "Outside supported scope",
+    })).toEqual({ allowed: false, code: "ACTOR_NOT_AUTHORIZED" });
+  });
+
   it("withdrawn inquiries cannot be reopened", () => {
     expect(decideInquiryTransition({ ...baseInquiry, status: "WITHDRAWN" }, {
       actor: { id: "support_1", type: "SUPPORT" },
