@@ -16,6 +16,7 @@ export interface ListingAccessResource {
   creatorId: string;
   assignedReviewerId: string | null;
   currentRevisionId: string;
+  reviewableRevisionId: string | null;
   approvedRevisionId: string | null;
   suspended: boolean;
 }
