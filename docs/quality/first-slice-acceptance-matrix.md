@@ -9,7 +9,7 @@
 
 This matrix connects existing feature-level acceptance criteria into one end-to-end release slice. It does not replace or restate their detailed requirements. The feature specifications remain authoritative for field definitions, lifecycle semantics, UX behavior, and permissions; the authorization matrix remains authoritative for resource-level access rules; the workflow consistency review remains the source for cross-cutting race and recovery properties.
 
-This is the QA handoff for the authorized first slice, not proof that any scenario has been tested. The application stack is selected under ADR-0001; API contracts, physical schema, identity provider and executable test coverage are being implemented in sequence.
+This is the QA handoff for the authorized first slice, not proof that any scenario has been tested. The application stack and Vitest unit-test framework are selected under ADR-0001 and the project scaffold; API contracts, physical schema, identity provider and executable end-to-end coverage are being implemented in sequence.
 
 ## 2. Source of truth and traceability
 
