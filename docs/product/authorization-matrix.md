@@ -1,11 +1,11 @@
 # MVP authorization and action matrix
 
-**Status:** Working proposal — D-01–D-15 and decision 0006 product policies approved; detailed authorization matrix not approved or frozen  
+**Status:** First-slice authorization baseline accepted for controlled implementation; broader staff/emergency controls remain a working proposal  
 **Version:** 0.4  
 **Last updated:** 2026-12-01  
 **Scope:** Inquiry-first productized MVP; commerce and organization permissions are excluded unless separately approved.
 
-This document translates the proposed workflows in [User journeys](user-journeys.md) into resource-level access rules. It is a product/security handoff, not an implementation-specific RBAC design. Every rule must be enforced server-side; hiding a button or route is not authorization.
+This document translates the inquiry-first MVP workflows into resource-level access rules. The rules required by the first vertical slice are accepted as the implementation baseline under the authorized sprint plan; broader future-role and emergency-access details remain proposals. This is not an implementation-specific RBAC design. Every rule must be enforced server-side; hiding a button or route is not authorization.
 
 ## 1. Authorization principles
 
@@ -60,7 +60,7 @@ Legend: **Yes** = allowed within stated relationship; **No** = denied; **Limited
 
 ### 3.1 Server-side resource predicates
 
-The following predicates are required for every protected request. They are logical authorization rules, not a chosen policy-engine or database design.
+The following predicates are required for every protected request in the first slice. They are logical authorization rules, not a chosen policy-engine or database design.
 
 | Resource | Allow only when | Explicitly deny when |
 |---|---|---|
