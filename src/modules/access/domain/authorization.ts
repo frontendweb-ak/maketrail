@@ -31,19 +31,17 @@ export function canReadInquiry(principal: Principal, inquiry: InquiryAccessResou
 
   if (hasRole(principal, "BUYER") && principal.userId === inquiry.buyerId) return true;
 
-  if (hasRole(principal, "CREATOR")) {
-    return (
-      principal.userId === inquiry.routedCreatorId &&
-      hasCapability(principal, "creator.respond_to_routed_inquiry")
-    );
-  }
+  if (
+    hasRole(principal, "CREATOR") &&
+    principal.userId === inquiry.routedCreatorId &&
+    hasCapability(principal, "creator.respond_to_routed_inquiry")
+  ) return true;
 
-  if (hasRole(principal, "SUPPORT")) {
-    return (
-      principal.userId === inquiry.assignedSupportId &&
-      hasCapability(principal, "support.handle_assigned_case")
-    );
-  }
+  if (
+    hasRole(principal, "SUPPORT") &&
+    principal.userId === inquiry.assignedSupportId &&
+    hasCapability(principal, "support.handle_assigned_case")
+  ) return true;
 
   return false;
 }
@@ -64,6 +62,7 @@ export function canReviewListing(
     hasRole(principal, "REVIEWER") &&
     principal.userId !== null &&
     principal.userId === listing.assignedReviewerId &&
+    listing.reviewableRevisionId !== null &&
     principal.userId !== listing.creatorId &&
     !hasConflict &&
     hasCapability(principal, "reviewer.review_assigned_submission")
