@@ -109,7 +109,8 @@ export function decideInquiryTransition(
       if (
         actor.type !== "CREATOR" ||
         actor.id !== inquiry.routedCreatorId ||
-        inquiry.status !== "AWAITING_CREATOR"
+        inquiry.status !== "AWAITING_CREATOR" ||
+        !inquiry.creatorCanRespond
       ) return deny("ACTOR_NOT_AUTHORIZED");
       if (!reason?.trim()) return deny("REASON_REQUIRED");
       return allow("CLOSED");
