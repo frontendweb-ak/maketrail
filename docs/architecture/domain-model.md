@@ -56,7 +56,7 @@ This document names business concepts and relationships. It is not a physical da
 
 ## 3. MVP relationship overview
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
   User[User] --> Session[Session]
   User --> CreatorProfile[Creator profile]
@@ -77,7 +77,7 @@ flowchart TD
   Inquiry --> Audit[Audit events]
   Listing --> Audit
   Inquiry --> Notification[Notification attempts]
-\`\`\`
+```
 
 The diagram is conceptual. It does not prescribe cardinality, aggregate roots, table structure, event infrastructure or API shape.\
 \
