@@ -8,20 +8,20 @@ import {
   type Principal,
 } from "./authorization";
 
-const buyer: Principal = { userId: "buyer_1", kind: "BUYER", capabilities: [] };
+const buyer: Principal = { userId: "buyer_1", roles: ["BUYER"], capabilities: [] };
 const creator: Principal = {
   userId: "creator_1",
-  kind: "CREATOR",
+  roles: ["CREATOR"],
   capabilities: ["creator.respond_to_routed_inquiry"],
 };
 const reviewer: Principal = {
   userId: "reviewer_1",
-  kind: "REVIEWER",
+  roles: ["REVIEWER"],
   capabilities: ["reviewer.review_assigned_submission"],
 };
 const publisher: Principal = {
   userId: "publisher_1",
-  kind: "PUBLISHER",
+  roles: ["PUBLISHER"],
   capabilities: ["publisher.publish_approved_revision"],
 };
 
