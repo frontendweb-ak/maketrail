@@ -29,6 +29,7 @@ const listing: ListingAccessResource = {
   creatorId: "creator_1",
   assignedReviewerId: "reviewer_1",
   currentRevisionId: "rev_1",
+  reviewableRevisionId: "rev_1",
   approvedRevisionId: "rev_1",
   suspended: false,
 };
