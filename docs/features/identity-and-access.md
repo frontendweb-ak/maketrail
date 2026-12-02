@@ -1,6 +1,6 @@
 # IDN-001 / IDN-002 / IDN-004 — Account access and authorization
 
-**Status:** Draft feature specification — approved identity/access policies D-04–D-07 and D-09–D-10 reconciled; implementation not approved  
+**Status:** Draft feature specification — controlled first-slice implementation authorized; authentication provider/session integration remains gated  
 **Version:** 0.2  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
