@@ -176,7 +176,7 @@ This evaluation does not choose:
 - Cloudflare product configuration.
 - Production cost ceiling or monthly budget.
 - Availability, RPO/RTO or support SLAs.
-- Final physical schema, API contract, package layout or dependency versions.
+- Final physical schema, public API contract and production dependency lockfile.
 
 Those choices require the owner's operating constraints and a provider/region/cost comparison. Do not infer a budget or launch jurisdiction.
 
