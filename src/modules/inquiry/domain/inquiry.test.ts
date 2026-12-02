@@ -7,7 +7,8 @@ const baseInquiry: InquirySnapshot = {
   routedCreatorId: "creator_1",
   assignedSupportId: "support_1",
   status: "AWAITING_CREATOR",
-  listingEligible: true,
+  listingAcceptsInquiries: true,
+  creatorCanRespond: true,
 };
 
 describe("decideInquiryTransition", () => {
@@ -62,7 +63,7 @@ describe("decideInquiryTransition", () => {
   });
 
   it("routes a buyer reply to operator review when creator/listing authority is no longer valid", () => {
-    expect(decideInquiryTransition({ ...baseInquiry, status: "AWAITING_BUYER", listingEligible: false }, {
+    expect(decideInquiryTransition({ ...baseInquiry, status: "AWAITING_BUYER", listingAcceptsInquiries: false }, {
       actor: { id: "buyer_1", type: "BUYER" },
       action: "BUYER_REPLY",
       expectedStatus: "AWAITING_BUYER",
