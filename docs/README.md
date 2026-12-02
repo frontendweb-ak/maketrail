@@ -48,7 +48,7 @@
 - [Sprint planning](sprints/README.md)
 
 ## Decisions
-- [Decision log](decisions/README.md)
+- [Decision log](decisions/README.md)\n- [ADR-0007: Pre-MVP validation is optional](decisions/0007-pre-mvp-validation-is-optional.md) — accepted; market research is not a build prerequisite
 - [ADR-0001: Modular application evaluation](decisions/0001-modular-monolith-evaluation.md) — proposed, not accepted
 
 ## Operations
