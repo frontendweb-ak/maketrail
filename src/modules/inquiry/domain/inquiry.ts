@@ -35,7 +35,8 @@ export interface InquirySnapshot {
   routedCreatorId: string | null;
   assignedSupportId: string | null;
   status: InquiryStatus;
-  listingEligible: boolean;
+  listingAcceptsInquiries: boolean;
+  creatorCanRespond: boolean;
 }
 
 export interface InquiryTransitionCommand {
@@ -84,7 +85,7 @@ export function decideInquiryTransition(
       if (actor.type !== "SYSTEM" || inquiry.status !== "SUBMITTED") {
         return deny("ACTOR_NOT_AUTHORIZED");
       }
-      if (!inquiry.listingEligible) return deny("LISTING_UNAVAILABLE");
+      if (!inquiry.listingAcceptsInquiries || !inquiry.creatorCanRespond) return deny("LISTING_UNAVAILABLE");
       if (!inquiry.routedCreatorId) return deny("ROUTING_UNAVAILABLE");
       return allow("AWAITING_CREATOR");
 
@@ -99,7 +100,8 @@ export function decideInquiryTransition(
       if (
         actor.type !== "CREATOR" ||
         actor.id !== inquiry.routedCreatorId ||
-        inquiry.status !== "AWAITING_CREATOR"
+        inquiry.status !== "AWAITING_CREATOR" ||
+        !inquiry.creatorCanRespond
       ) return deny("ACTOR_NOT_AUTHORIZED");
       return allow("AWAITING_BUYER");
 
@@ -118,7 +120,7 @@ export function decideInquiryTransition(
         actor.id !== inquiry.buyerId ||
         inquiry.status !== "AWAITING_BUYER"
       ) return deny("ACTOR_NOT_AUTHORIZED");
-      if (!inquiry.listingEligible || !inquiry.routedCreatorId) {
+      if (!inquiry.listingAcceptsInquiries || !inquiry.creatorCanRespond || !inquiry.routedCreatorId) {
         return allow("NEEDS_OPERATOR_REVIEW");
       }
       return allow("AWAITING_CREATOR");
@@ -146,7 +148,7 @@ export function decideInquiryTransition(
         actor.id !== inquiry.assignedSupportId ||
         inquiry.status !== "NEEDS_OPERATOR_REVIEW"
       ) return deny("ACTOR_NOT_AUTHORIZED");
-      if (!inquiry.listingEligible) return deny("LISTING_UNAVAILABLE");
+      if (!inquiry.listingAcceptsInquiries || !inquiry.creatorCanRespond) return deny("LISTING_UNAVAILABLE");
       if (!inquiry.routedCreatorId) return deny("ROUTING_UNAVAILABLE");
       return allow("AWAITING_CREATOR");
 
