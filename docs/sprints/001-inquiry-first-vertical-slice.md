@@ -1,15 +1,15 @@
 # First vertical slice — inquiry-first MVP
 
-**Status:** Proposed implementation plan — not authorized for build  
-**Version:** 0.1  
-**Last updated:** 2026-12-01  
+**Status:** Authorized for controlled first-slice implementation — public intake remains gated  
+**Version:** 0.2  
+**Last updated:** 2026-12-02  
 **Branch:** develop
 
 ## Outcome
 
 A buyer can open a published product, sign in, submit a product-specific inquiry, and later see a persisted creator response. The creator can receive the inquiry, reply within the authorized workspace, and see the conversation's current state.
 
-This is the first end-to-end slice of the approved inquiry-first MVP. It does not complete a purchase, grant a license, deliver software, accept a quote, or manage implementation.
+This is the first end-to-end slice of the approved inquiry-first MVP. Controlled implementation is authorized; production deployment and live public intake are not. It does not complete a purchase, grant a license, deliver software, accept a quote, or manage implementation.
 
 ## Scope
 
@@ -30,19 +30,19 @@ Checkout, payment collection, orders, quote acceptance, entitlements, managed do
 
 ## Delivery sequence
 
-### 0. Start gate — resolve only the slice blockers
+### 0. Start gate — resolved for controlled implementation; remaining gates are sequenced
 
-- Select one initial category and record at least one concrete buyer problem plus a small credible set of candidate products with creator/rights/license evidence.
+- Initial buyer segment: agencies. Initial catalog category: reusable software modules. Keep taxonomy curated and provisional; do not invent seed products or publish listings without real creator/rights/license evidence.
 - Implement the three approved inquiry defaults in section 15.6 of [the inquiry feature specification](../features/buyer-creator-product-inquiry.md) and decision 0006: creator-facing identity, Close versus Withdraw, and optional context fields.
-- Confirm the minimum first-slice resource and field-visibility rules from the [authorization matrix](../product/authorization-matrix.md). Do not expand this into a full future-role specification.
-- Confirm the delivery team, budget and constraints sufficiently to choose a simple, reversible implementation approach.
-- Select the screens actually needed. MT-PDP-001 and MT-CRT-INQ-001 are approved desktop references. MT-BUY-INQ-001 remains approval-pending and its existing quote/order-oriented concept is not an implementation target. Approve a revised inquiry-only buyer design before implementing that screen.
+- Use the existing [authorization matrix](../product/authorization-matrix.md) as the first-slice policy baseline: public published-only reads; buyer-owned inquiry access; explicitly authorized creator/listing relationships; assigned reviewer access; separate approval and publication capabilities; assigned-case support; deny-by-default resource and field checks. Implement only the roles/actions required by the slice.
+- Use the project owner's documented React/Next.js, Node.js/TypeScript, Prisma and PostgreSQL experience as the delivery constraint. Keep production spend, provider and region choices open; local development must not depend on a production vendor.
+- Implement only screens with approved references/specifications. MT-PDP-001 and MT-CRT-INQ-001 are approved desktop references. MT-BUY-INQ-001 remains approval-pending and its quote/order-oriented concept is not an implementation target; buyer inquiry UI remains gated until the existing design is revised and approved. Backend/domain work may proceed without that visual approval.
 
-**Exit:** product defaults and minimum access rules are approved; initial category/evidence and team constraints are recorded; required buyer inquiry visual is approved. No production stack or provider is assumed.
+**Exit:** scope, initial segment/category, first-slice authorization baseline and local technology baseline are set. Buyer inquiry UI, real seed publication, production identity/provider, hosting, jurisdiction/legal review and live support coverage remain explicit downstream gates.
 
-### 1. Thin technical foundation
+### 1. Thin technical foundation — begin now
 
-- Compare only viable options for the chosen team and slice; record the smallest necessary technical decisions.
+- Implement the accepted Next.js + TypeScript modular monolith, PostgreSQL and Prisma baseline under ADR-0001.
 - Establish the application structure, environment configuration, database migration workflow, session handling, error handling, logging and automated checks.
 - Define the minimum domain records and constraints from the approved feature contracts; avoid speculative entities for deferred commerce.
 - Establish authorization and audit primitives before exposing private resources.
@@ -109,7 +109,7 @@ Before live intake, assign a real support owner and backup, confirm workable cov
 
 - Build one vertical slice; do not implement deferred screens or capabilities.
 - Reuse existing feature, policy and architecture documents. Add a new decision record only when a real decision is made.
-- Do not select vendors, infrastructure or stack by assumption; use a short comparison tied to team constraints.
+- Do not select production vendors, infrastructure or deployment regions by assumption. Keep identity behind a provider-neutral adapter until a managed provider is selected.
 - Do not execute marketplace-submitted code as a verification shortcut.
 - Report only work actually completed and checks actually run.
 
