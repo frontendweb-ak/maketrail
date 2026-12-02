@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  canCreateInquiry,
   canPublishListing,
   canReadBuyerContact,
+  canReadPublicListing,
   canReadInquiry,
   canReviewListing,
   type ListingAccessResource,
@@ -34,7 +36,28 @@ const listing: ListingAccessResource = {
   suspended: false,
 };
 
+const publicListing = {
+  creatorId: "creator_1",
+  publishedRevisionId: "rev_1",
+  creatorCapabilityActive: true,
+  acceptsInquiries: true,
+  suspended: false,
+};
+
 describe("resource authorization", () => {
+  it("exposes only published, non-suspended listings", () => {
+    expect(canReadPublicListing(publicListing)).toBe(true);
+    expect(canReadPublicListing({ ...publicListing, publishedRevisionId: null })).toBe(false);
+    expect(canReadPublicListing({ ...publicListing, suspended: true })).toBe(false);
+  });
+
+  it("allows authenticated buyers to inquire only about another eligible creator's listing", () => {
+    expect(canCreateInquiry(buyer, publicListing)).toBe(true);
+    expect(canCreateInquiry(buyer, { ...publicListing, acceptsInquiries: false })).toBe(false);
+    expect(canCreateInquiry(buyer, { ...publicListing, creatorCapabilityActive: false })).toBe(false);
+    expect(canCreateInquiry(buyer, { ...publicListing, creatorId: "buyer_1" })).toBe(false);
+    expect(canCreateInquiry({ ...buyer, roles: [] }, publicListing)).toBe(false);
+  });
   it("allows a buyer to read only their own inquiry", () => {
     expect(canReadInquiry(buyer, {
       buyerId: "buyer_1",
