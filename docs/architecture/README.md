@@ -1,11 +1,11 @@
 # Architecture documentation
 
-**Status:** Proposed architecture baseline — not approved for implementation  
+**Status:** Initial inquiry-first implementation baseline accepted under ADR-0001; production architecture and vendors remain open  
 **Last updated:** 2026-12-02
 
 ## Purpose
 
-This directory captures system boundaries, major data flows, security requirements, and technical options for Maketrail. It is intended to support validation and future engineering decisions, not to authorize infrastructure procurement or implementation.
+This directory captures system boundaries, major data flows, security requirements, and technical options for Maketrail. ADR-0001 and sprint 001 authorize controlled local implementation of the inquiry-first vertical slice. They do not authorize infrastructure procurement, production deployment, or live public inquiry intake.
 
 ## Readiness
 
@@ -16,7 +16,7 @@ This directory captures system boundaries, major data flows, security requiremen
 ## Documents
 
 - [Architecture strategy](architecture-strategy.md) — recommended product and technical architecture, trade-offs, and deferred decisions.
-- [Technology stack evaluation](technology-stack-evaluation.md) — compares MVP application, database, authentication, hosting and supporting-service options; recommendations pending owner approval, no vendor selected.
+- [Technology stack evaluation](technology-stack-evaluation.md) — compares MVP application, database, authentication, hosting and supporting-service options; initial application stack accepted under ADR-0001; production vendors remain open.
 - [Conceptual domain model](domain-model.md) — business concepts, relationships, ownership classes, and lifecycle invariants.
 - [MVP logical architecture and module boundaries](mvp-logical-architecture.md) — current inquiry-first MVP module ownership, request flows, consistency rules and explicit exclusions; proposed, not implementation-approved.\n- [System design](system-design.md) — broader future-state reference; commerce and delivery capabilities are deferred from the MVP.
 - [Organization and resource-access model](tenancy-model.md) — optional organization model; Maketrail is not assumed to be tenant-first.
@@ -36,4 +36,4 @@ This directory captures system boundaries, major data flows, security requiremen
 
 ## Current status
 
-D-01–D-15 product policy and inquiry-first MVP scope are approved. Detailed workflow contracts, authorization, selected screen specifications and technical decisions remain open. Pre-MVP market research is optional under decision 0007. The support operating model is a proposal only; no named owner/backup or demonstrated coverage is recorded. No production stack, cloud provider, database, payment provider, or deployment topology has been approved.
+D-01–D-15 product policy and inquiry-first MVP scope are approved. ADR-0001 accepts the initial Next.js/React/TypeScript, PostgreSQL, Prisma modular-monolith baseline for controlled first-slice implementation. Authentication, hosting, database provider/region, email and production deployment remain open. The buyer inquiry visual remains pending; support owner/backup and jurisdiction-specific privacy/legal review are required before live intake. Pre-MVP market research remains optional under decision 0007.
