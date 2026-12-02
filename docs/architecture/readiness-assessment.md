@@ -1,8 +1,8 @@
 # Maketrail architecture readiness assessment
 
-**Status:** Working assessment — product policy decisions D-01–D-15 and inquiry contract defaults (decision 0006) approved; not an architecture approval  
-**Version:** 0.5  
-**Last updated:** 2026-12-01  
+**Status:** Working assessment — inquiry-first MVP scope and product policies approved; pre-MVP field research is not a build prerequisite; architecture not frozen  
+**Version:** 0.6  
+**Last updated:** 2026-12-02  
 **Working branch:** `develop`  
 **Purpose:** Identify the decisions and evidence needed to move from product definition into formal architecture without duplicating existing strategy, requirements, or design documents.
 
@@ -10,14 +10,14 @@
 
 Maketrail has enough documented groundwork to begin **bounded architecture discovery**: validate domain boundaries, map critical flows, identify trust boundaries, compare plausible technology options, and expose constraints.
 
-It is **not ready for architecture freeze or implementation authorization**. The inquiry-first MVP product scope and inquiry contract defaults were approved on 2026-12-01. The detailed user journeys have been reconciled to those decisions but remain a working workflow definition; the resource/action and field-level authorization matrix, initial category and evidence remain open. A support operating model is documented as a proposal, but no named owner/backup, demonstrated coverage or escalation contacts are recorded. A support operating model is now documented as a proposal, but no named owner/backup, demonstrated coverage or escalation contacts are recorded. Team and delivery constraints are also needed before choosing a stack or deployment model. Jurisdiction-specific legal review remains a gate before live public inquiry intake. Seller/merchant, payment collection, payout, refund and dispute decisions are conditional: they block commerce, not an inquiry-first MVP that explicitly excludes checkout and platform-held funds.
+It is **not ready for architecture freeze or implementation authorization**. The inquiry-first MVP product scope and inquiry contract defaults were approved on 2026-12-01. Detailed workflows, resource/action and field-level authorization, selected MVP screens, team/delivery constraints, and technical comparisons still need completion. Buyer/creator interviews, category validation, creator recruitment, and paid transaction experiments are optional learning activities—not prerequisites for architecture discovery or the first implementation. Where category or supply evidence is unavailable, keep the initial catalog deliberately curated and manually operated, and document assumptions. Jurisdiction-specific legal/privacy review, named support ownership, security controls, recovery and operational readiness remain gates before live public inquiry intake. Commerce and payment decisions do not block this no-checkout MVP.
 
 This assessment is an index and readiness control, not a replacement for the linked source documents. Requirements and proposals remain in their existing documents; decisions belong in ADRs; validation evidence belongs in the market-validation record.
 
 ### Current recommendation
 
 - Proceed with bounded MVP definition and architecture discovery in parallel, using the approved inquiry-first MVP scope as the boundary and the remaining workflow documents as proposals.
-- Keep market validation proportional: obtain minimum credible buyer, supply, rights, and acquisition/fulfillment evidence; the full interview/transaction targets are not prerequisites to define the MVP.
+- Treat interviews, creator recruitment and market experiments as optional; do not block MVP architecture or implementation preparation on them. Record assumptions and validate after a usable MVP exists.
 - Do not select a production stack, commit to a payment provider, procure infrastructure, design a final physical schema, or start application implementation yet.
 - Do not treat the 23 registered screen concepts as an approved product scope. The mockup register remains the source of truth for each screen's approval status.
 - Reassess readiness when the blocking evidence below has been recorded and reviewed.
@@ -27,7 +27,7 @@ This assessment is an index and readiness control, not a replacement for the lin
 | Area | Existing source of truth | Current assessment | Blocks architecture freeze? |
 |---|---|---|---|
 | Product vision and target users | [Vision](../product/vision.md), [PRD](../product/prd.md), [personas](../product/personas.md) | Documented hypotheses; not validated | Yes — launch workflow must be grounded |
-| Market demand and supply | [Market validation plan](../strategy/market-validation.md) | Experiment proposed; no results are recorded in the plan | Yes |
+| Market demand and supply | [Market validation plan](../strategy/market-validation.md) | Hypotheses remain unvalidated; field research is optional and not a pre-MVP build gate | No — track as post-build learning and product iteration |
 | MVP workflow and boundaries | [MVP scope](../product/mvp-scope.md), [user journeys](../product/user-journeys.md), [decision log](../decisions/README.md) | D-01–D-15 product policies/scope and decision 0006 inquiry defaults approved; detailed workflow/authorization specifications and selected screen set remain unapproved | Yes |
 | Inquiry-first operating model | [MVP scope](../product/mvp-scope.md), [user journeys](../product/user-journeys.md), [decision 0004](../decisions/0004-mvp-launch-and-operating-policy.md) | Inquiry-first scope approved; detailed inquiry disclosure and authorization remain open; support procedure is proposed | No — scope approval is complete; remaining controls gate implementation readiness or live intake |
 | Commerce and payment operating model | [Business model](../strategy/business-model.md), [transaction lifecycle](../product/transaction-lifecycle.md) | Seller/merchant responsibilities, payment provider, collection/payout, refunds and disputes unresolved | No — unless checkout or other commerce enters MVP scope |
@@ -47,9 +47,9 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 
 | ID | Required decision or evidence | Current state | Required output | Gate |
 |---|---|---|---|---|
-| AR-01 | Confirm the repeated buyer problem and initial buyer segment | Hypothesis | Evidence-backed problem statement with real examples and alternatives used | Product gate |
-| AR-02 | Select the first product category/wedge | Policy D-11 approved; category not selected | One narrow launch wedge supported by buyer demand and credible supply | Product gate |
-| AR-03 | Confirm creator supply and product legitimacy | No validated supply results recorded here | Qualified candidate set with ownership, license, documentation and creator availability evidence | Product gate |
+| AR-01 | Refine buyer problem and segment assumptions | Hypothesis | Post-MVP usage, feedback and research evidence to inform iteration | Post-launch learning; not a build gate |
+| AR-02 | Choose a narrow initial catalog taxonomy | No category selected | Use a small manually curated catalog and a provisional taxonomy; revise from actual listing and usage evidence | Product configuration; not a build gate |
+| AR-03 | Establish legitimate initial listing supply | No validated supply results recorded here | Manually curate a small set of listings with rights/license declarations and review evidence before publication | Listing publication / operational gate; not a prerequisite to architecture |
 | AR-04 | Define the first end-to-end buyer outcome | Inquiry-first MVP scope approved; detailed workflow remains unapproved | Approve detailed workflow, including evaluation, authenticated inquiry, creator response and accountable next-step handoff; do not imply the platform itself completes acquisition or integration | Product/feature gate |
 | AR-05 | Select launch jurisdiction and participant disclosure model | D-13 approved; actual operating jurisdiction and data-processing context unresolved | Initial operating jurisdiction/corridor, data flows/processors and applicable privacy/legal review | Live inquiry/launch gate |
 | AR-06 | Define seller, platform and merchant responsibilities | Unresolved; no checkout approved | If commerce is included: contracting party, invoicing, tax, refunds, disputes and seller obligations. Otherwise record explicit no-checkout boundary | Commerce gate only |
@@ -63,7 +63,7 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 | AR-14 | Complete implementation-ready screen specifications | Mockups registered; states/specifications incomplete | Approved screen specs for selected MVP screens, including responsive, interaction, accessibility and error states | Implementation gate |
 | AR-15 | Finalize inquiry authorization and field disclosure | Authenticated-only inquiry and decision 0006 field/display defaults approved; exact endpoint/resource visibility and operational disclosure controls remain draft | Approved resource/action and field-level visibility rules aligned with COMMS-003; no default disclosure of buyer contact details | Feature/authorization freeze |
 | AR-16 | Assign support ownership and operating procedure | Working proposal documented in [support operating model](../operations/support-operating-model.md); no named owner/backup or demonstrated coverage recorded | Named accountable owner and backup, queue assignment, escalation, appeal/takedown handling and demonstrated workable coverage | Before live inquiry intake |
-| AR-17 | Record minimum buyer/supply evidence for the selected wedge | No validation outcomes recorded in the readiness source | At least one concrete buyer problem/use case and a small credible product set with rights/license and delivery paths | Before implementation authorization |
+| AR-17 | Capture buyer/supply learning | No validation outcomes recorded | Record actual usage, inquiries, creator evidence and limitations when available | Post-MVP learning; not a build gate |
 
 ## 4. Final product-policy and feature-contract gap review
 
@@ -74,11 +74,11 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 The MVP scope is already approved. Do not hold the project in product-definition indefinitely. Resolve only the small set of decisions needed for the next implementation slice; defer the rest to the relevant feature build or public-launch gate.
 
 **Before implementation authorization:**
-- Select one initial category and verify at least one real buyer problem plus a small, credible supply set with rights/license evidence.
-- Inquiry contract defaults are approved in [decision 0006](../decisions/0006-inquiry-contract-defaults.md). Implement those defaults; do not reopen the approved MVP boundary without evidence and a formal change.
-- Agree the minimum resource/field authorization rules for the first slice. Do not attempt to specify every future role or every hypothetical state before implementation.
-- Select only the screens required for that slice and use the existing mockup register; do not create mockups for deferred capabilities.
-- Capture team, budget and delivery constraints sufficient to choose a simple, reversible architecture.
+- Preserve the approved inquiry-first boundary and the defaults in [decision 0006](../decisions/0006-inquiry-contract-defaults.md).
+- Complete the minimum resource/action and field-visibility authorization rules for the included workflows.
+- Select only the screens required by the approved scope and use the existing mockup register; do not create mockups for deferred capabilities.
+- Complete a proportionate architecture comparison using the actual team, budget and delivery constraints. If these constraints are not yet supplied, state explicit assumptions and keep choices reversible.
+- Define a small curated-catalog operating approach; do not make category validation or creator recruitment a prerequisite to architecture or implementation.
 
 **Before live public inquiry intake:**
 - Assign a real support owner and backup, confirm coverage and escalation contacts, and demonstrate the minimum support walkthrough.
@@ -127,8 +127,7 @@ These are discovery tasks, not permission to create production infrastructure or
 
 Formal architecture may be considered for approval only when all of the following have evidence or an explicitly accepted risk:
 
-- [ ] A validated initial buyer problem and selected launch wedge are recorded.
-- [ ] Real creator/product supply has credible rights, licensing and delivery evidence.
+- [ ] Initial catalog and category assumptions are explicit and can be operated manually; actual buyer/supply validation is tracked as post-MVP learning, not a pre-build condition.
 - [ ] The MVP's first end-to-end workflow and explicit exclusions are approved.
 - [ ] The initial operating jurisdiction and applicable privacy/legal requirements for the actual inquiry-first data flows have been reviewed.
 - [ ] Seller/merchant, payment collection, payout, refunds and disputes are feasible for the launch corridor, or the approved MVP explicitly excludes checkout, platform-held funds and payouts.
