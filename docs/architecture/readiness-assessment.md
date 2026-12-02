@@ -10,7 +10,7 @@
 
 Maketrail has enough documented groundwork to begin **controlled first-slice implementation**. The inquiry-first MVP scope is approved; ADR-0001 accepts Next.js/React/TypeScript, PostgreSQL, Prisma and a modular monolith for the initial slice. The first buyer segment is agencies and the provisional initial category is reusable software modules.
 
-Production architecture, vendor selection and live public intake remain open; this acceptance is limited to local/controlled implementation. The inquiry-first MVP product scope and inquiry contract defaults were approved on 2026-12-01. Detailed workflows, resource/action and field-level authorization, selected MVP screens, team/delivery constraints, and technical comparisons still need completion. Buyer/creator interviews, category validation, creator recruitment, and paid transaction experiments are optional learning activities—not prerequisites for architecture discovery or the first implementation. Where category or supply evidence is unavailable, keep the initial catalog deliberately curated and manually operated, and document assumptions. Jurisdiction-specific legal/privacy review, named support ownership, security controls, recovery and operational readiness remain gates before live public inquiry intake. Commerce and payment decisions do not block this no-checkout MVP.
+Production architecture, vendor selection and live public intake remain open; this acceptance is limited to local/controlled implementation. The inquiry-first MVP scope and inquiry defaults were approved on 2026-12-01. The first-slice authorization baseline and initial stack are now accepted for controlled implementation. Remaining work is feature-level persistence/API design, the buyer inquiry visual approval, provider-specific authentication, and implementation/testing of the agreed controls. Buyer/creator interviews, category validation, creator recruitment, and paid transaction experiments are optional learning activities—not prerequisites for architecture discovery or the first implementation. Where category or supply evidence is unavailable, keep the initial catalog deliberately curated and manually operated, and document assumptions. Jurisdiction-specific legal/privacy review, named support ownership, security controls, recovery and operational readiness remain gates before live public inquiry intake. Commerce and payment decisions do not block this no-checkout MVP.
 
 This assessment is an index and readiness control, not a replacement for the linked source documents. Requirements and proposals remain in their existing documents; decisions belong in ADRs; validation evidence belongs in the market-validation record.
 
@@ -73,12 +73,12 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 
 The MVP scope is already approved. Do not hold the project in product-definition indefinitely. Resolve only the small set of decisions needed for the next implementation slice; defer the rest to the relevant feature build or public-launch gate.
 
-**Before implementation authorization:**
-- Preserve the approved inquiry-first boundary and the defaults in [decision 0006](../decisions/0006-inquiry-contract-defaults.md).
-- Complete the minimum resource/action and field-visibility authorization rules for the included workflows.
-- Select only the screens required by the approved scope and use the existing mockup register; do not create mockups for deferred capabilities.
-- Complete a proportionate architecture comparison using the actual team, budget and delivery constraints. If these constraints are not yet supplied, state explicit assumptions and keep choices reversible.
-- Define a small curated-catalog operating approach; do not make category validation or creator recruitment a prerequisite to architecture or implementation.
+**Controlled first-slice implementation is authorized.** The remaining work is sequenced rather than treated as a blanket pre-build gate:
+- Implement the accepted authorization baseline and its negative tests with each protected feature.
+- Implement only approved visual surfaces. The buyer inquiry screen remains gated until its existing mockup is revised and approved.
+- Keep identity provider/session integration behind an adapter until a managed provider is selected; do not implement password handling or recovery from scratch.
+- Derive the physical schema from the first-slice contracts only; do not add organization, commerce, entitlement, artifact-delivery or service-project tables.
+- Keep catalog supply curated and provisional; publication requires real creator and rights/license evidence.
 
 **Before live public inquiry intake:**
 - Assign a real support owner and backup, confirm coverage and escalation contacts, and demonstrate the minimum support walkthrough.
@@ -108,11 +108,11 @@ These become blocking only if the MVP scope adds a paid transaction or platform-
 
 ### Architecture and implementation decisions that are not product-policy gaps
 
-Database vendor, framework, hosting provider, deployment topology, session technology, email vendor, schema, idempotency-key format, queue implementation and monitoring vendor are technical discovery/ADR work. Do not ask the product owner to decide these as product-policy questions; compare them after workflow, team, budget and operating constraints are known.
+Production database vendor/region, hosting provider, deployment topology, identity provider/session integration, email vendor, idempotency-key format, queue implementation and monitoring vendor remain technical follow-through. The local application framework, database family and ORM are accepted under ADR-0001.
 
 ## 5. What can proceed in parallel now
 
-These activities are useful before every business decision is settled, provided they remain exploratory and reversible:
+These activities continue alongside implementation where they directly support the first slice:
 
 1. **Domain walkthrough:** the inquiry-first creator submission, review/publication, buyer inquiry, messaging, suspension and access-revocation paths are now mapped in the [domain model](domain-model.md). The future purchase/payment/entitlement/delivery path remains conceptual and is not an MVP workflow. Validate the mapped boundaries and resolve the remaining state/authorization decisions before schema design.
 2. **Failure-mode review:** 16 race, retry, revocation, audit, notification and stale-projection scenarios are recorded in the [workflow consistency review](workflow-consistency-review.md). Product policies D-01–D-14 are approved; operations/security must translate them into reviewed implementation controls and tests.
@@ -121,7 +121,7 @@ These activities are useful before every business decision is settled, provided 
 5. **Technology evaluation criteria:** define criteria before scoring vendors or frameworks: team familiarity, security support, deployment/rollback, observability, data integrity, regional support, cost and exit/portability.
 6. **Mockup reconciliation:** resolve the remaining screen approvals in the mockup register and specify only screens that survive MVP scope selection. Do not design every future feature in detail.
 
-These are discovery tasks, not permission to create production infrastructure or application code. Do not expand this list into additional documentation rounds unless a concrete blocker or new evidence requires it.
+These are implementation support tasks, not a reason to pause the authorized local build or create additional documentation rounds. Do not create production infrastructure or enable live public intake until the launch gates pass.
 
 ## 6. Architecture freeze exit criteria
 
@@ -162,7 +162,7 @@ From this point:
 1. **Freeze documentation expansion, not product learning.** Do not create another policy, architecture or workflow document unless it resolves a specific blocker, records a real decision, or supports an implementation task.
 2. **Treat approved scope as fixed.** Do not revisit D-01–D-15 without new evidence and a formal change request.
 3. **Use approved defaults as constraints.** Decision 0006 settles buyer-facing identity, Close/Withdraw semantics and the minimal inquiry form. Carry those defaults into the first implementation slice; do not reopen them without new evidence and a formal change.
-4. **Build one vertical slice after explicit authorization.** The recommended first slice is: published product detail → authenticated buyer inquiry → creator receives and replies → buyer sees the persisted response. Include only the minimum creator listing/review and operator controls needed to seed and safely operate that path.
+4. **Build the authorized vertical slice in dependency order.** The first slice is: published product detail → authenticated buyer inquiry → creator receives and replies → buyer sees the persisted response. Include only the minimum creator listing/review and operator controls needed to seed and safely operate that path.
 5. **Apply security proportionately, not optionally.** Server-side authorization, private buyer data, audit of privileged actions, rate limiting, safe content handling, backup/recovery and a support escalation path remain essential. Implement and test each control with the feature that needs it; do not attempt to prove every hypothetical failure before any code exists.
 6. **Keep public launch separate from first build.** Named support coverage, jurisdiction-specific legal/privacy review and operational walkthrough are required before live public inquiry intake, not reasons to keep expanding pre-build documentation.
 7. **Report only evidence.** Each implementation step must identify the changed files, tests actually run, known gaps and next concrete task. No claim of validation, user demand or production readiness without evidence.
