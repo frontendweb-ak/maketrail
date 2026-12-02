@@ -1,13 +1,13 @@
 # Maketrail technology stack evaluation
 
-**Status:** Evaluation and recommendation for product-owner review — no technology selected or approved  
-**Version:** 0.1  
-**Last updated:** 2026-12-01  
+**Status:** Approved implementation baseline — initial application stack only; production vendors remain open  
+**Version:** 0.2  
+**Last updated:** 2026-12-02  
 **Scope:** Inquiry-first MVP only
 
 ## 1. Purpose
 
-Compare a small set of viable technologies for the first Maketrail release. This document supports the Technical Foundation & Infrastructure approval stage. It is not an implementation task, vendor commitment, procurement approval, or architecture freeze.
+Compare a small set of viable technologies for the first Maketrail release. This document records the accepted initial implementation stack under [ADR-0001](../decisions/0001-modular-monolith-evaluation.md). It authorizes local/controlled first-slice implementation only; it is not a vendor commitment, procurement approval, production deployment approval, or blanket architecture freeze.
 
 The approved product boundary is the inquiry-first MVP. Checkout, orders, payments, wallets, escrow, payouts, artifact hosting, native mobile apps, AI, microservices, Kubernetes, and dedicated search infrastructure are excluded unless separately approved through scope change.
 
@@ -40,11 +40,11 @@ Known implementation familiarity available to the project owner includes React/N
 
 | Option | Strengths | Costs / risks | Fit |
 |---|---|---|---|
-| **Next.js (React + TypeScript)** | Server rendering and static generation for public SEO pages; one React framework for public, buyer, creator and operations surfaces; mature routing and ecosystem; aligns with existing familiarity | Framework-specific server/client boundaries need discipline; hosting/runtime behavior must be understood; avoid putting all domain logic directly in route handlers | **Preferred candidate** |
+| **Next.js (React + TypeScript)** | Server rendering and static generation for public SEO pages; one React framework for public, buyer, creator and operations surfaces; mature routing and ecosystem; aligns with existing familiarity | Framework-specific server/client boundaries need discipline; hosting/runtime behavior must be understood; avoid putting all domain logic directly in route handlers | **Selected for the first slice** |
 | React + Vite SPA | Simple client application and flexible deployment; familiar React model | Public marketplace SEO and server-rendered product pages require extra infrastructure or a separate rendering solution; usually creates more pieces for this use case | Not preferred for the public marketplace |
 | Separate frontend applications | Strong deployment/team isolation where genuinely needed | Duplicated foundations, auth integration, routing and release operations; unjustified for the first release | Defer |
 
-**Recommendation:** Use one Next.js application with TypeScript for the public marketplace, buyer workspace, creator workspace and restricted operations interface. Use shared foundations with separate route groups/layouts and strict server-side authorization. Do not split admin into another deployment for MVP unless a concrete security or operational constraint requires it.
+**Decision:** Use one Next.js application with TypeScript for the public marketplace, buyer workspace, creator workspace and restricted operations interface. Use shared foundations with separate route groups/layouts and strict server-side authorization. Do not split admin into another deployment for MVP unless a concrete security or operational constraint requires it.
 
 ## 5. Backend architecture and API
 
@@ -54,7 +54,7 @@ Known implementation familiarity available to the project owner includes React/N
 | NestJS API + Next.js frontend | Explicit module/DI conventions, clear API boundary, independent scaling/deployment | Two deployables and more operational configuration; can encourage framework ceremony before complexity requires it | Viable alternative if independent API/mobile clients or team separation becomes an immediate requirement |
 | Express API + Next.js frontend | Lightweight and flexible; familiar Node ecosystem | Still a second deployable; conventions and module discipline must be supplied by the project | Viable but no clear advantage over one deployable today |
 
-**Recommendation:** Start with a modular application layer inside the Next.js server runtime. Organize business capabilities as explicit modules (identity/access, creator, catalog, listing review, inquiry, operations/audit, notifications). Route handlers should validate transport input, authenticate, call application services and map results; they must not contain the core business rules.
+**Decision:** Start with a modular application layer inside the Next.js server runtime. Organize business capabilities as explicit modules (identity/access, creator, catalog, listing review, inquiry, operations/audit, notifications). Route handlers should validate transport input, authenticate, call application services and map results; they must not contain the core business rules.
 
 Keep an API boundary in the application services so a separately deployed API can be introduced later without rewriting domain behavior. Do not create microservices.
 
@@ -70,7 +70,7 @@ Keep an API boundary in the application services so a separately deployed API ca
 | MySQL | Mature relational alternative | No compelling product or team advantage identified over PostgreSQL for this project | Not preferred |
 | Document database | Flexible documents and horizontal patterns | Core workflows have relationships, unique constraints and transactional state transitions; denormalized authorization-sensitive data increases risk | Not preferred |
 
-**Recommendation:** PostgreSQL is the leading candidate and should be the transactional source of truth. Final provider and region remain unselected.
+**Decision:** PostgreSQL is the transactional source of truth for the first slice. Final provider and region remain unselected.
 
 ### Provider shortlist
 
@@ -88,7 +88,7 @@ Do not select a database based on a free tier alone. Require a documented backup
 | Drizzle | SQL-oriented and lightweight; closer control over queries | Different migration/type workflow and less direct continuity with existing owner experience | Viable alternative |
 | SQL/query builder only | Maximum SQL transparency | More manual mapping and consistency work | Use selectively for specialized queries, not as default |
 
-**Recommendation:** Prisma with PostgreSQL, provided schema migrations are reviewed, applied through controlled deployment steps, and tested against production-like PostgreSQL. Use database constraints for invariants; do not rely on ORM validation alone. Raw SQL is acceptable for measured query needs.
+**Decision:** Use Prisma with PostgreSQL. Schema migrations must be reviewed, applied through controlled steps, and tested against production-like PostgreSQL. Use database constraints for invariants; do not rely on ORM validation alone. Raw SQL is acceptable for measured query needs.
 
 ## 7. Authentication and authorization
 
@@ -151,12 +151,12 @@ No payment provider, wallet, object storage for downloadable products, dedicated
 
 | Layer | Preferred candidate | Approval state |
 |---|---|---|
-| Language | TypeScript | Proposed |
-| Web/application framework | Next.js + React | Proposed |
-| Application architecture | Modular monolith; one web/server application | Proposed |
-| API boundary | Server route handlers calling domain/application services | Proposed |
-| Database family | PostgreSQL | Proposed |
-| ORM | Prisma | Proposed |
+| Language | TypeScript | Accepted for first slice |
+| Web/application framework | Next.js + React | Accepted for first slice |
+| Application architecture | Modular monolith; one web/server application | Accepted under ADR-0001 |
+| API boundary | Server route handlers calling domain/application services | Accepted for first slice |
+| Database family | PostgreSQL | Accepted for first slice; provider/region open |
+| ORM | Prisma | Accepted for first slice |
 | Authentication | Managed provider, provider not selected | Open |
 | Hosting | Managed Next.js hosting, vendor not selected | Open |
 | Alternative hosting | AWS App Runner/ECS if justified | Open |
@@ -169,7 +169,7 @@ No payment provider, wallet, object storage for downloadable products, dedicated
 ## 12. Decisions deliberately not made
 
 This evaluation does not choose:
-- Authentication vendor or session implementation.
+- Authentication vendor or session implementation. Implement a provider-neutral adapter only until selected.
 - Hosting vendor, deployment region or topology.
 - PostgreSQL provider/region/plan.
 - Email provider.
@@ -190,9 +190,9 @@ Those choices require the owner's operating constraints and a provider/region/co
 6. **Team and budget:** confirm who builds, operates, reviews security, handles incidents/support, and the maximum acceptable monthly spend.
 7. **Operational readiness:** define environments, secrets management, deployment approval, rollback, monitoring, incident response and backup ownership.
 
-## 14. Approval requested
+## 14. Accepted first-slice baseline
 
-The project owner is asked to review the following *directional* choices:
+The following choices are accepted under ADR-0001 and may be used for controlled implementation:
 
 1. Next.js + React + TypeScript as the single web/application framework.
 2. Modular monolith with domain/application services behind server route handlers.
@@ -201,7 +201,7 @@ The project owner is asked to review the following *directional* choices:
 5. Managed authentication and managed web hosting as preferred categories, with vendors still open.
 6. No microservices, Kubernetes, dedicated search, artifact hosting or native mobile for this MVP.
 
-**Approval of these directions would authorize the next comparison step only.** It would not select vendors, approve production infrastructure, freeze architecture, authorize code, or override the remaining product/security/legal gates.
+These choices authorize the first-slice application foundation and domain implementation on `develop`. They do not select vendors, approve production infrastructure, authorize live public inquiry intake, or override the remaining security/privacy/operational launch gates.
 
 ## Related documents
 
