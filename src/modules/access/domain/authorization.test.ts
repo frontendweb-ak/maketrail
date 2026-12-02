@@ -61,10 +61,24 @@ describe("resource authorization", () => {
     expect(canReadBuyerContact(buyer, "buyer_1")).toBe(true);
   });
 
-  it("requires assigned reviewer, no conflict and explicit review capability", () => {
+  it("requires assigned reviewer, immutable review revision, no conflict and explicit capability", () => {
     expect(canReviewListing(reviewer, listing, false)).toBe(true);
+    expect(canReviewListing(reviewer, { ...listing, reviewableRevisionId: null }, false)).toBe(false);
     expect(canReviewListing(reviewer, listing, true)).toBe(false);
     expect(canReviewListing({ ...reviewer, userId: "reviewer_2" }, listing, false)).toBe(false);
+  });
+
+  it("allows a multi-role operator to access only the currently assigned support case", () => {
+    const multiRole: Principal = {
+      userId: "support_1",
+      roles: ["CREATOR", "SUPPORT"],
+      capabilities: ["creator.respond_to_routed_inquiry", "support.handle_assigned_case"],
+    };
+    expect(canReadInquiry(multiRole, {
+      buyerId: "buyer_1",
+      routedCreatorId: "creator_1",
+      assignedSupportId: "support_1",
+    })).toBe(true);
   });
 
   it("publishes only the exact approved revision with a separate publisher capability", () => {
