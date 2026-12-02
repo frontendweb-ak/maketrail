@@ -36,4 +36,4 @@ This directory captures system boundaries, major data flows, security requiremen
 
 ## Current status
 
-D-01–D-15 product policy and inquiry-first MVP scope are approved. Detailed workflows, authorization, category and evidence remain open. The support operating model is a proposal only; no named owner/backup or demonstrated coverage is recorded. No production stack, cloud provider, database, payment provider, or deployment topology has been approved.
+D-01–D-15 product policy and inquiry-first MVP scope are approved. Detailed workflow contracts, authorization, selected screen specifications and technical decisions remain open. Pre-MVP market research is optional under decision 0007. The support operating model is a proposal only; no named owner/backup or demonstrated coverage is recorded. No production stack, cloud provider, database, payment provider, or deployment topology has been approved.
