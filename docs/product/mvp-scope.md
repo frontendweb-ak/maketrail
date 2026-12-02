@@ -1,8 +1,8 @@
 # Maketrail MVP scope proposal
 
 **Status:** Approved MVP product scope — inquiry-first release; architecture and implementation not approved  
-**Version:** 0.3  
-**Last updated:** 2026-12-01  
+**Version:** 0.4  
+**Last updated:** 2026-12-02  
 **Decision owner:** Product owner (assignment/confirmation pending)
 
 ## 1. Executive summary
@@ -260,25 +260,27 @@ The following describes the approved first-release workflow boundary; detailed f
 
 ### Validation proportionality
 
-Before implementation authorization, seek enough evidence to establish:
-- At least one concrete buyer problem and a credible first use case in the selected category.
-- A small number of real product candidates with credible ownership, license, documentation and creator-availability evidence.
-- A feasible inquiry and next-step handoff model that does not imply platform purchase, delivery or integration.
-- A reachable operational owner and backup for listing review, inquiry support, complaints and takedowns.
-- Team, budget and delivery constraints sufficient to compare architecture options.
+Pre-MVP research is optional and is not a prerequisite to architecture discovery, implementation planning, or building the approved inquiry-first MVP. The proposed interview, creator-recruitment, product-candidate, paid-purchase and integration targets are learning goals—not build gates. Do not claim the buyer problem, creator supply or category has been validated when it has not.
 
-This is a minimum evidence bar, not a claim that these conditions are already met. The proposed 15 buyer interviews, 20 creator interviews, 10 founding creators, 20 product candidates, 3 paid purchases, and 2 integrations remain experiment targets, not mandatory MVP entry criteria.
+For the first build, use a narrow provisional category/taxonomy and a manually curated catalog. Record category, supply and buyer assumptions explicitly; keep them easy to revise. Only publish actual listings after the relevant creator identity, rights/license declarations and review requirements have been addressed.
+
+The following remain genuine readiness requirements for the capabilities they govern:
+- Minimum server-side resource/action and field-level authorization rules for the included workflows.
+- A workable inquiry and next-step handoff that does not imply purchase, license grant, delivery or integration.
+- Defined support ownership and escalation before live public inquiry intake.
+- Applicable jurisdiction-specific privacy/legal review before live public inquiry intake.
+- Security, abuse, audit, recovery and operational controls proportionate to the actual release.
+- Team, budget and delivery constraints sufficient to make a responsible, reversible technical plan; where unknown, document assumptions rather than inventing facts.
 
 ### Immediate sequence
 
-1. Scope approval is recorded in decision 0005; do not reopen it unless new evidence or a material change justifies a formal scope change.
-2. Resolve the initial category and category-specific required/optional listing fields from credible buyer and creator evidence.
-3. Finalize the buyer inquiry fields, creator-visible data, privacy notice and platform-mediated reply model.
-4. Approve the resource/action and field-visibility authorization matrix; name the support owner and backup.
-5. Reconcile only the screens required by this scope against the mockup register and complete responsive, interaction, accessibility and error-state specifications.
-6. Complete architecture discovery using the agreed workflow and known team/budget constraints; record consequential choices as ADRs.
-7. Complete jurisdiction-specific privacy/legal review and operational controls before live inquiry intake.
-8. Authorize implementation explicitly only after the relevant product, security, architecture and operational gates pass.
+1. Preserve the approved scope in decision 0005; change it only through a formal scope decision.
+2. Complete the minimum inquiry, listing, publication and support workflow contracts and resource/field authorization rules.
+3. Use provisional category/taxonomy assumptions and manual catalog curation; do not wait for interviews or creator recruitment.
+4. Reconcile only required MVP screens against the mockup register and complete responsive, interaction, accessibility and error-state specifications.
+5. Complete architecture discovery, document reversible assumptions and record consequential technical choices as ADRs.
+6. Complete applicable legal/privacy, support, security and operational readiness before live public inquiry intake.
+7. Obtain explicit implementation authorization, then build the approved vertical slices.
 
 No application implementation, production stack selection, infrastructure procurement, or payment-provider commitment is authorized by this working direction.
 
