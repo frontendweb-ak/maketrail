@@ -1,6 +1,6 @@
 # Maketrail system design
 
-**Status:** Proposed logical design — discovery required; not an implementation specification  
+**Status:** General future-state reference; the inquiry-first MVP-specific boundary is defined in [MVP logical architecture](mvp-logical-architecture.md). Commerce, payments and delivery sections below are deferred and are not MVP requirements  
 **Version:** 0.1  
 **Last updated:** 2026-11-24
 
