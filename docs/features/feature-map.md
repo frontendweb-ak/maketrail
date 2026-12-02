@@ -81,18 +81,18 @@ The inquiry-first MVP boundary is approved in decision 0005. This map separates 
 
 | ID | Feature | Priority | Dependencies / notes |
 |---|---|---:|---|
-| COM-001 | Product checkout and purchase | P0 / Research | Provider, seller/merchant role, supported countries |
-| COM-002 | Payment status verification through trusted provider API/webhook | P0 | Provider integration and signature validation |
-| COM-003 | Order record and lifecycle | P0 | Transaction lifecycle specification |
-| COM-004 | License terms presented and accepted at purchase | P0 | License model and legal review |
-| COM-005 | Buyer entitlement and authorized product delivery | P0 | Secure storage/delivery design |
-| COM-006 | Marketplace fee calculation and transaction ledger | P0 / Research | Approved fee base and provider capabilities |
-| COM-007 | Creator payout onboarding and payout status | Research | Provider and country eligibility |
-| COM-008 | Refund and cancellation workflow | P0 / Research | Provider, consumer law, policy |
-| COM-009 | Dispute and chargeback case tracking | P0 / Research | Provider responsibilities and operations policy |
-| COM-010 | Tax, invoice, and currency handling | Research | Country-by-country professional review |
-| COM-011 | Coupons, promotions, and discounts | P2 | Not required to validate initial value |
-| COM-012 | Subscriptions or recurring product billing | P2 | Only if product category supports it and demand exists |
+| COM-001 | Product checkout and purchase | Deferred — excluded | Provider, seller/merchant role, supported countries |
+| COM-002 | Payment status verification through trusted provider API/webhook | Deferred — excluded | Provider integration and signature validation |
+| COM-003 | Order record and lifecycle | Deferred — excluded | Transaction lifecycle specification |
+| COM-004 | License terms presented and accepted at purchase | Deferred — excluded | License model and legal review |
+| COM-005 | Buyer entitlement and authorized product delivery | Deferred — excluded | Secure storage/delivery design |
+| COM-006 | Marketplace fee calculation and transaction ledger | Deferred — excluded | Approved fee base and provider capabilities |
+| COM-007 | Creator payout onboarding and payout status | Deferred — excluded | Provider and country eligibility |
+| COM-008 | Refund and cancellation workflow | Deferred — excluded | Provider, consumer law, policy |
+| COM-009 | Dispute and chargeback case tracking | Deferred — excluded | Provider responsibilities and operations policy |
+| COM-010 | Tax, invoice, and currency handling | Deferred — excluded | Country-by-country professional review |
+| COM-011 | Coupons, promotions, and discounts | Future | Not required to validate initial value |
+| COM-012 | Subscriptions or recurring product billing | Future | Only if product category supports it and demand exists |
 
 ### E. Implementation services
 
@@ -131,8 +131,8 @@ The inquiry-first MVP boundary is approved in decision 0005. This map separates 
 | OPS-003 | Review notes and creator change requests | P0 | Audit trail |
 | OPS-004 | Creator/account restrictions and listing suspension | P0 | Policy, notice, and appeal process |
 | OPS-005 | Report, IP claim, and takedown case management | P0 | Legal/operations procedures |
-| OPS-006 | Order lookup and support case record | P0 candidate | Privacy-aware support access |
-| OPS-007 | Refund/dispute operations view | P0 / Research | Provider capabilities and permissions |
+| OPS-006 | Inquiry support case record | MVP — limited to assigned inquiry/support cases | Privacy-aware support access |
+| OPS-007 | Refund/dispute operations view | Deferred — excluded | Provider capabilities and permissions |
 | OPS-008 | Audit log for sensitive administrative actions | P0 | Retention and tamper-resistance requirements |
 | OPS-009 | Marketplace health and operational dashboard | P1 | Metrics and access controls |
 
@@ -261,16 +261,11 @@ Proposed states:
 
 A priority label alone does not move a feature to approved.
 
-## 9. Open product decisions
+## 9. Scope notes and future decisions
 
-1. Which product category and buyer workflow should anchor the first release?
-2. Does the first release need direct checkout, or should concierge invoicing validate demand first?
-3. Is direct file delivery required initially, or is creator-managed delivery sufficient for the first wedge?
-4. Is GitHub connection a launch requirement or a later convenience?
-5. What minimum verification can be performed safely and consistently?
-6. Are implementation services part of the first paid workflow or a follow-on offering?
-7. Which countries and currencies can be supported compliantly?
-8. Which metrics can be collected with an appropriate privacy basis?
+The following are not open decisions for this MVP: checkout, payment collection, orders, purchase-time license acceptance, entitlements, managed downloads, payouts, refunds, disputes, implementation-service contracting, organizations and enterprise procurement. They are excluded by the approved inquiry-first boundary. Reconsider them only through a formal scope change.
+
+Remaining implementation details belong in the selected feature specifications: minimum supported listing fields, limited catalog filters, exact operational support interface, notification provider, and the selected MVP screen set. Initial taxonomy may remain provisional and manually curated.
 
 ## 10. Next step
 
