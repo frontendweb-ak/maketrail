@@ -33,7 +33,7 @@
 - [Architecture strategy](architecture/architecture-strategy.md) — recommended direction and trade-offs; no technology stack selected
 - [Technology stack evaluation](architecture/technology-stack-evaluation.md) — MVP stack options and recommendations for owner review; no technology or vendor approved
 - [Conceptual domain model](architecture/domain-model.md) — proposed entities, relationships, ownership, and lifecycle invariants
-- [Proposed system design](architecture/system-design.md) — logical architecture; no stack selected
+- [MVP logical architecture and module boundaries](architecture/mvp-logical-architecture.md) — inquiry-first MVP modules, ownership, request flows and exclusions; proposed, no stack selected\n- [Proposed system design](architecture/system-design.md) — broader future-state architecture reference
 - [Security baseline](architecture/security.md) — proposed security and operational controls
 - [Initial threat model](architecture/threat-model.md) — qualitative, not a security assessment
 - [Risk register](architecture/risk-register.md) — provisional risk ratings and launch gates
