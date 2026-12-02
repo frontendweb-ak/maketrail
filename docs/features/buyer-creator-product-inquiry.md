@@ -1,6 +1,6 @@
 # COMMS-003 — Buyer-to-creator product inquiry
 
-**Status:** Draft feature specification — inquiry product defaults (decisions 0002, 0005 and 0006) approved; detailed authorization/operations/privacy dependencies and implementation authorization remain open  
+**Status:** Draft feature specification — controlled first-slice domain implementation authorized; buyer inquiry UI and live intake remain gated  
 **Version:** 0.5  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
