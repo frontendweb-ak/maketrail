@@ -1,7 +1,7 @@
 # Architecture documentation
 
 **Status:** Proposed architecture baseline — not approved for implementation  
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-02
 
 ## Purpose
 
@@ -18,7 +18,7 @@ This directory captures system boundaries, major data flows, security requiremen
 - [Architecture strategy](architecture-strategy.md) — recommended product and technical architecture, trade-offs, and deferred decisions.
 - [Technology stack evaluation](technology-stack-evaluation.md) — compares MVP application, database, authentication, hosting and supporting-service options; recommendations pending owner approval, no vendor selected.
 - [Conceptual domain model](domain-model.md) — business concepts, relationships, ownership classes, and lifecycle invariants.
-- [System design](system-design.md) — proposed logical architecture, trust boundaries, data domains, integrations, and unresolved choices.
+- [MVP logical architecture and module boundaries](mvp-logical-architecture.md) — current inquiry-first MVP module ownership, request flows, consistency rules and explicit exclusions; proposed, not implementation-approved.\n- [System design](system-design.md) — broader future-state reference; commerce and delivery capabilities are deferred from the MVP.
 - [Organization and resource-access model](tenancy-model.md) — optional organization model; Maketrail is not assumed to be tenant-first.
 - [Security baseline](security.md) — minimum security and operational controls to design for.
 - [Threat model](threat-model.md) — initial STRIDE-informed threats, abuse cases, trust boundaries, and launch-blocking questions.
