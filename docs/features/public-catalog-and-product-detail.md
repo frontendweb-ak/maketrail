@@ -1,6 +1,6 @@
 # MKT-001 / MKT-002 — Public catalog and product detail
 
-**Status:** Draft feature specification — D-04, D-10–D-13 policy alignment recorded; implementation not approved  
+**Status:** Draft feature specification — controlled first-slice implementation authorized under sprint 001  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
