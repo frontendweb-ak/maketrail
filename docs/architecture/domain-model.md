@@ -1,8 +1,8 @@
 # Maketrail conceptual domain model
 
-**Status:** Proposed business model — validate against real workflows before schema design  
-**Version:** 0.1  
-**Last updated:** 2026-11-24
+**Status:** Inquiry-first MVP logical model — proposed for architecture review; not a physical schema or implementation authorization  
+**Version:** 0.2  
+**Last updated:** 2026-12-02
 
 ## 1. Modeling rules
 
@@ -12,7 +12,8 @@ This document names business concepts and relationships. It is not a physical da
 - Separate a creator, product, listing, and product version.
 - Separate a product license from an implementation service agreement.
 - Separate a buyer identity from the optional organization on whose behalf they act.
-- Separate an order from payment attempts, provider events, refunds, and entitlements.
+- Separate inquiry messages from workflow status, support notes, audit events and notification attempts.
+- Keep future commerce and service concepts outside the active MVP model.
 - Keep platform-wide records distinct from personal, creator, and organization-owned records.
 - Preserve historical facts that explain what a buyer accepted and what the platform did.
 
@@ -44,49 +45,43 @@ This document names business concepts and relationships. It is not a physical da
 - **Audit event:** attributable record of a sensitive action or material state change.
 - **Support case:** operational record tied to a buyer, creator, listing, or order.
 
-### Buyer engagement and commerce
-- **Inquiry:** buyer question or qualified request related to a product; may be personal or organization-contextual.
-- **Quote:** proposed commercial terms for a product or service where price is not fixed.
-- **Order:** commercial purchase record with buyer context, seller/creator, line items, currency, accepted terms, and lifecycle.
-- **Order item:** purchased product license or other separately identifiable item.
-- **Payment attempt:** an attempt to collect funds through a provider.
-- **Provider event:** authenticated external event with deduplication identity and processing outcome.
-- **Refund/dispute:** adjustment or external challenge associated with a payment/order.
-- **Fee calculation:** reproducible marketplace fee calculation under a recorded policy version.
-- **Ledger entry:** auditable financial movement/obligation record; exact accounting model requires professional review.
-- **Entitlement:** permission granted to a buyer for a defined product/version/rights scope.
-- **Delivery record:** delivery instruction, download grant, or fulfillment event.
-- **Service offer:** creator/partner offer to implement or maintain a product.
-- **Service agreement:** separate scope, provider, price, deliverables, acceptance and support terms.
+### Buyer engagement and operations
+- **Inquiry:** authenticated buyer question/request linked to a published listing and its creator routing at creation time.
+- **Inquiry message:** append-only, attributed message in the inquiry conversation.
+- **Inquiry status:** authoritative next-responsible-actor state.
+- **Support case/assignment:** restricted operational record for staff intervention; assignment controls support access.
+- **Moderation/takedown case:** review workflow for listing, rights, abuse, report, suspension or removal.
+- **Audit event:** attributable record of a sensitive action or material state change.
+- **Notification attempt:** operational delivery record downstream of a committed business change.
 
-## 3. Relationship overview
+## 3. MVP relationship overview
 
-```mermaid
+\`\`\`mermaid
 flowchart TD
-  User[User] -->|may have| CreatorProfile[Creator profile]
-  User -->|may join| Membership[Organization membership]
-  Organization[Organization] --> Membership
+  User[User] --> Session[Session]
+  User --> CreatorProfile[Creator profile]
+  User --> CreatorGrant[Creator capability grant]
   CreatorProfile --> Product[Product]
-  Product --> Version[Product version]
-  Product --> Listing[Marketplace listing]
-  Version --> Artifact[Optional artifact]
-  Listing --> Moderation[Moderation case]
-  Listing --> Verification[Version-scoped verification]
+  Product --> Listing[Listing]
+  Listing --> Revision[Listing revisions]
+  Revision --> Rights[Rights declaration]
+  Revision --> Submission[Review submission]
+  Submission --> Decision[Review decision]
+  Decision --> Publication[Publication state]
+  Category[Provisional taxonomy] --> Listing
   User --> Inquiry[Buyer inquiry]
-  Organization -. optional buyer context .-> Inquiry
-  Inquiry --> Quote[Optional quote]
-  User --> Order[Order]
-  Organization -. optional buyer context .-> Order
-  Order --> OrderItem[Order item]
-  Order --> Payment[Payment attempt]
-  Payment --> ProviderEvent[Provider event]
-  Payment --> Refund[Refund or dispute]
-  OrderItem --> Entitlement[Entitlement]
-  Entitlement --> Delivery[Delivery record]
-  Product --> ServiceOffer[Optional service offer]
-  ServiceOffer --> ServiceAgreement[Service agreement]
-  Order --> Audit[Audit / operational history]
-```
+  Listing --> Inquiry
+  Inquiry --> Message[Inquiry messages]
+  Inquiry --> Support[Support case / assignment]
+  Listing --> Moderation[Moderation / takedown case]
+  Inquiry --> Audit[Audit events]
+  Listing --> Audit
+  Inquiry --> Notification[Notification attempts]
+\`\`\`
+
+The diagram is conceptual. It does not prescribe cardinality, aggregate roots, table structure, event infrastructure or API shape.\
+\
+
 
 The diagram is conceptual. Not every relationship is one-to-one, and exact cardinality depends on the final license and commerce model.
 
@@ -104,7 +99,7 @@ The diagram is conceptual. Not every relationship is one-to-one, and exact cardi
 
 A resource can involve multiple parties without being owned by all of them. For example, a creator may respond to one buyer inquiry without gaining access to the buyer's entire account or organization.
 
-## 5. Lifecycle boundaries
+## 5. Future lifecycle boundaries (not part of the MVP)
 
 ### Product and listing
 Product concept → product version/draft → listing submitted → review → changes requested / approved / rejected → published → suspended / archived.
@@ -112,7 +107,7 @@ Product concept → product version/draft → listing submitted → review → c
 A product can have multiple versions. A new version does not silently rewrite the version or license facts attached to an earlier purchase.
 
 ### Inquiry
-Created → delivered to authorized creator → responded / needs clarification → quoted (optional) → converted to order / closed / expired.
+The approved inquiry statuses represent the next responsible actor: **Submitted**, **Awaiting creator**, **Awaiting buyer**, **Needs operator review**, **Closed**, and **Withdrawn**. The exact transitions and actor permissions are defined in the inquiry feature contract. Close and Withdraw are distinct; Withdrawn is terminal for ordinary party messaging. Only Closed may be reopened by explicitly authorized support. No inquiry automatically converts to a quote or order.
 
 ### Order and payment
 Order draft or pending → payment pending → confirmed / failed / cancelled → fulfilled (where applicable) → refunded / disputed / partially adjusted as policy allows.
@@ -125,7 +120,7 @@ Not granted → active after required verified conditions → suspended/revoked/
 ### Service engagement
 Requested → scoped → proposed → accepted → in progress → delivered → accepted / disputed / cancelled. This is not the same lifecycle as a product download or license purchase.
 
-## 6. Invariants to preserve
+## 6. Future commerce invariants (not MVP requirements)
 
 1. Only approved and published listings are public.
 2. Every published product listing resolves to an identifiable product and version policy.
@@ -173,7 +168,7 @@ Treat these as candidate consistency boundaries, not a final aggregate-root desi
 - **Trust/operations:** review evidence, moderation/support cases, privileged decisions and audit. These records must not be folded into public listing content or ordinary inquiry messages.
 - **Notification delivery:** delivery attempts and provider outcomes are operational records downstream of committed business changes. They must not be the source of truth for listing or inquiry state.
 
-The current MVP does not include orders, payment attempts, entitlements, artifact delivery grants, or service agreements as active workflows. Those concepts remain future commerce/domain discovery and must not be inferred as required MVP aggregates.
+The current MVP does not include quotes, orders, payment attempts, provider events, refunds, disputes, fees, ledgers, payouts, entitlements, artifact delivery grants, service offers or service agreements as active workflows. They must not be inferred as required MVP aggregates, endpoints, tables or screens without a formal scope change.
 
 ### 7.3 End-to-end logical flows
 
@@ -242,19 +237,17 @@ A logical outbox or equivalent reliable handoff may be evaluated if the chosen p
 9. Retries of asynchronous work must be safe and must not duplicate business records or transitions.
 10. Future commerce records must snapshot accepted license/commercial terms and remain separate from inquiry and service workflows.
 
-## 8. Questions before physical schema design
+## 8. MVP assumptions and questions before physical schema design
 
-- Can a product have multiple commercial license offers?
-- Does each purchase license a product generally or a specific version?
-- Can one order contain multiple creators/sellers, or must checkout be single-seller initially?
-- Are products sold at fixed price, quote, free, or all three?
-- Is the creator always the seller/contracting party?
-- Is an organization required for business invoices or merely recorded as buyer context?
-- Which records are legally required to be retained, exported, or deleted?
-- What delivery modes will the first release actually support?
-- What constitutes a verified purchase for reviews and support?
+- Is one creator profile sufficient per user for the first release?
+- Does Product need a distinct entity from Listing in the first implementation, or can a simpler relationship preserve revision history?
+- What minimum version/compatibility granularity do the selected listing fields require?
+- Which listing fields are mandatory at draft, submission and publication?
+- What support-case linkage and assignment representation fits the approved workflows?
+- Which audit event classes and retention periods apply after jurisdiction-specific review?
+- Which notification provider and delivery guarantees are feasible?
 
-Resolve these from product, legal, and provider requirements before migrations are designed.
+These questions do not block the conceptual MVP boundary. Resolve only when a selected feature or implementation contract needs the answer; prefer the simplest model that preserves the invariants.
 
 ## 9. Related documents
 
