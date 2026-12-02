@@ -1,6 +1,6 @@
 # CRT-002–CRT-006 — Creator listing publishing and review
 
-**Status:** Draft feature specification — D-01, D-04–D-07, D-11–D-12 policy alignment recorded; implementation not approved  
+**Status:** Draft feature specification — controlled first-slice implementation authorized under sprint 001; public publication requires real rights evidence  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Priority:** P0 candidate; priority does not constitute approval  
