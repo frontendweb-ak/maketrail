@@ -1,6 +1,6 @@
 # Maketrail feature map
 
-**Status:** Proposed feature inventory — inquiry-first MVP candidate reconciled; not an approved engineering scope  
+**Status:** Proposed feature inventory — inquiry-first MVP reconciled; not an approved engineering scope  
 **Version:** 0.2  
 **Last updated:** 2026-11-24
 
@@ -8,29 +8,29 @@
 
 This document is the master inventory of proposed Maketrail capabilities. It organizes the product into functional domains, assigns stable feature IDs, records dependencies, and proposes delivery priorities.
 
-The current project stage remains market validation and product definition. Priority labels below are planning hypotheses. They do not authorize implementation or mean every P0 item belongs in the first release. The first MVP must be narrowed after buyer/creator evidence, payment-provider review, and legal assessment.
+The inquiry-first MVP boundary is approved in decision 0005. This map separates capabilities included in that boundary from deferred and future ideas. Priority labels do not authorize implementation; use the dedicated feature specifications and explicit build authorization. Pre-MVP interviews and creator recruitment are optional under decision 0007. Use provisional category assumptions and manual curation rather than blocking development on market research.
 
 ## 2. Priority definitions
 
-- **P0 — Core candidate:** likely necessary to deliver and operate a narrow, trustworthy marketplace transaction. Still subject to MVP selection.
-- **P1 — Next:** useful after the core buyer-to-creator transaction is proven.
-- **P2 — Later:** expansion capability; do not build before a demonstrated need.
-- **Research:** requires discovery, policy, legal, or provider decisions before it can be specified.
+- **MVP — Included in approved boundary:** required capability in the inquiry-first release; implementation still requires feature-level authorization.
+- **Deferred — Not in this MVP:** explicitly outside the approved inquiry-first boundary.
+- **Future — Later consideration:** not selected; requires a separate scope decision.
+- **Conditional — Separate gate:** only relevant if a later scope change adds the capability.
 
 ## 3. Product domains
 
 | Domain | Purpose | Primary users | Initial priority |
 |---|---|---|---|
-| Identity and access | Accounts, profiles, roles, and permissions | All users | P0 candidate |
-| Marketplace discovery | Browse, search, filter, and evaluate products | Buyers | P0 candidate |
-| Creator publishing | Submit and maintain legitimate product listings | Creators | P0 candidate |
-| Commerce and licensing | Purchase, order, entitlement, and license records | Buyers, creators, operations | P0 candidate / Research |
-| Implementation services | Connect buyers with product integration providers | Buyers, creators, partners | P1 candidate |
-| Trust and verification | Ownership, moderation, verification evidence, reporting | Buyers, creators, operations | P0 candidate |
-| Operations and administration | Listing review, support, disputes, audit | Operations | P0 candidate |
-| Notifications and communication | Transactional updates and buyer/creator contact | All users | P0/P1 candidate |
-| Analytics and reporting | Measure discovery, conversion, quality, and economics | Creators, operations | P1 candidate |
-| Organization and enterprise | Team purchasing, private catalogs, procurement | Agencies, businesses | P2 |
+| Identity and access | Accounts, profiles, capabilities, and permissions | All users | MVP |
+| Marketplace discovery | Curated public catalog, product detail, limited structured filters | Buyers | MVP |
+| Creator publishing | Creator profile/capability, listing drafts, submission and feedback | Creators | MVP |
+| Commerce and licensing | Checkout, orders, license purchase and entitlements | Buyers, creators, operations | Deferred — excluded |
+| Implementation services | Contract and manage integration services | Buyers, creators, partners | Deferred — excluded |
+| Trust and listing review | Rights declarations, review, publication, suspension and takedown | Buyers, creators, operations | MVP |
+| Operations and administration | Least-privilege listing review, inquiry support and audit | Operations | MVP |
+| Notifications and communication | Asynchronous inquiry messages and minimal transactional notifications | All users | MVP (email provider decision pending) |
+| Analytics and reporting | Minimal operational events; no broad dashboards | Operations | Limited MVP instrumentation |
+| Organization and enterprise | Team purchasing, private catalogs, procurement | Agencies, businesses | Future |
 
 ## 4. Feature inventory
 
@@ -38,13 +38,13 @@ The current project stage remains market validation and product definition. Prio
 
 | ID | Feature | Priority | Dependencies / notes |
 |---|---|---:|---|
-| IDN-001 | Account registration and sign-in | P0 | Authentication approach and supported regions TBD |
+| IDN-001 | Account registration and sign-in | MVP | Authentication approach and supported regions TBD |
 | IDN-002 | Email verification and account recovery | P0 | Delivery provider and abuse controls |
 | IDN-003 | User profile and public creator profile | P0 | Profile visibility and privacy rules |
 | IDN-004 | Buyer, creator, and operations permissions | P0 | Define authorization matrix before implementation |
 | IDN-005 | Creator onboarding and eligibility status | P0 / Research | Separate listing access from payout eligibility where lawful |
-| IDN-006 | Organization accounts and team membership | P2 | Validate multi-user buyer workflows |
-| IDN-007 | Multi-factor authentication and elevated admin controls | P1 / Research | Risk assessment and account recovery design |
+| IDN-006 | Organization accounts and team membership | Future | Validate multi-user buyer workflows |
+| IDN-007 | Multi-factor authentication and elevated admin controls | Deferred / Research | Risk assessment and account recovery design |
 
 ### B. Marketplace discovery and product evaluation
 
@@ -52,9 +52,9 @@ The current project stage remains market validation and product definition. Prio
 |---|---|---:|---|
 | MKT-001 | Public product catalog and listing pages | P0 | Published listings only |
 | MKT-002 | Product detail page with structured metadata | P0 | Listing schema and content policy |
-| MKT-003 | Category and technology taxonomy | P0 | Validate initial category wedge |
-| MKT-004 | Search by product, problem, and creator | P0 | Search technology deferred |
-| MKT-005 | Filters for stack, versions, price, license, and verification | P0 | Data completeness and taxonomy |
+| MKT-003 | Category and technology taxonomy | P0 | Use a provisional taxonomy; manual curation; no pre-build research gate |
+| MKT-004 | Basic catalog query over curated listing fields | P0 | Search technology deferred |
+| MKT-005 | Small filters only where the selected listing fields support them | P0 | Data completeness and taxonomy |
 | MKT-006 | Product demo, documentation, changelog, and media links | P0 | Safe external-link and content handling |
 | MKT-007 | Compare or shortlist products | P1 | Buyer research |
 | MKT-008 | Saved products and buyer collections | P1 | Account feature |
@@ -72,16 +72,16 @@ The current project stage remains market validation and product definition. Prio
 | CRT-005 | Submit listing for review | P0 | Moderation workflow |
 | CRT-006 | Listing status and review feedback | P0 | Admin review domain |
 | CRT-007 | Product version and changelog management | P1 | Versioning and buyer notification design |
-| CRT-008 | Direct file delivery configuration | P0 / Research | Storage, scanning, limits, and secure delivery design |
+| CRT-008 | Platform-managed artifact delivery (excluded) | P0 / Research | Storage, scanning, limits, and secure delivery design |
 | CRT-009 | GitHub-connected product/repository linking | P1 / Research | OAuth scopes, ownership checks, repository access model |
 | CRT-010 | Creator listing performance analytics | P1 | Metric definitions and privacy |
 | CRT-011 | Creator subscription and premium tools | P2 | Validate willingness to pay; free publishing remains available |
 
-### D. Commerce, licensing, and entitlements
+### D. Commerce, licensing, and entitlements — deferred
 
 | ID | Feature | Priority | Dependencies / notes |
 |---|---|---:|---|
-| COM-001 | Product purchase intent and checkout | P0 / Research | Provider, seller/merchant role, supported countries |
+| COM-001 | Product checkout and purchase | P0 / Research | Provider, seller/merchant role, supported countries |
 | COM-002 | Payment status verification through trusted provider API/webhook | P0 | Provider integration and signature validation |
 | COM-003 | Order record and lifecycle | P0 | Transaction lifecycle specification |
 | COM-004 | License terms presented and accepted at purchase | P0 | License model and legal review |
@@ -171,11 +171,11 @@ The current project stage remains market validation and product definition. Prio
 
 ## 5. Candidate MVP capability set
 
-This is a candidate scope to validate, not a commitment to build all listed capabilities.
+This section records the approved inquiry-first boundary. It is not a claim that every detailed feature contract or implementation task has been approved.
 
-### Inquiry-first MVP candidate (current working direction)
+### Approved inquiry-first MVP boundary
 
-This candidate reflects the current product-policy baseline and screen reconciliation. It remains subject to separate MVP approval and validation gates.
+The product boundary is approved by decision 0005. Individual implementation tasks still require feature specifications, acceptance criteria and explicit build authorization.
 
 **Buyer path**
 - Public curated catalog and product detail.
@@ -198,13 +198,13 @@ This candidate reflects the current product-policy baseline and screen reconcili
 - Assigned inquiry/support intervention through a dedicated UI or a demonstrably controlled existing process.
 - Named accountable support owner, backup, assignment and escalation before live inquiry intake.
 
-**Conditional / separately gated**
+**Excluded from this MVP**
 - Checkout, payment, orders, license acceptance, entitlements and secure product delivery.
 - Implementation-service contracting and project management.
 - Direct buyer contact disclosure, guest inquiry or attachments.
 - Independent technical verification, code execution or security certification.
 
-### Explicitly defer unless validation proves essential
+### Deferred capabilities
 - Real-time chat.
 - AI recommendations.
 - Complex creator subscriptions.
@@ -274,4 +274,4 @@ A priority label alone does not move a feature to approved.
 
 ## 10. Next step
 
-Use the validation plan to select the first buyer problem and product category. Then review and approve only the inquiry-first feature specifications and their authorization/acceptance coverage that support the selected workflow. Commerce, order, entitlement, payout, implementation-service and other expansion features remain separately gated. Do not turn this entire inventory into a single implementation sprint.
+Use the approved inquiry-first scope and [MVP logical architecture](../architecture/mvp-logical-architecture.md) to sequence only the included feature specifications. Keep checkout, orders, entitlements, payouts, managed downloads and implementation-service workflows deferred. Market research is optional and must not be reinstated as a pre-build gate.
