@@ -6,9 +6,9 @@ Detailed feature specifications belong in this directory. Create or finalize the
 
 ## Current draft specifications
 
-- [Identity and access](identity-and-access.md) — draft requirements aligned with approved identity/access policy decisions; detailed requirements and implementation remain unapproved.
-- [Public catalog and product detail](public-catalog-and-product-detail.md) — draft public discovery, listing visibility, product evaluation, trust language, inquiry handoff, and security requirements aligned with approved product policies; implementation remains unapproved.
-- [Creator listing publishing and review](creator-listing-publishing-and-review.md) — draft creator drafts, rights/license declarations, immutable submissions, reviewer decisions, publication controls, and audit requirements aligned with approved product policies; implementation remains unapproved.
-- [Buyer-to-creator product inquiry](buyer-creator-product-inquiry.md) — draft authenticated product inquiries, asynchronous responses, status lifecycle, contact privacy, support intervention, notifications, and audit/security requirements aligned with approved product policies; implementation remains unapproved.
+- [Identity and access](identity-and-access.md) — draft requirements aligned with approved identity/access policies; provider/session integration remains gated.
+- [Public catalog and product detail](public-catalog-and-product-detail.md) — first-slice implementation authorized; public UI must follow approved screen references.
+- [Creator listing publishing and review](creator-listing-publishing-and-review.md) — first-slice implementation authorized; publication requires real creator and rights/license evidence.
+- [Buyer-to-creator product inquiry](buyer-creator-product-inquiry.md) — first-slice domain implementation authorized; buyer inquiry UI and live intake remain gated.
 
-An MVP label in the feature map means the capability belongs to the approved product boundary; it is not implementation authorization. Build only after the feature specification and explicit task are approved.
+An MVP label in the feature map means the capability belongs to the approved product boundary. Controlled first-slice implementation is authorized by ADR-0001 and sprint 001; follow each feature's screen, identity-provider, data and launch gates.
