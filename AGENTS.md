@@ -6,7 +6,7 @@ These instructions apply to all AI coding agents and automated contributors work
 
 Help define and validate Maketrail: a global marketplace for discovering, evaluating, purchasing, and integrating creator-built software solutions.
 
-The current stage is **market validation and product definition**, not full application development.
+The current stage is **MVP architecture discovery and implementation preparation**. The inquiry-first MVP product scope is approved; implementation requires a separate explicit authorization.
 
 ## Mandatory behavior
 
@@ -35,13 +35,7 @@ The current stage is **market validation and product definition**, not full appl
 
 ## Current delivery stage
 
-Before major engineering, help execute the validation plan:
-- Interview target agency buyers and independent creators.
-- Identify repeated, costly software needs from actual projects.
-- Collect genuine product candidates and verify ownership and licensing.
-- Match real requirements to products.
-- Attempt paid transactions and successful integrations using appropriate existing arrangements.
-- Record evidence, economics, risks, and go/iterate/no-go recommendations.
+Market research and interviews are optional learning activities, not prerequisites to define or build the approved inquiry-first MVP. Do not block architecture or implementation preparation on outreach, interview counts, paid transactions, or creator recruitment. Use explicit assumptions where evidence is unavailable and keep them reversible. Before live public inquiry intake, retain the applicable legal/privacy, security, support, moderation, recovery, and operational readiness gates. Commerce validation and payment readiness are irrelevant to this MVP because checkout and platform-held funds are excluded..
 
 ## Engineering workflow (when authorized)
 
