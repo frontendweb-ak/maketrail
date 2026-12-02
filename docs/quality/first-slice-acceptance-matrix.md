@@ -1,6 +1,6 @@
 # First-slice cross-feature acceptance matrix
 
-**Status:** QA working proposal — traceability and scenario design only; not approved, implementation-authorized, or executable  
+**Status:** QA working proposal — traceability and scenario design; implementation authorized under sprint 001; executable tests are pending  
 **Version:** 0.1  
 **Last updated:** 2026-12-01  
 **Scope:** Public published-product discovery → authenticated buyer inquiry → routed creator response → restricted support intervention, including the listing publication boundary that makes the slice usable.
@@ -9,7 +9,7 @@
 
 This matrix connects existing feature-level acceptance criteria into one end-to-end release slice. It does not replace or restate their detailed requirements. The feature specifications remain authoritative for field definitions, lifecycle semantics, UX behavior, and permissions; the authorization matrix remains authoritative for resource-level access rules; the workflow consistency review remains the source for cross-cutting race and recovery properties.
 
-This is a proposed QA handoff, not proof that any scenario has been tested. No test framework, API contract, schema, provider, or implementation is selected.
+This is the QA handoff for the authorized first slice, not proof that any scenario has been tested. The application stack is selected under ADR-0001; API contracts, physical schema, identity provider and executable test coverage are being implemented in sequence.
 
 ## 2. Source of truth and traceability
 
@@ -87,7 +87,7 @@ These gates do not invalidate the scenario structure; they prevent unresolved va
 
 ## 7. Approval boundary
 
-This matrix is a proposed QA artifact. It does not approve feature implementation, a physical schema, APIs, test framework, notification provider, infrastructure, payment integration, evidence upload, code execution, or public launch. The existing feature acceptance criteria and product policies remain in force. Product, architecture, operations and security owners must resolve the gates above and approve the relevant feature contracts before engineering derives executable tests.
+This matrix is a QA working artifact for the implementation authorized by sprint 001. It does not authorize production infrastructure, a specific identity/notification provider, payment integration, evidence upload, code execution, or public launch. Derive executable tests from the existing feature contracts as each module is implemented; keep unresolved provider and launch gates explicit.
 
 ## Related documents
 
