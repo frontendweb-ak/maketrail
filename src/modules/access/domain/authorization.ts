@@ -21,6 +21,14 @@ export interface ListingAccessResource {
   suspended: boolean;
 }
 
+export interface PublicListingAccessResource {
+  creatorId: string;
+  publishedRevisionId: string | null;
+  creatorCapabilityActive: boolean;
+  acceptsInquiries: boolean;
+  suspended: boolean;
+}
+
 const hasRole = (principal: Principal, role: PrincipalKind): boolean => principal.roles.includes(role);
 
 const hasCapability = (principal: Principal, capability: string): boolean =>
@@ -83,5 +91,24 @@ export function canPublishListing(
     listing.approvedRevisionId !== null &&
     listing.approvedRevisionId === listing.currentRevisionId &&
     hasCapability(principal, "publisher.publish_approved_revision")
+  );
+}
+
+export function canReadPublicListing(listing: PublicListingAccessResource): boolean {
+  return listing.publishedRevisionId !== null && !listing.suspended;
+}
+
+export function canCreateInquiry(
+  principal: Principal,
+  listing: PublicListingAccessResource,
+): boolean {
+  return (
+    hasRole(principal, "BUYER") &&
+    principal.userId !== null &&
+    principal.userId !== listing.creatorId &&
+    listing.publishedRevisionId !== null &&
+    listing.creatorCapabilityActive &&
+    listing.acceptsInquiries &&
+    !listing.suspended
   );
 }
