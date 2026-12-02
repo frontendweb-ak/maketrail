@@ -1,6 +1,6 @@
 # Maketrail architecture readiness assessment
 
-**Status:** Working assessment — inquiry-first MVP scope and product policies approved; pre-MVP field research is not a build prerequisite; architecture not frozen  
+**Status:** Working assessment — inquiry-first MVP approved; ADR-0001 architecture baseline accepted; controlled first-slice implementation authorized; live intake not authorized  
 **Version:** 0.6  
 **Last updated:** 2026-12-02  
 **Working branch:** `develop`  
@@ -8,17 +8,17 @@
 
 ## 1. Executive assessment
 
-Maketrail has enough documented groundwork to begin **bounded architecture discovery**: validate domain boundaries, map critical flows, identify trust boundaries, compare plausible technology options, and expose constraints.
+Maketrail has enough documented groundwork to begin **controlled first-slice implementation**. The inquiry-first MVP scope is approved; ADR-0001 accepts Next.js/React/TypeScript, PostgreSQL, Prisma and a modular monolith for the initial slice. The first buyer segment is agencies and the provisional initial category is reusable software modules.
 
-It is **not ready for architecture freeze or implementation authorization**. The inquiry-first MVP product scope and inquiry contract defaults were approved on 2026-12-01. Detailed workflows, resource/action and field-level authorization, selected MVP screens, team/delivery constraints, and technical comparisons still need completion. Buyer/creator interviews, category validation, creator recruitment, and paid transaction experiments are optional learning activities—not prerequisites for architecture discovery or the first implementation. Where category or supply evidence is unavailable, keep the initial catalog deliberately curated and manually operated, and document assumptions. Jurisdiction-specific legal/privacy review, named support ownership, security controls, recovery and operational readiness remain gates before live public inquiry intake. Commerce and payment decisions do not block this no-checkout MVP.
+Production architecture, vendor selection and live public intake remain open; this acceptance is limited to local/controlled implementation. The inquiry-first MVP product scope and inquiry contract defaults were approved on 2026-12-01. Detailed workflows, resource/action and field-level authorization, selected MVP screens, team/delivery constraints, and technical comparisons still need completion. Buyer/creator interviews, category validation, creator recruitment, and paid transaction experiments are optional learning activities—not prerequisites for architecture discovery or the first implementation. Where category or supply evidence is unavailable, keep the initial catalog deliberately curated and manually operated, and document assumptions. Jurisdiction-specific legal/privacy review, named support ownership, security controls, recovery and operational readiness remain gates before live public inquiry intake. Commerce and payment decisions do not block this no-checkout MVP.
 
 This assessment is an index and readiness control, not a replacement for the linked source documents. Requirements and proposals remain in their existing documents; decisions belong in ADRs; validation evidence belongs in the market-validation record.
 
 ### Current recommendation
 
-- Proceed with bounded MVP definition and architecture discovery in parallel, using the approved inquiry-first MVP scope as the boundary and the remaining workflow documents as proposals.
+- Proceed with the authorized first vertical slice in dependency order, using the approved inquiry-first MVP scope and existing feature contracts.
 - Treat interviews, creator recruitment and market experiments as optional; do not block MVP architecture or implementation preparation on them. Record assumptions and validate after a usable MVP exists.
-- Do not select a production stack, commit to a payment provider, procure infrastructure, design a final physical schema, or start application implementation yet.
+- Use ADR-0001's accepted local implementation baseline. Do not select production vendors/regions, procure infrastructure, or authorize live public intake. Derive the physical schema only for first-slice requirements.
 - Do not treat the 23 registered screen concepts as an approved product scope. The mockup register remains the source of truth for each screen's approval status.
 - Reassess readiness when the blocking evidence below has been recorded and reviewed.
 
@@ -33,11 +33,11 @@ This assessment is an index and readiness control, not a replacement for the lin
 | Commerce and payment operating model | [Business model](../strategy/business-model.md), [transaction lifecycle](../product/transaction-lifecycle.md) | Seller/merchant responsibilities, payment provider, collection/payout, refunds and disputes unresolved | No — unless checkout or other commerce enters MVP scope |
 | Launch jurisdictions | [MVP scope — unresolved decisions](../product/mvp-scope.md), [decision 0004](../decisions/0004-mvp-launch-and-operating-policy.md) | Actual operating jurisdiction/corridor and applicable privacy/legal obligations not selected | Yes — before live public inquiry intake; commerce review additionally required for transactions |
 | Domain concepts and invariants | [Domain model](domain-model.md) | Conceptual concepts, record ownership, inquiry-first data flows, candidate consistency boundaries and transaction guidance documented; still proposed and unvalidated | No for discovery; yes for schema freeze |
-| Identity, organization and authorization | [Organization/access model](tenancy-model.md), [security baseline](security.md), [MVP authorization matrix](../product/authorization-matrix.md), [cross-feature contract review](feature-contract-review.md) | D-01–D-15 and decision 0006 approved; detailed resource/action and field-level authorization matrix remains a working proposal | Yes — before feature/authorization freeze |
-| Logical architecture | [Architecture strategy](architecture-strategy.md), [system design](system-design.md) | Reversible direction proposed; no stack or deployment selected | No for discovery; yes for architecture freeze |
+| Identity, organization and authorization | [Organization/access model](tenancy-model.md), [security baseline](security.md), [MVP authorization matrix](../product/authorization-matrix.md), [cross-feature contract review](feature-contract-review.md) | First-slice resource/action and field visibility baseline accepted for implementation; broader staff/emergency controls remain proposals | Implement and test with each feature |
+| Logical architecture | [Architecture strategy](architecture-strategy.md), [system design](system-design.md), [ADR-0001](../decisions/0001-modular-monolith-evaluation.md) | Initial modular monolith, Next.js, PostgreSQL and Prisma accepted; production providers/deployment remain open | Accepted for controlled first slice |
 | Threats and operational risks | [Threat model](threat-model.md), [workflow consistency review](workflow-consistency-review.md), [risk register](risk-register.md) | Initial threat model plus 16 inquiry-first failure scenarios and expected correctness properties; desk-based only, not implementation-tested | Yes before public launch; material threats before design freeze |
 | Design system and screen behavior | [Foundations](../design-system/foundations.md), [mockup register](../design-system/mockup-register.md) | Visual concepts in progress; responsive and interaction specifications incomplete | No for domain discovery; yes for implementation readiness |
-| Team, budget and operating constraints | Not yet captured in one approved source | Team skills, budget, delivery capacity and operating coverage not recorded; named support owner/backup also unassigned | Yes for stack, hosting and delivery decisions |
+| Team, budget and operating constraints | Technology evaluation and support operating model | Owner's React/Next.js, TypeScript, Prisma and PostgreSQL familiarity recorded; budget and named support owner/backup remain open | Production/launch gate; not a local build blocker |
 
 **Interpretation:** “Blocks architecture freeze” does not mean all discovery must stop. It means the team must not convert an assumption into an irreversible technical commitment.
 
@@ -48,20 +48,20 @@ Use these IDs in planning and review. Do not copy the full requirements from lin
 | ID | Required decision or evidence | Current state | Required output | Gate |
 |---|---|---|---|---|
 | AR-01 | Refine buyer problem and segment assumptions | Hypothesis | Post-MVP usage, feedback and research evidence to inform iteration | Post-launch learning; not a build gate |
-| AR-02 | Choose a narrow initial catalog taxonomy | No category selected | Use a small manually curated catalog and a provisional taxonomy; revise from actual listing and usage evidence | Product configuration; not a build gate |
+| AR-02 | Choose a narrow initial catalog taxonomy | Provisional category selected: reusable software modules; first buyer segment: agencies | Keep taxonomy curated and provisional; refine from actual listing and usage evidence | Complete for first-slice configuration |
 | AR-03 | Establish legitimate initial listing supply | No validated supply results recorded here | Manually curate a small set of listings with rights/license declarations and review evidence before publication | Listing publication / operational gate; not a prerequisite to architecture |
-| AR-04 | Define the first end-to-end buyer outcome | Inquiry-first MVP scope approved; detailed workflow remains unapproved | Approve detailed workflow, including evaluation, authenticated inquiry, creator response and accountable next-step handoff; do not imply the platform itself completes acquisition or integration | Product/feature gate |
+| AR-04 | Define the first end-to-end buyer outcome | Approved in sprint 001 and the inquiry feature contract | Implement published listing → authenticated inquiry → creator response → buyer reads persisted response | Complete for first slice |
 | AR-05 | Select launch jurisdiction and participant disclosure model | D-13 approved; actual operating jurisdiction and data-processing context unresolved | Initial operating jurisdiction/corridor, data flows/processors and applicable privacy/legal review | Live inquiry/launch gate |
 | AR-06 | Define seller, platform and merchant responsibilities | Unresolved; no checkout approved | If commerce is included: contracting party, invoicing, tax, refunds, disputes and seller obligations. Otherwise record explicit no-checkout boundary | Commerce gate only |
 | AR-07 | Validate collection and payout feasibility | Provider and flow unselected | If commerce is included: provider, supported countries/currencies, fees, onboarding, payout, refund and dispute feasibility | Commerce gate only |
 | AR-08 | Approve product license and service agreement boundaries | Principles documented; exact terms unresolved | Inquiry-first listing license presentation and separate service/support boundaries; legal review for actual launch scope | Public launch gate; commerce terms only if commerce is added |
 | AR-09 | Approve the bounded productized MVP scope | Inquiry-first scope approved in decision 0005 | Preserve approved scope; only reopen through a formal scope change supported by evidence | Complete |
-| AR-10 | Approve resource authorization and role matrix | D-01–D-14 approved; detailed matrix and field-level enforcement contract remain draft | Approved action/resource and field-disclosure matrix aligned with listing, inquiry and support lifecycles | Feature/security freeze |
-| AR-11 | Confirm team and delivery constraints | Unknown | Team skills/capacity, operating budget, delivery timeline, support coverage and risk tolerance | Architecture/technical gate |
-| AR-12 | Select technology and deployment approach | Options only | Comparative ADRs based on approved workflow, team capability, cost, security and operational burden | Architecture gate |
+| AR-10 | Approve resource authorization and role matrix | First-slice authorization baseline accepted; broader staff controls remain draft | Enforce resource ownership, explicit creator/reviewer/publisher/support capabilities and field-level disclosure in first-slice services | Complete for first-slice implementation |
+| AR-11 | Confirm team and delivery constraints | Owner's relevant stack familiarity is recorded; budget/support coverage remain unknown | Use reversible local implementation; confirm spend, named support owner and coverage before production/live intake | Production/launch gate |
+| AR-12 | Select technology and deployment approach | Initial app stack accepted under ADR-0001; production providers remain open | Implement Next.js/React/TypeScript + PostgreSQL + Prisma locally; compare hosting/database/auth/email providers before production | Complete for first-slice local build |
 | AR-13 | Define service-level and recovery requirements | No usage profile or launch commitment | Availability, recovery, backup, monitoring and incident objectives proportionate to the first release | Architecture/launch gate |
-| AR-14 | Complete implementation-ready screen specifications | Mockups registered; states/specifications incomplete | Approved screen specs for selected MVP screens, including responsive, interaction, accessibility and error states | Implementation gate |
-| AR-15 | Finalize inquiry authorization and field disclosure | Authenticated-only inquiry and decision 0006 field/display defaults approved; exact endpoint/resource visibility and operational disclosure controls remain draft | Approved resource/action and field-level visibility rules aligned with COMMS-003; no default disclosure of buyer contact details | Feature/authorization freeze |
+| AR-14 | Complete implementation-ready screen specifications | Approved desktop references exist for product detail and creator inquiry; buyer inquiry visual remains pending | Implement only approved screen surfaces; revise/approve buyer inquiry design before its UI implementation | Per-screen gate |
+| AR-15 | Finalize inquiry authorization and field disclosure | First-slice access and privacy baseline accepted; provider/session mechanism remains open | Enforce buyer-owned inquiries, current routed-creator access, neutral/display-name identity, no creator contact disclosure, and assigned support visibility | Implement/test with inquiry feature; provider integration gated |
 | AR-16 | Assign support ownership and operating procedure | Working proposal documented in [support operating model](../operations/support-operating-model.md); no named owner/backup or demonstrated coverage recorded | Named accountable owner and backup, queue assignment, escalation, appeal/takedown handling and demonstrated workable coverage | Before live inquiry intake |
 | AR-17 | Capture buyer/supply learning | No validation outcomes recorded | Record actual usage, inquiries, creator evidence and limitations when available | Post-MVP learning; not a build gate |
 
@@ -167,7 +167,7 @@ From this point:
 6. **Keep public launch separate from first build.** Named support coverage, jurisdiction-specific legal/privacy review and operational walkthrough are required before live public inquiry intake, not reasons to keep expanding pre-build documentation.
 7. **Report only evidence.** Each implementation step must identify the changed files, tests actually run, known gaps and next concrete task. No claim of validation, user demand or production readiness without evidence.
 
-This is a working delivery recommendation, not approval to start implementation. A separate explicit build authorization is still required.
+This is the authorized delivery baseline for controlled first-slice implementation under ADR-0001 and sprint 001. It does not authorize production deployment or live public inquiry intake.
 
 ## 9. Governance and status changes
 
