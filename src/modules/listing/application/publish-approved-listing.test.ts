@@ -40,7 +40,7 @@ describe("publishApprovedListing", () => {
   it("requires an active publisher grant scoped to the exact listing", async () => {
     const tx = {
       user: { findUnique: vi.fn().mockResolvedValue({ id: publisherId, status: "ACTIVE" }) },
-      capabilityGrant: { findFirst: vi.fn().mockResolvedValue(null) },
+      capabilityGrant: { findMany: vi.fn().mockResolvedValue([]) },
     };
     const db = {
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
@@ -52,10 +52,10 @@ describe("publishApprovedListing", () => {
       reason: "Publish the approved developer tool listing",
     })).rejects.toMatchObject({ code: "PUBLISH_PERMISSION_REQUIRED" });
 
-    expect(tx.capabilityGrant.findFirst).toHaveBeenCalledWith(expect.objectContaining({
+    expect(tx.capabilityGrant.findMany).toHaveBeenCalledWith(expect.objectContaining({
       where: expect.objectContaining({
         userId: publisherId,
-        capability: "PUBLISHER_PUBLISH_APPROVED_REVISION",
+        capability: { in: ["PUBLISHER_PUBLISH_APPROVED_REVISION"] },
         revokedAt: null,
         AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: expect.any(Date) } }] }],
         OR: [
