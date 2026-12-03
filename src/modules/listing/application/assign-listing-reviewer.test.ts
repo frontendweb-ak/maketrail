@@ -49,9 +49,9 @@ describe("assignListingReviewer", () => {
     tx.user.findUnique
       .mockResolvedValueOnce({ id: actorId, status: "ACTIVE" })
       .mockResolvedValueOnce({ id: reviewerId, status: "ACTIVE" });
-    tx.capabilityGrant.findFirst
-      .mockResolvedValueOnce({ id: "assign-grant" })
-      .mockResolvedValueOnce(null);
+    tx.capabilityGrant.findMany
+      .mockResolvedValueOnce([{ capability: "OPERATIONS_ASSIGN_LISTING_REVIEWER" }])
+      .mockResolvedValueOnce([]);
     tx.listingSubmission.findUnique.mockResolvedValue({
       id: submissionId,
       status: "IN_REVIEW",
