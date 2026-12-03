@@ -106,6 +106,12 @@ export async function assignListingReviewer(
       throw new AssignReviewerError("REVIEWER_PERMISSION_REQUIRED");
     }
 
+    const priorContribution = await tx.listingRevision.findFirst({
+      where: { listingId: submission.listing.id, createdByUserId: reviewer.id },
+      select: { id: true },
+    });
+    if (priorContribution) throw new AssignReviewerError("REVIEWER_SELF_CONFLICT");
+
     const activeConflict = await tx.listingConflict.findFirst({
       where: {
         listingId: submission.listing.id,
