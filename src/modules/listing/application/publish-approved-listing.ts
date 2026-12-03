@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { hasActiveCapability } from "../../access/application/find-active-capabilities";
 
 const publishSchema = z.object({
   listingId: z.string().uuid(),
@@ -47,21 +48,18 @@ export async function publishApprovedListing(
       throw new PublishApprovedListingError("PUBLISHER_UNAVAILABLE");
     }
 
-    const now = new Date();
-    const grant = await tx.capabilityGrant.findFirst({
-      where: {
-        userId: publisher.id,
-        capability: "PUBLISHER_PUBLISH_APPROVED_REVISION",
-        revokedAt: null,
-        AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] }],
-        OR: [
-          { scopeType: "PLATFORM", scopeId: null },
-          { scopeType: "LISTING", scopeId: parsed.data.listingId },
-        ],
-      },
-      select: { id: true },
-    });
-    if (!grant) throw new PublishApprovedListingError("PUBLISH_PERMISSION_REQUIRED");
+    const hasPublishCapability = await hasActiveCapability(
+      tx,
+      publisher.id,
+      "PUBLISHER_PUBLISH_APPROVED_REVISION",
+      [
+        { scopeType: "PLATFORM", scopeId: null },
+        { scopeType: "LISTING", scopeId: parsed.data.listingId },
+      ],
+    );
+    if (!hasPublishCapability) {
+      throw new PublishApprovedListingError("PUBLISH_PERMISSION_REQUIRED");
+    }
 
     const listing = await tx.listing.findUnique({
       where: { id: parsed.data.listingId },
