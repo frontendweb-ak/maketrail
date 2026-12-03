@@ -92,7 +92,7 @@ export async function listPublicListings(db: PrismaClient, untrustedInput: unkno
         ...(input.q ? [{
           OR: [
             { product: { name: { contains: input.q, mode: "insensitive" } } },
-            { product: { creatorProfile: { publicName: { contains: input.q, mode: "insensitive" } } },
+            { product: { creatorProfile: { publicName: { contains: input.q, mode: "insensitive" } } } },
           ],
         }] : []),
       ],
