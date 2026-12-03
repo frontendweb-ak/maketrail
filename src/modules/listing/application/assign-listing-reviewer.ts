@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { hasActiveCapability } from "../../access/application/find-active-capabilities";
 
 const assignReviewerSchema = z.object({
   submissionId: z.string().uuid(),
@@ -22,31 +23,6 @@ export class AssignReviewerError extends Error {
     super(code);
     this.name = "AssignReviewerError";
   }
-}
-
-async function hasCapability(
-  tx: Prisma.TransactionClient,
-  userId: string,
-  capability: "OPERATIONS_ASSIGN_LISTING_REVIEWER" | "REVIEWER_REVIEW_ASSIGNED_SUBMISSION",
-  listingId?: string,
-): Promise<boolean> {
-  const now = new Date();
-  const grant = await tx.capabilityGrant.findFirst({
-    where: {
-      userId,
-      capability,
-      revokedAt: null,
-      AND: [{
-        OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-      }],
-      OR: [
-        { scopeType: "PLATFORM", scopeId: null },
-        ...(listingId ? [{ scopeType: "LISTING" as const, scopeId: listingId }] : []),
-      ],
-    },
-    select: { id: true },
-  });
-  return Boolean(grant);
 }
 
 /**
