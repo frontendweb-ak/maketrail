@@ -45,7 +45,9 @@ export async function assignListingReviewer(
       select: { id: true, status: true },
     });
     if (!actor || actor.status !== "ACTIVE") throw new AssignReviewerError("ASSIGNOR_UNAVAILABLE");
-    if (!await hasCapability(tx, actor.id, "OPERATIONS_ASSIGN_LISTING_REVIEWER")) {
+    if (!await hasActiveCapability(tx, actor.id, "OPERATIONS_ASSIGN_LISTING_REVIEWER", [
+      { scopeType: "PLATFORM", scopeId: null },
+    ])) {
       throw new AssignReviewerError("ASSIGNMENT_PERMISSION_REQUIRED");
     }
 
