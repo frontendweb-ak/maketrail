@@ -76,7 +76,7 @@ describe("decideListingReview", () => {
         },
         revision: { id: "6f2d8c7a-4c31-4c25-9a1d-7d1f1f6a9c10", status: "IN_REVIEW" },
       }) },
-      capabilityGrant: { findFirst: vi.fn().mockResolvedValue(null) },
+      capabilityGrant: { findMany: vi.fn().mockResolvedValue([]) },
     };
     const db = {
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
@@ -88,10 +88,10 @@ describe("decideListingReview", () => {
       explanation: "The submission passed the required review checks.",
     })).rejects.toMatchObject({ code: "REVIEWER_PERMISSION_REQUIRED" });
 
-    expect(tx.capabilityGrant.findFirst).toHaveBeenCalledWith(expect.objectContaining({
+    expect(tx.capabilityGrant.findMany).toHaveBeenCalledWith(expect.objectContaining({
       where: expect.objectContaining({
         userId: reviewerId,
-        capability: "REVIEWER_REVIEW_ASSIGNED_SUBMISSION",
+        capability: { in: ["REVIEWER_REVIEW_ASSIGNED_SUBMISSION"] },
         revokedAt: null,
         AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: expect.any(Date) } }] }],
         OR: [
