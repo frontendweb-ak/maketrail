@@ -100,7 +100,7 @@ export async function resolvePrincipal(
   for (const grant of user.grantsReceived) {
     const mapped = capabilityMap[grant.capability];
     if (!mapped) continue;
-    roles.add(mapped.role);
+    if (mapped.role) roles.add(mapped.role);
     if (mapped.capability) capabilities.add(mapped.capability);
   }
 
