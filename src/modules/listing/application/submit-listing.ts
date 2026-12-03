@@ -57,6 +57,24 @@ export function getDeveloperToolsSubmissionMissingFields(
   return missingFields;
 }
 
+export function getRevisionSubmissionBlocker(input: {
+  revisionId: string;
+  revisionNumber: number;
+  latestRevisionId: string | null;
+  previousRevisionStatus?: string | null;
+  previousSubmissionStatus?: string | null;
+}): "REVISION_NOT_LATEST" | "RESUBMISSION_NOT_ELIGIBLE" | null {
+  if (input.latestRevisionId !== input.revisionId) return "REVISION_NOT_LATEST";
+  if (
+    input.revisionNumber > 1 &&
+    (input.previousRevisionStatus !== "CHANGES_REQUESTED" ||
+      input.previousSubmissionStatus !== "CHANGES_REQUESTED")
+  ) {
+    return "RESUBMISSION_NOT_ELIGIBLE";
+  }
+  return null;
+}
+
 export class SubmitListingError extends Error {
   constructor(
     public readonly code:
@@ -170,9 +188,8 @@ export async function submitListing(
       orderBy: { revisionNumber: "desc" },
       select: { id: true, revisionNumber: true },
     });
-    if (!latestRevision || latestRevision.id !== revision.id) {
-      throw new SubmitListingError("REVISION_NOT_LATEST");
-    }
+    let previousRevisionStatus: string | null = null;
+    let previousSubmissionStatus: string | null = null;
     if (revision.revisionNumber > 1) {
       const previousRevision = await tx.listingRevision.findFirst({
         where: {
@@ -184,14 +201,17 @@ export async function submitListing(
           submission: { select: { status: true } },
         },
       });
-      if (
-        !previousRevision ||
-        previousRevision.status !== "CHANGES_REQUESTED" ||
-        previousRevision.submission?.status !== "CHANGES_REQUESTED"
-      ) {
-        throw new SubmitListingError("RESUBMISSION_NOT_ELIGIBLE");
-      }
+      previousRevisionStatus = previousRevision?.status ?? null;
+      previousSubmissionStatus = previousRevision?.submission?.status ?? null;
     }
+    const submissionBlocker = getRevisionSubmissionBlocker({
+      revisionId: revision.id,
+      revisionNumber: revision.revisionNumber,
+      latestRevisionId: latestRevision?.id ?? null,
+      previousRevisionStatus,
+      previousSubmissionStatus,
+    });
+    if (submissionBlocker) throw new SubmitListingError(submissionBlocker);
 
     const contentValue: unknown = revision.content;
     const content = (
