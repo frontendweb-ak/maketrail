@@ -75,11 +75,6 @@ describe("respondToInquiry", () => {
 
   it("rejects a creator who is not routed to the inquiry", async () => {
     tx.inquiry.findUnique.mockResolvedValue({
-      ...(await tx.inquiry.findUnique.getMockImplementation?.()),
-    });
-    const inquiry = tx.inquiry.findUnique.mock.results;
-    void inquiry;
-    tx.inquiry.findUnique.mockResolvedValue({
       id: inquiryId,
       buyerId: "40000000-0000-4000-8000-000000000004",
       routedCreatorUserId: "60000000-0000-4000-8000-000000000006",
@@ -107,7 +102,7 @@ describe("respondToInquiry", () => {
   });
 
   it("rejects stale inquiry state without creating a message", async () => {
-    tx.inquiry.findUnique.mockImplementation(async () => ({
+    tx.inquiry.findUnique.mockResolvedValue({
       id: inquiryId,
       buyerId: "40000000-0000-4000-8000-000000000004",
       routedCreatorUserId: creatorId,
@@ -119,7 +114,7 @@ describe("respondToInquiry", () => {
         status: "UNPUBLISHED",
         product: { creatorProfile: { id: profileId, userId: creatorId, status: "ACTIVE" } },
       },
-    }));
+    });
     await expect(respondToInquiry(db, creatorId, input)).rejects.toMatchObject({
       code: "INQUIRY_STATE_CONFLICT",
     });
