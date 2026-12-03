@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { PrismaClient } from "@prisma/client";
 import { createInquiry, CreateInquiryError } from "./create-inquiry";
 
@@ -36,5 +36,38 @@ describe("createInquiry input boundary", () => {
     ).rejects.toMatchObject({
       code: "INVALID_INPUT",
     });
+  });
+});
+
+
+describe("createInquiry idempotency authorization", () => {
+  it("does not replay an existing inquiry for a suspended buyer", async () => {
+    const tx = {
+      user: {
+        findUnique: vi.fn().mockResolvedValue({ status: "SUSPENDED" }),
+      },
+      inquiry: {
+        findUnique: vi.fn(),
+      },
+    };
+
+    const db = {
+      $transaction: vi.fn(async (callback: (client: typeof tx) => Promise<unknown>) =>
+        callback(tx),
+      ),
+    } as unknown as PrismaClient;
+
+    await expect(
+      createInquiry(db, "7f2d8c7a-4c31-4c25-9a1d-7d1f1f6a9c10", {
+        listingSlug: "approved-listing",
+        message: "I need more information",
+        idempotencyKey: "retry-key-123",
+      }),
+    ).rejects.toMatchObject({
+      code: "BUYER_UNAVAILABLE",
+    });
+
+    expect(tx.user.findUnique).toHaveBeenCalledOnce();
+    expect(tx.inquiry.findUnique).not.toHaveBeenCalled();
   });
 });
