@@ -84,7 +84,7 @@ export async function assignListingReviewer(
     const submission = await tx.listingSubmission.findUnique({
       where: { id: input.submissionId },
       include: {
-        listing: { select: { id: true, product: { select: { creatorProfile: { select: { userId: true } } } } } },
+        listing: { select: { id: true, status: true, product: { select: { creatorProfile: { select: { userId: true } } } } } },
         revision: { select: { id: true, status: true } },
       },
     });
