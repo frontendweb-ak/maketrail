@@ -1,7 +1,7 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
-const listingDraftContentSchema = z.object({
+export const listingDraftContentSchema = z.object({
   summary: z.string().trim().max(300).optional(),
   problemUseCase: z.string().trim().max(2_000).optional(),
   audience: z.string().trim().max(500).optional(),
