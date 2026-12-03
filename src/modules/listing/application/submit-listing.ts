@@ -68,7 +68,9 @@ export class SubmitListingError extends Error {
       | "DRAFT_CHANGED"
       | "PROFILE_INCOMPLETE"
       | "CATEGORY_NOT_SUPPORTED"
-      | "SUBMISSION_INCOMPLETE",
+      | "SUBMISSION_INCOMPLETE"
+      | "REVISION_NOT_LATEST"
+      | "RESUBMISSION_NOT_ELIGIBLE",
     public readonly missingFields: string[] = [],
   ) {
     super(code);
@@ -149,6 +151,7 @@ export async function submitListing(
       },
       select: {
         id: true,
+        revisionNumber: true,
         content: true,
         updatedAt: true,
         productVersionId: true,
@@ -158,6 +161,36 @@ export async function submitListing(
     if (!revision) throw new SubmitListingError("DRAFT_NOT_EDITABLE");
     if (revision.updatedAt.getTime() !== expectedUpdatedAt.getTime()) {
       throw new SubmitListingError("DRAFT_CHANGED");
+    }
+
+    // Only the newest revision may be submitted. Revisions after the initial
+    // draft must directly follow a creator-visible CHANGES_REQUESTED decision.
+    const latestRevision = await tx.listingRevision.findFirst({
+      where: { listingId: listing.id },
+      orderBy: { revisionNumber: "desc" },
+      select: { id: true, revisionNumber: true },
+    });
+    if (!latestRevision || latestRevision.id !== revision.id) {
+      throw new SubmitListingError("REVISION_NOT_LATEST");
+    }
+    if (revision.revisionNumber > 1) {
+      const previousRevision = await tx.listingRevision.findFirst({
+        where: {
+          listingId: listing.id,
+          revisionNumber: revision.revisionNumber - 1,
+        },
+        select: {
+          status: true,
+          submission: { select: { status: true } },
+        },
+      });
+      if (
+        !previousRevision ||
+        previousRevision.status !== "CHANGES_REQUESTED" ||
+        previousRevision.submission?.status !== "CHANGES_REQUESTED"
+      ) {
+        throw new SubmitListingError("RESUBMISSION_NOT_ELIGIBLE");
+      }
     }
 
     const contentValue: unknown = revision.content;
