@@ -133,9 +133,7 @@ export async function submitListing(
       include: {
         category: { select: { slug: true } },
         product: {
-          include: {
-            versions: { orderBy: { createdAt: "desc" }, take: 1 },
-          },
+          select: { id: true },
         },
       },
     });
@@ -149,18 +147,26 @@ export async function submitListing(
         createdByUserId: user.id,
         status: "DRAFT",
       },
-      select: { id: true, content: true, updatedAt: true, productVersionId: true },
+      select: {
+        id: true,
+        content: true,
+        updatedAt: true,
+        productVersionId: true,
+        productVersion: { select: { productId: true } },
+      },
     });
     if (!revision) throw new SubmitListingError("DRAFT_NOT_EDITABLE");
     if (revision.updatedAt.getTime() !== expectedUpdatedAt.getTime()) {
       throw new SubmitListingError("DRAFT_CHANGED");
     }
 
-    const content = revision.content as Record<string, unknown>;
-    const hasMatchingProductVersion = Boolean(
-      revision.productVersionId &&
-      listing.product.versions.some((version) => version.id === revision.productVersionId),
-    );
+    const contentValue: unknown = revision.content;
+    const content = (
+      typeof contentValue === "object" &&
+      contentValue !== null &&
+      !Array.isArray(contentValue)
+    ) ? contentValue as Record<string, unknown> : {};
+    const hasMatchingProductVersion = revision.productVersion?.productId === listing.product.id;
     const missingFields = getDeveloperToolsSubmissionMissingFields(content, hasMatchingProductVersion);
 
     if (missingFields.length > 0) {
