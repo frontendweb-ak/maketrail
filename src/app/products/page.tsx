@@ -101,7 +101,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                   {item.versionLabel ? <span className="version-label">v{item.versionLabel}</span> : null}
                 </div>
                 <h3><Link href={`/products/${item.slug}`}>{item.name}</Link></h3>
-                <p className="product-summary">{item.summary || item.problemUseCase || "Product details are available on the product page."}</p>
+                <p className="product-summary">{typeof item.summary === "string" && item.summary.length > 0 ? item.summary : typeof item.problemUseCase === "string" && item.problemUseCase.length > 0 ? item.problemUseCase : "Product details are available on the product page."}</p>
                 <div className="product-tags">
                   {Array.isArray(item.technologyTags)
                     ? item.technologyTags.slice(0, 3).map((tag) => (
