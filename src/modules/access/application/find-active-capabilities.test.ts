@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Prisma } from "@prisma/client";
-import { findActiveCapabilities, hasActiveCapability } from "./find-active-capabilities";
+import { findActiveCapabilities, findActiveCapabilityGrants, hasActiveCapability } from "./find-active-capabilities";
 
 describe("active capability grant lookup", () => {
   it("filters by actor, requested capabilities, revocation, expiry and exact scopes", async () => {
     const findMany = vi.fn().mockResolvedValue([
-      { capability: "REVIEWER_REVIEW_ASSIGNED_SUBMISSION" },
+      { capability: "REVIEWER_REVIEW_ASSIGNED_SUBMISSION", scopeType: "LISTING", scopeId: "listing-123" },
     ]);
     const tx = {
       capabilityGrant: { findMany },
@@ -35,11 +35,11 @@ describe("active capability grant lookup", () => {
           { scopeType: "LISTING", scopeId: "listing-123" },
         ],
       },
-      select: { capability: true },
+      select: { capability: true, scopeType: true, scopeId: true },
     });
   });
 
-  it("fails closed without querying when no resource scopes are supplied", async () => {
+  it("preserves the exact resource scope on returned active grants", async () => {\n    const grant = { capability: "REVIEWER_REVIEW_ASSIGNED_SUBMISSION", scopeType: "LISTING", scopeId: "listing-123" };\n    const findMany = vi.fn().mockResolvedValue([grant]);\n    const tx = { capabilityGrant: { findMany } } as unknown as Prisma.TransactionClient;\n\n    await expect(findActiveCapabilityGrants(tx, "reviewer-user", ["REVIEWER_REVIEW_ASSIGNED_SUBMISSION"], [\n      { scopeType: "LISTING", scopeId: "listing-123" },\n    ])).resolves.toEqual([grant]);\n  });\n\n  it("fails closed without querying when no resource scopes are supplied", async () => {
     const findMany = vi.fn();
     const tx = { capabilityGrant: { findMany } } as unknown as Prisma.TransactionClient;
 
