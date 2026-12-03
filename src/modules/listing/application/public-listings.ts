@@ -56,9 +56,9 @@ const publicEligibilityWhere = {
     is: {
       status: "APPROVED" as const,
       submission: { is: { status: "APPROVED" as const } },
+      publications: { some: { unpublishedAt: null } },
     },
   },
-  publications: { some: { unpublishedAt: null } },
 };
 
 export class PublicListingQueryError extends Error {
@@ -76,22 +76,26 @@ export async function listPublicListings(db: PrismaClient, untrustedInput: unkno
 
   const rows = await db.listing.findMany({
     where: {
-      ...publicEligibilityWhere,
-      ...(input.categorySlug ? { category: { slug: input.categorySlug, isActive: true } } : {}),
-      ...(input.technology ? {
-        currentPublishedRevision: {
-          is: {
-            status: "APPROVED",
-            content: { path: ["technologyTags"], array_contains: [input.technology] },
+      AND: [
+        publicEligibilityWhere,
+        ...(input.categorySlug ? [{ category: { slug: input.categorySlug, isActive: true } }] : []),
+        ...(input.technology ? [{
+          currentPublishedRevision: {
+            is: {
+              status: "APPROVED",
+              submission: { is: { status: "APPROVED" } },
+              publications: { some: { unpublishedAt: null } },
+              content: { path: ["technologyTags"], array_contains: [input.technology] },
+            },
           },
-        },
-      } : {}),
-      ...(input.q ? {
-        OR: [
-          { product: { name: { contains: input.q, mode: "insensitive" } } },
-          { product: { creatorProfile: { publicName: { contains: input.q, mode: "insensitive" } } } },
-        ],
-      } : {}),
+        }] : []),
+        ...(input.q ? [{
+          OR: [
+            { product: { name: { contains: input.q, mode: "insensitive" } } },
+            { product: { creatorProfile: { publicName: { contains: input.q, mode: "insensitive" } } },
+          ],
+        }] : []),
+      ],
     },
     ...(input.afterListingId ? { cursor: { id: input.afterListingId }, skip: 1 } : {}),
     orderBy: { id: "desc" },
