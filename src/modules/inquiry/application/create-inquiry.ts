@@ -9,7 +9,7 @@ const createInquiryInputSchema = z.object({
   stackVersion: z.string().trim().max(300).nullable().optional(),
   timeline: z.string().trim().max(100).nullable().optional(),
   idempotencyKey: z.string().trim().min(8).max(128).optional(),
-});
+}).strict();
 
 export type CreateInquiryInput = z.infer<typeof createInquiryInputSchema>;
 
