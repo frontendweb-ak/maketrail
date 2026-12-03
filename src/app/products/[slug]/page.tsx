@@ -96,7 +96,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           <Link href="/#how-it-works">How it works</Link>
           <Link href="/#creators">For creators</Link>
         </nav>
-        <Link className="header-signin" href="/sign-in">Sign in</Link>
+        <span className="header-signin" aria-disabled="true" title="Authentication is not configured yet">Sign in</span>
       </header>
 
       <div className="product-detail-wrap">
