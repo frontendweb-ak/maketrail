@@ -1,0 +1,128 @@
+import type { PrismaClient } from "@prisma/client";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { respondToInquiry, RespondToInquiryError } from "./respond-to-inquiry";
+
+const tx = {
+  user: { findUnique: vi.fn() },
+  inquiry: { findUnique: vi.fn(), updateMany: vi.fn() },
+  capabilityGrant: { findFirst: vi.fn() },
+  inquiryMessage: { create: vi.fn() },
+  inquiryTransition: { create: vi.fn() },
+  auditEvent: { create: vi.fn() },
+};
+const db = {
+  $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
+} as unknown as PrismaClient;
+
+const creatorId = "10000000-0000-4000-8000-000000000001";
+const inquiryId = "20000000-0000-4000-8000-000000000002";
+const profileId = "30000000-0000-4000-8000-000000000003";
+
+function setup() {
+  tx.user.findUnique.mockResolvedValue({
+    id: creatorId,
+    status: "ACTIVE",
+    creatorProfile: { id: profileId, status: "ACTIVE" },
+  });
+  tx.inquiry.findUnique.mockResolvedValue({
+    id: inquiryId,
+    buyerId: "40000000-0000-4000-8000-000000000004",
+    routedCreatorUserId: creatorId,
+    assignedSupportUserId: null,
+    status: "AWAITING_CREATOR",
+    listing: {
+      id: "50000000-0000-4000-8000-000000000005",
+      acceptsInquiries: true,
+      status: "PUBLISHED",
+      product: { creatorProfile: { id: profileId, userId: creatorId, status: "ACTIVE" } },
+    },
+  });
+  tx.capabilityGrant.findFirst.mockResolvedValue({ id: "grant-1" });
+  tx.inquiry.updateMany.mockResolvedValue({ count: 1 });
+  tx.inquiryMessage.create.mockResolvedValue({ id: "message-1" });
+  tx.inquiryTransition.create.mockResolvedValue({});
+  tx.auditEvent.create.mockResolvedValue({});
+}
+
+describe("respondToInquiry", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    setup();
+  });
+
+  const input = {
+    inquiryId,
+    expectedStatus: "AWAITING_CREATOR",
+    action: "CREATOR_REPLY",
+    message: "The integration supports your stated runtime.",
+  };
+
+  it("records the response, transition and audit atomically", async () => {
+    const result = await respondToInquiry(db, creatorId, input);
+    expect(result).toMatchObject({
+      inquiryId,
+      status: "AWAITING_BUYER",
+      messageId: "message-1",
+    });
+    expect(tx.inquiry.updateMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: { id: inquiryId, status: "AWAITING_CREATOR", routedCreatorUserId: creatorId },
+      data: { status: "AWAITING_BUYER" },
+    }));
+    expect(tx.inquiryMessage.create).toHaveBeenCalledOnce();
+    expect(tx.inquiryTransition.create).toHaveBeenCalledOnce();
+    expect(tx.auditEvent.create).toHaveBeenCalledOnce();
+  });
+
+  it("rejects a creator who is not routed to the inquiry", async () => {
+    tx.inquiry.findUnique.mockResolvedValue({
+      ...(await tx.inquiry.findUnique.getMockImplementation?.()),
+    });
+    const inquiry = tx.inquiry.findUnique.mock.results;
+    void inquiry;
+    tx.inquiry.findUnique.mockResolvedValue({
+      id: inquiryId,
+      buyerId: "40000000-0000-4000-8000-000000000004",
+      routedCreatorUserId: "60000000-0000-4000-8000-000000000006",
+      assignedSupportUserId: null,
+      status: "AWAITING_CREATOR",
+      listing: {
+        id: "50000000-0000-4000-8000-000000000005",
+        acceptsInquiries: true,
+        status: "PUBLISHED",
+        product: { creatorProfile: { id: profileId, userId: creatorId, status: "ACTIVE" } },
+      },
+    });
+    await expect(respondToInquiry(db, creatorId, input)).rejects.toMatchObject({
+      code: "INQUIRY_NOT_ASSIGNED",
+    });
+    expect(tx.inquiryMessage.create).not.toHaveBeenCalled();
+  });
+
+  it("requires an active response capability grant", async () => {
+    tx.capabilityGrant.findFirst.mockResolvedValue(null);
+    await expect(respondToInquiry(db, creatorId, input)).rejects.toBeInstanceOf(
+      RespondToInquiryError,
+    );
+    expect(tx.inquiryMessage.create).not.toHaveBeenCalled();
+  });
+
+  it("rejects stale inquiry state without creating a message", async () => {
+    tx.inquiry.findUnique.mockImplementation(async () => ({
+      id: inquiryId,
+      buyerId: "40000000-0000-4000-8000-000000000004",
+      routedCreatorUserId: creatorId,
+      assignedSupportUserId: null,
+      status: "CLOSED",
+      listing: {
+        id: "50000000-0000-4000-8000-000000000005",
+        acceptsInquiries: false,
+        status: "UNPUBLISHED",
+        product: { creatorProfile: { id: profileId, userId: creatorId, status: "ACTIVE" } },
+      },
+    }));
+    await expect(respondToInquiry(db, creatorId, input)).rejects.toMatchObject({
+      code: "INQUIRY_STATE_CONFLICT",
+    });
+    expect(tx.inquiryMessage.create).not.toHaveBeenCalled();
+  });
+});
