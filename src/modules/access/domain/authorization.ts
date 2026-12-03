@@ -10,6 +10,10 @@ export interface InquiryAccessResource {
   buyerId: string;
   routedCreatorId: string | null;
   assignedSupportId: string | null;
+  /** Set only after checking an active grant scoped to this inquiry/listing. */
+  creatorRespondCapabilityGranted?: boolean;
+  /** Set only after checking an active grant scoped to this inquiry. */
+  supportHandleCapabilityGranted?: boolean;
 }
 
 export interface ListingAccessResource {
@@ -19,6 +23,10 @@ export interface ListingAccessResource {
   reviewableRevisionId: string | null;
   approvedRevisionId: string | null;
   suspended: boolean;
+  /** Set only after checking an active grant scoped to this listing. */
+  reviewerCapabilityGranted?: boolean;
+  /** Set only after checking an active grant scoped to this listing. */
+  publisherCapabilityGranted?: boolean;
 }
 
 export interface PublicListingAccessResource {
@@ -40,15 +48,17 @@ export function canReadInquiry(principal: Principal, inquiry: InquiryAccessResou
   if (hasRole(principal, "BUYER") && principal.userId === inquiry.buyerId) return true;
 
   if (
-    hasRole(principal, "CREATOR") &&
     principal.userId === inquiry.routedCreatorId &&
-    hasCapability(principal, "creator.respond_to_routed_inquiry")
+    (inquiry.creatorRespondCapabilityGranted === true ||
+      (hasRole(principal, "CREATOR") &&
+        hasCapability(principal, "creator.respond_to_routed_inquiry")))
   ) return true;
 
   if (
-    hasRole(principal, "SUPPORT") &&
     principal.userId === inquiry.assignedSupportId &&
-    hasCapability(principal, "support.handle_assigned_case")
+    (inquiry.supportHandleCapabilityGranted === true ||
+      (hasRole(principal, "SUPPORT") &&
+        hasCapability(principal, "support.handle_assigned_case")))
   ) return true;
 
   return false;
@@ -67,13 +77,14 @@ export function canReviewListing(
   hasConflict: boolean,
 ): boolean {
   return (
-    hasRole(principal, "REVIEWER") &&
     principal.userId !== null &&
     principal.userId === listing.assignedReviewerId &&
     listing.reviewableRevisionId !== null &&
     principal.userId !== listing.creatorId &&
     !hasConflict &&
-    hasCapability(principal, "reviewer.review_assigned_submission")
+    (listing.reviewerCapabilityGranted === true ||
+      (hasRole(principal, "REVIEWER") &&
+        hasCapability(principal, "reviewer.review_assigned_submission")))
   );
 }
 
@@ -83,14 +94,15 @@ export function canPublishListing(
   hasConflict: boolean,
 ): boolean {
   return (
-    hasRole(principal, "PUBLISHER") &&
     principal.userId !== null &&
     principal.userId !== listing.creatorId &&
     !hasConflict &&
     !listing.suspended &&
     listing.approvedRevisionId !== null &&
     listing.approvedRevisionId === listing.currentRevisionId &&
-    hasCapability(principal, "publisher.publish_approved_revision")
+    (listing.publisherCapabilityGranted === true ||
+      (hasRole(principal, "PUBLISHER") &&
+        hasCapability(principal, "publisher.publish_approved_revision")))
   );
 }
 
