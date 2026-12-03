@@ -108,55 +108,53 @@ export async function createListingDraft(
 
       if (!category) throw new CreateListingDraftError("CATEGORY_UNAVAILABLE");
 
+      const existingListing = await tx.listing.findUnique({
+        where: { slug: input.listingSlug },
+        select: { id: true },
+      });
+      if (existingListing) throw new CreateListingDraftError("LISTING_SLUG_UNAVAILABLE");
+
       const product = await tx.product.create({
         data: {
           creatorProfileId: user.creatorProfile.id,
           name: input.productName,
-          ...(input.versionLabel
-            ? {
-                versions: {
-                  create: {
-                    versionLabel: input.versionLabel,
-                    releaseNotes: input.releaseNotes,
-                  },
-                },
-              }
-            : {}),
-          listing: {
-            create: {
-              categoryId: category.id,
-              slug: input.listingSlug,
-              status: "DRAFT",
-              acceptsInquiries: false,
-              revisions: {
-                create: {
-                  revisionNumber: 1,
-                  status: "DRAFT",
-                  content: input.content as Prisma.InputJsonObject,
-                  createdByUserId: user.id,
-                  ...(input.versionLabel
-                    ? { productVersion: { connect: { productId_versionLabel: { productId: "pending", versionLabel: input.versionLabel } } } }
-                    : {}),
-                },
-              },
-            },
-          },
         },
-        include: {
-          listing: {
-            include: {
-              revisions: { select: { id: true, revisionNumber: true }, take: 1 },
-            },
-          },
-        },
+        select: { id: true },
       });
 
-      const listing = product.listing;
-      const revision = listing?.revisions[0];
-      if (!listing || !revision) {
-        throw new Error("LISTING_DRAFT_CREATION_INCOMPLETE");
-      }
+      const productVersion = input.versionLabel
+        ? await tx.productVersion.create({
+            data: {
+              productId: product.id,
+              versionLabel: input.versionLabel,
+              releaseNotes: input.releaseNotes,
+            },
+            select: { id: true },
+          })
+        : null;
 
+      const listing = await tx.listing.create({
+        data: {
+          productId: product.id,
+          categoryId: category.id,
+          slug: input.listingSlug,
+          status: "DRAFT",
+          acceptsInquiries: false,
+        },
+        select: { id: true },
+      });
+
+      const revision = await tx.listingRevision.create({
+        data: {
+          listingId: listing.id,
+          productVersionId: productVersion?.id,
+          revisionNumber: 1,
+          status: "DRAFT",
+          content: input.content as Prisma.InputJsonObject,
+          createdByUserId: user.id,
+        },
+        select: { id: true, revisionNumber: true },
+      });
       await tx.auditEvent.create({
         data: {
           actorUserId: user.id,
