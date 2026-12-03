@@ -72,7 +72,7 @@ export async function listMyListingStatuses(
     ...(parsed.data.afterListingId
       ? { cursor: { id: parsed.data.afterListingId }, skip: 1 }
       : {}),
-    orderBy: [{ updatedAt: "desc" }, { id: "desc" }],
+    orderBy: { id: "desc" },
     take: parsed.data.limit + 1,
     select: {
       id: true,
