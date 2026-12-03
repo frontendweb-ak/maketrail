@@ -46,7 +46,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
           <Link href="/#how-it-works">How it works</Link>
           <Link href="/#creators">For creators</Link>
         </nav>
-        <Link className="header-signin" href="/sign-in">Sign in</Link>
+        <span className="header-signin" aria-disabled="true" title="Authentication is not configured yet">Sign in</span>
       </header>
 
       <section className="catalog-intro">
@@ -77,7 +77,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             <h2 id="catalog-results-title">{query ? "Search results" : "Published products"}</h2>
           </div>
           <p className="result-count">
-            {result.items.length}{result.items.length === 24 ? "+" : ""} {result.items.length === 1 ? "product" : "products"}
+            {result.items.length}{result.nextCursor ? "+" : ""} {result.items.length === 1 ? "product" : "products"}
           </p>
         </div>
 
