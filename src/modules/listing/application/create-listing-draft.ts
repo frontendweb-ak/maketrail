@@ -1,6 +1,11 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
+const httpsUrlSchema = z.string().url().max(2_000).refine(
+  (value) => value.startsWith("https://"),
+  "URL must use HTTPS",
+);
+
 export const listingDraftContentSchema = z.object({
   summary: z.string().trim().max(300).optional(),
   problemUseCase: z.string().trim().max(2_000).optional(),
@@ -11,10 +16,10 @@ export const listingDraftContentSchema = z.object({
   dependencies: z.array(z.string().trim().min(1).max(180)).max(50).optional(),
   prerequisites: z.string().trim().max(2_000).optional(),
   limitations: z.string().trim().max(2_000).optional(),
-  demoUrl: z.string().url().max(2_000).optional(),
-  documentationUrl: z.string().url().max(2_000).optional(),
+  demoUrl: httpsUrlSchema.optional(),
+  documentationUrl: httpsUrlSchema.optional(),
   licenseName: z.string().trim().max(160).optional(),
-  licenseUrl: z.string().url().max(2_000).optional(),
+  licenseUrl: httpsUrlSchema.optional(),
   priceModel: z.enum(["FREE", "FIXED_PRICE", "QUOTE_REQUIRED", "UNDISCLOSED"]).optional(),
   priceAmount: z.number().finite().nonnegative().optional(),
   currency: z.string().trim().length(3).toUpperCase().optional(),
