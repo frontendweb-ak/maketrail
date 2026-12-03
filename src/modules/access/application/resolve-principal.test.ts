@@ -92,6 +92,35 @@ describe("resolvePrincipal", () => {
     }));
   });
 
+  it("keeps operations capabilities separate from broad roles", async () => {
+    findUnique.mockResolvedValue({
+      user: {
+        id: "user-1",
+        status: "ACTIVE",
+        grantsReceived: [
+          { capability: "OPERATIONS_ASSIGN_LISTING_REVIEWER" },
+          { capability: "OPERATIONS_SUSPEND_OR_RESTORE_LISTING" },
+          { capability: "ACCESS_GRANT_OR_REVOKE_CAPABILITY" },
+          { capability: "ADMIN_EMERGENCY_ACCESS" },
+        ],
+      },
+    });
+
+    await expect(resolvePrincipal(db, {
+      issuer: "https://identity.example",
+      subject: "subject-1",
+    })).resolves.toEqual({
+      userId: "user-1",
+      roles: ["BUYER"],
+      capabilities: [
+        "operations.assign_listing_reviewer",
+        "operations.suspend_or_restore_listing",
+        "access.grant_or_revoke_capability",
+        "admin.emergency_access",
+      ],
+    });
+  });
+
   it("rejects malformed identity values without querying the database", async () => {
     await expect(resolvePrincipal(db, {
       issuer: "  ",
