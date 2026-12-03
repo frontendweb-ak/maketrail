@@ -81,7 +81,7 @@ export async function saveListingDraft(
         status: "DRAFT",
         product: { creatorProfileId: user.creatorProfile.id },
       },
-      select: { id: true },
+      select: { id: true, productId: true },
     });
 
     if (!listing) throw new SaveListingDraftError("LISTING_NOT_FOUND");
