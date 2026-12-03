@@ -1,4 +1,4 @@
-import { InquiryStatus, Prisma, PrismaClient } from "@prisma/client";
+import { Prisma, type InquiryStatus, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 import { decideInquiryTransition } from "../domain/inquiry";
 
