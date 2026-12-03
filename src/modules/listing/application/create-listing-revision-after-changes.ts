@@ -75,7 +75,7 @@ export async function createListingRevisionAfterChanges(
         listingId: listing.id,
         createdByUserId: user.id,
         status: "CHANGES_REQUESTED",
-        submission: { status: "CHANGES_REQUESTED" },
+        submission: { is: { status: "CHANGES_REQUESTED" } },
       },
       select: {
         id: true,
