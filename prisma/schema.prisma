@@ -1,0 +1,467 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  CLOSED
+}
+
+enum CreatorProfileStatus {
+  ACTIVE
+  PAUSED
+  REVOKED
+}
+
+enum Capability {
+  CREATOR_MANAGE_OWN_LISTING
+  REVIEWER_REVIEW_ASSIGNED_SUBMISSION
+  PUBLISHER_PUBLISH_APPROVED_REVISION
+  SUPPORT_HANDLE_ASSIGNED_CASE
+  SUPPORT_REASSIGN_CASE
+  OPERATIONS_SUSPEND_OR_RESTORE_LISTING
+  ACCESS_GRANT_OR_REVOKE_CAPABILITY
+  ADMIN_EMERGENCY_ACCESS
+}
+
+enum CapabilityScopeType {
+  PLATFORM
+  CREATOR_PROFILE
+  LISTING
+  INQUIRY
+}
+
+enum ListingStatus {
+  DRAFT
+  IN_REVIEW
+  APPROVED
+  PUBLISHED
+  SUSPENDED
+  UNPUBLISHED
+  ARCHIVED
+}
+
+enum ListingRevisionStatus {
+  DRAFT
+  SUBMITTED
+  IN_REVIEW
+  CHANGES_REQUESTED
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  IN_REVIEW
+  CHANGES_REQUESTED
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
+enum ReviewOutcome {
+  REQUEST_CHANGES
+  REJECT
+  APPROVE
+}
+
+enum InquiryStatus {
+  SUBMITTED
+  AWAITING_CREATOR
+  AWAITING_BUYER
+  NEEDS_OPERATOR_REVIEW
+  CLOSED
+  WITHDRAWN
+}
+
+enum InquiryActorType {
+  BUYER
+  CREATOR
+  SUPPORT
+  SYSTEM
+}
+
+enum InquiryAction {
+  ROUTE_TO_CREATOR
+  ROUTE_TO_OPERATOR
+  CREATOR_REPLY
+  CREATOR_REQUEST_CLARIFICATION
+  CREATOR_DECLINE
+  BUYER_REPLY
+  BUYER_CLOSE
+  BUYER_WITHDRAW
+  SUPPORT_ROUTE_TO_CREATOR
+  SUPPORT_ROUTE_TO_BUYER
+  SUPPORT_CLOSE
+  SUPPORT_REOPEN
+}
+
+model User {
+  id          String     @id @default(uuid()) @db.Uuid
+  displayName String?
+  status      UserStatus @default(ACTIVE)
+  createdAt   DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime   @updatedAt @db.Timestamptz(6)
+
+  identities             ExternalIdentity[]
+  creatorProfile         CreatorProfile?
+  grantsReceived         CapabilityGrant[]  @relation("CapabilityGrantRecipient")
+  grantsGiven            CapabilityGrant[]  @relation("CapabilityGrantGrantor")
+  grantsRevoked          CapabilityGrant[]  @relation("CapabilityGrantRevoker")
+  revisionsCreated       ListingRevision[]  @relation("RevisionCreator")
+  submissionsCreated     ListingSubmission[] @relation("SubmissionCreator")
+  submissionsAssigned    ListingSubmission[] @relation("SubmissionReviewer")
+  reviewDecisions        ReviewDecision[]
+  publications           ListingPublication[]
+  conflicts              ListingConflict[]  @relation("ConflictedUser")
+  conflictsRecorded      ListingConflict[]  @relation("ConflictRecorder")
+  buyerInquiries         Inquiry[]          @relation("InquiryBuyer")
+  routedInquiries        Inquiry[]          @relation("InquiryRoutedCreator")
+  assignedInquiries      Inquiry[]          @relation("InquiryAssignedSupport")
+  inquiryMessages        InquiryMessage[]
+  inquiryTransitions     InquiryTransition[]
+  supportAssignments     SupportAssignment[] @relation("SupportAssignee")
+  supportAssignmentsMade SupportAssignment[] @relation("SupportAssigner")
+  auditEvents            AuditEvent[]       @relation("AuditActor")
+
+  @@index([status])
+}
+
+model ExternalIdentity {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  issuer    String   @db.VarChar(500)
+  subject   String   @db.VarChar(500)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([issuer, subject])
+  @@index([userId])
+}
+
+model CapabilityGrant {
+  id           String              @id @default(uuid()) @db.Uuid
+  userId       String              @db.Uuid
+  capability   Capability
+  scopeType    CapabilityScopeType @default(PLATFORM)
+  scopeId      String?             @db.Uuid
+  grantedById  String              @db.Uuid
+  revokedById  String?             @db.Uuid
+  reason       String              @db.VarChar(1000)
+  grantedAt    DateTime            @default(now()) @db.Timestamptz(6)
+  expiresAt    DateTime?           @db.Timestamptz(6)
+  revokedAt    DateTime?           @db.Timestamptz(6)
+
+  user      User  @relation("CapabilityGrantRecipient", fields: [userId], references: [id], onDelete: Restrict)
+  grantedBy User  @relation("CapabilityGrantGrantor", fields: [grantedById], references: [id], onDelete: Restrict)
+  revokedBy User? @relation("CapabilityGrantRevoker", fields: [revokedById], references: [id], onDelete: Restrict)
+
+  @@index([userId, capability, revokedAt])
+  @@index([scopeType, scopeId])
+  @@index([expiresAt])
+}
+
+model CreatorProfile {
+  id          String               @id @default(uuid()) @db.Uuid
+  userId      String               @unique @db.Uuid
+  publicName  String               @db.VarChar(120)
+  biography   String?              @db.VarChar(2000)
+  publicLinks Json?
+  status      CreatorProfileStatus @default(ACTIVE)
+  createdAt   DateTime             @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime             @updatedAt @db.Timestamptz(6)
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  products Product[]
+
+  @@index([status])
+}
+
+model Category {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @db.VarChar(120)
+  slug        String   @unique @db.VarChar(140)
+  description String?  @db.VarChar(1000)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(6)
+
+  listings Listing[]
+
+  @@index([isActive, name])
+}
+
+model Product {
+  id               String   @id @default(uuid()) @db.Uuid
+  creatorProfileId String   @db.Uuid
+  name             String   @db.VarChar(180)
+  createdAt        DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime @updatedAt @db.Timestamptz(6)
+
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Restrict)
+  versions       ProductVersion[]
+  listing        Listing?
+
+  @@index([creatorProfileId])
+}
+
+model ProductVersion {
+  id          String   @id @default(uuid()) @db.Uuid
+  productId   String   @db.Uuid
+  versionLabel String  @db.VarChar(80)
+  releaseNotes String? @db.VarChar(4000)
+  technicalMetadata Json?
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+
+  product Product            @relation(fields: [productId], references: [id], onDelete: Restrict)
+  revisions ListingRevision[]
+
+  @@unique([productId, versionLabel])
+  @@index([productId, createdAt])
+}
+
+model Listing {
+  id                       String        @id @default(uuid()) @db.Uuid
+  productId                String        @unique @db.Uuid
+  categoryId               String        @db.Uuid
+  slug                     String        @unique @db.VarChar(180)
+  status                   ListingStatus @default(DRAFT)
+  acceptsInquiries         Boolean       @default(false)
+  currentPublishedRevisionId String?     @db.Uuid
+  suspendedAt              DateTime?     @db.Timestamptz(6)
+  suspensionReason         String?       @db.VarChar(1000)
+  createdAt                DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt                DateTime      @updatedAt @db.Timestamptz(6)
+
+  product                 Product           @relation(fields: [productId], references: [id], onDelete: Restrict)
+  category                Category          @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  revisions               ListingRevision[] @relation("ListingRevisions")
+  currentPublishedRevision ListingRevision? @relation("CurrentPublishedRevision", fields: [currentPublishedRevisionId], references: [id], onDelete: SetNull)
+  submissions             ListingSubmission[]
+  publications            ListingPublication[]
+  conflicts               ListingConflict[]
+  inquiries               Inquiry[]
+
+  @@index([status, categoryId])
+  @@index([acceptsInquiries, status])
+}
+
+model ListingRevision {
+  id               String               @id @default(uuid()) @db.Uuid
+  listingId        String               @db.Uuid
+  productVersionId String?              @db.Uuid
+  revisionNumber   Int
+  status           ListingRevisionStatus @default(DRAFT)
+  content          Json
+  createdByUserId  String               @db.Uuid
+  submittedAt      DateTime?            @db.Timestamptz(6)
+  createdAt        DateTime             @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime             @updatedAt @db.Timestamptz(6)
+
+  listing            Listing             @relation("ListingRevisions", fields: [listingId], references: [id], onDelete: Restrict)
+  productVersion     ProductVersion?     @relation(fields: [productVersionId], references: [id], onDelete: SetNull)
+  createdBy          User                @relation("RevisionCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  rightsDeclaration RightsDeclaration?
+  submission         ListingSubmission?
+  currentForListings Listing[]           @relation("CurrentPublishedRevision")
+  publications       ListingPublication[]
+
+  @@unique([listingId, revisionNumber])
+  @@index([listingId, status, createdAt])
+}
+
+model RightsDeclaration {
+  id                String   @id @default(uuid()) @db.Uuid
+  revisionId        String   @unique @db.Uuid
+  declaredByUserId  String   @db.Uuid
+  declarationVersion String  @db.VarChar(40)
+  declarationText   String   @db.VarChar(4000)
+  context           Json?
+  acceptedAt        DateTime @default(now()) @db.Timestamptz(6)
+
+  revision    ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
+  declaredBy User            @relation(fields: [declaredByUserId], references: [id], onDelete: Restrict)
+
+  @@index([declaredByUserId, acceptedAt])
+}
+
+model ListingSubmission {
+  id                   String           @id @default(uuid()) @db.Uuid
+  listingId            String           @db.Uuid
+  revisionId           String           @unique @db.Uuid
+  submittedByUserId    String           @db.Uuid
+  assignedReviewerUserId String?        @db.Uuid
+  status               SubmissionStatus @default(SUBMITTED)
+  submittedAt          DateTime         @default(now()) @db.Timestamptz(6)
+  assignedAt           DateTime?        @db.Timestamptz(6)
+
+  listing          Listing          @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  revision         ListingRevision  @relation(fields: [revisionId], references: [id], onDelete: Restrict)
+  submittedBy      User             @relation("SubmissionCreator", fields: [submittedByUserId], references: [id], onDelete: Restrict)
+  assignedReviewer User?            @relation("SubmissionReviewer", fields: [assignedReviewerUserId], references: [id], onDelete: Restrict)
+  decisions        ReviewDecision[]
+
+  @@index([status, submittedAt])
+  @@index([assignedReviewerUserId, status])
+}
+
+model ReviewDecision {
+  id             String        @id @default(uuid()) @db.Uuid
+  submissionId   String        @db.Uuid
+  reviewerUserId String        @db.Uuid
+  outcome        ReviewOutcome
+  reasonCode     String?       @db.VarChar(80)
+  explanation    String        @db.VarChar(4000)
+  checklist      Json?
+  policyVersion  String        @db.VarChar(40)
+  createdAt      DateTime      @default(now()) @db.Timestamptz(6)
+
+  submission ListingSubmission @relation(fields: [submissionId], references: [id], onDelete: Restrict)
+  reviewer   User              @relation(fields: [reviewerUserId], references: [id], onDelete: Restrict)
+
+  @@index([submissionId, createdAt])
+  @@index([reviewerUserId, createdAt])
+}
+
+model ListingPublication {
+  id             String    @id @default(uuid()) @db.Uuid
+  listingId      String    @db.Uuid
+  revisionId     String    @db.Uuid
+  publisherUserId String   @db.Uuid
+  publishedAt    DateTime  @default(now()) @db.Timestamptz(6)
+  unpublishedAt  DateTime? @db.Timestamptz(6)
+  reason         String?   @db.VarChar(1000)
+
+  listing   Listing         @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  revision  ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
+  publisher User            @relation(fields: [publisherUserId], references: [id], onDelete: Restrict)
+
+  @@index([listingId, publishedAt])
+  @@index([revisionId])
+}
+
+model ListingConflict {
+  id                 String    @id @default(uuid()) @db.Uuid
+  listingId          String    @db.Uuid
+  conflictedUserId   String    @db.Uuid
+  recordedByUserId   String    @db.Uuid
+  reason             String    @db.VarChar(1000)
+  createdAt          DateTime  @default(now()) @db.Timestamptz(6)
+  resolvedAt         DateTime? @db.Timestamptz(6)
+
+  listing       Listing @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  conflictedUser User   @relation("ConflictedUser", fields: [conflictedUserId], references: [id], onDelete: Restrict)
+  recordedBy    User    @relation("ConflictRecorder", fields: [recordedByUserId], references: [id], onDelete: Restrict)
+
+  @@index([listingId, conflictedUserId, resolvedAt])
+}
+
+model Inquiry {
+  id                       String        @id @default(uuid()) @db.Uuid
+  buyerId                  String        @db.Uuid
+  listingId                String        @db.Uuid
+  listingRevisionId        String        @db.Uuid
+  routedCreatorUserId      String        @db.Uuid
+  assignedSupportUserId    String?       @db.Uuid
+  status                   InquiryStatus @default(SUBMITTED)
+  buyerDisplayNameSnapshot String        @db.VarChar(120)
+  productNameSnapshot      String        @db.VarChar(180)
+  productVersionSnapshot   String?       @db.VarChar(80)
+  idempotencyKey           String?       @db.VarChar(128)
+  createdAt                DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt                DateTime      @updatedAt @db.Timestamptz(6)
+  closedAt                 DateTime?     @db.Timestamptz(6)
+  withdrawnAt              DateTime?     @db.Timestamptz(6)
+
+  buyer           User                @relation("InquiryBuyer", fields: [buyerId], references: [id], onDelete: Restrict)
+  listing         Listing             @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  listingRevision ListingRevision     @relation(fields: [listingRevisionId], references: [id], onDelete: Restrict)
+  routedCreator   User                @relation("InquiryRoutedCreator", fields: [routedCreatorUserId], references: [id], onDelete: Restrict)
+  assignedSupport User?               @relation("InquiryAssignedSupport", fields: [assignedSupportUserId], references: [id], onDelete: Restrict)
+  messages        InquiryMessage[]
+  transitions     InquiryTransition[]
+  supportHistory  SupportAssignment[]
+
+  @@unique([buyerId, idempotencyKey])
+  @@index([buyerId, status, createdAt])
+  @@index([routedCreatorUserId, status, createdAt])
+  @@index([assignedSupportUserId, status, createdAt])
+  @@index([listingId, createdAt])
+}
+
+model InquiryMessage {
+  id             String           @id @default(uuid()) @db.Uuid
+  inquiryId      String           @db.Uuid
+  authorUserId   String?          @db.Uuid
+  authorType     InquiryActorType
+  body           String           @db.VarChar(10000)
+  idempotencyKey String?          @db.VarChar(128)
+  createdAt      DateTime         @default(now()) @db.Timestamptz(6)
+
+  inquiry  Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
+  author   User?   @relation(fields: [authorUserId], references: [id], onDelete: Restrict)
+
+  @@unique([inquiryId, idempotencyKey])
+  @@index([inquiryId, createdAt])
+  @@index([authorUserId, createdAt])
+}
+
+model InquiryTransition {
+  id            String           @id @default(uuid()) @db.Uuid
+  inquiryId     String           @db.Uuid
+  fromStatus    InquiryStatus?
+  toStatus      InquiryStatus
+  action        InquiryAction
+  actorUserId   String?          @db.Uuid
+  actorType     InquiryActorType
+  reason        String?          @db.VarChar(1000)
+  createdAt     DateTime         @default(now()) @db.Timestamptz(6)
+
+  inquiry Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
+  actor   User?   @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([inquiryId, createdAt])
+  @@index([actorUserId, createdAt])
+}
+
+model SupportAssignment {
+  id               String    @id @default(uuid()) @db.Uuid
+  inquiryId        String    @db.Uuid
+  assigneeUserId   String    @db.Uuid
+  assignedByUserId String    @db.Uuid
+  reason           String    @db.VarChar(1000)
+  assignedAt       DateTime  @default(now()) @db.Timestamptz(6)
+  endedAt          DateTime? @db.Timestamptz(6)
+
+  inquiry    Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
+  assignee   User    @relation("SupportAssignee", fields: [assigneeUserId], references: [id], onDelete: Restrict)
+  assignedBy User    @relation("SupportAssigner", fields: [assignedByUserId], references: [id], onDelete: Restrict)
+
+  @@index([inquiryId, endedAt])
+  @@index([assigneeUserId, endedAt])
+}
+
+model AuditEvent {
+  id           String   @id @default(uuid()) @db.Uuid
+  actorUserId  String?  @db.Uuid
+  action       String   @db.VarChar(120)
+  resourceType String   @db.VarChar(80)
+  resourceId   String   @db.VarChar(180)
+  reason       String?  @db.VarChar(1000)
+  metadata     Json?
+  createdAt    DateTime @default(now()) @db.Timestamptz(6)
+
+  actor User? @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([resourceType, resourceId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([action, createdAt])
+}
