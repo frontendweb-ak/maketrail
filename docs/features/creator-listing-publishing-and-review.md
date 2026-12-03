@@ -76,7 +76,9 @@ The editor should capture, where applicable to the selected category:
 - Ownership/distribution-rights declaration and any requested supporting evidence.
 - Required policy acknowledgements and confirmation that submitted material may be reviewed and displayed under the platform's publishing terms.
 
-D-11 approves selecting one narrow initial category using buyer demand, credible product supply/rights paths and review capacity; the category itself is not yet selected. Its required/optional field matrix must be category-specific. Do not make every optional field mandatory. A creator must be able to save an incomplete draft and see what prevents submission.
+D-11 approves selecting one narrow initial category using buyer demand, credible product supply/rights paths and review capacity. The first launch category is **Developer Tools**: software products, developer utilities, SDKs, APIs, templates, plugins and related digital tools. Its submission requirements are category-specific; do not make every optional field mandatory. A creator can save an incomplete draft and see the exact blockers preventing submission.
+
+For the first Developer Tools release, submission requires: product summary, problem/use case, target audience, detailed description, at least one technology tag, at least one supported environment, product version, identifiable license name and authoritative license URL, price model (and amount/currency for fixed-price offers), delivery method, support scope, maintenance status, explicit rights declaration, and creator-terms acceptance. Demo and documentation URLs, dependencies, prerequisites, limitations, and release notes remain optional unless a later category policy makes them mandatory.
 
 ### 5.3 Rights and license declarations
 
@@ -335,7 +337,7 @@ Before release:
 
 ## 16. Approval boundary
 
-This is a proposed feature specification, not an approved implementation task. It does not authorize identity verification, KYC/KYB, repository OAuth, evidence-upload infrastructure, code scanning/execution, payment onboarding, a physical database schema, or deployment. D-01, D-04–D-07 and D-11–D-12 are approved product policies. Creator eligibility implementation, category-specific field matrix, legal review of license/terms, reviewer conflict controls, suspension procedures, appeals and named operational ownership remain to be completed before engineering/launch. The separation of reviewer approval from publication is approved in decision 0002.
+The inquiry-first MVP implementation is authorized within the existing approved repository scope. This feature specification does not authorize identity verification, KYC/KYB, repository OAuth, evidence-upload infrastructure, code scanning/execution, payment onboarding, or public launch. D-01, D-04–D-07 and D-11–D-12 are approved product policies; Developer Tools is the selected first launch category. Legal review of license/terms, reviewer conflict controls, suspension procedures, appeals and named operational ownership remain launch gates. The separation of reviewer approval from publication is approved in decision 0002.
 
 ## Related documents
 
@@ -356,7 +358,7 @@ This is a proposed feature specification, not an approved implementation task. I
 - **Suspension (D-04):** public visibility and new inquiry creation stop immediately. Existing inquiries follow risk-based support disposition; no automatic successor transfer.
 - **Access changes (D-06):** former creator access is revoked. Open cases move to assigned support. A successor receives only explicitly reassigned, scoped access after relationship verification and privacy review; buyer notice/consent policy must be implemented.
 - **Staff conflicts (D-07):** no conflicted self-review/self-publication; support remains assigned-case only; exceptional administrator access is reasoned, audited and reviewable.
-- **Category (D-11):** a single narrow category is the approved selection principle, not a selected category. Product evidence and category-specific mandatory fields remain outstanding.
+- **Category (D-11):** Developer Tools is selected as the first launch category; its first-release mandatory submission fields are defined in section 5.2.
 - **License (D-12):** authoritative creator-declared license terms are primary; platform explanation is non-authoritative. Legal review remains a launch gate.
 
 No item above approves an application build, physical schema, upload/execution environment, or public launch.
