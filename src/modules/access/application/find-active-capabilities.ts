@@ -9,21 +9,25 @@ export interface CapabilityGrantScope {
   scopeId: string | null;
 }
 
+export interface ActiveCapabilityGrant extends CapabilityGrantScope {
+  capability: Capability;
+}
+
 /**
  * Reads only currently active grants for the requested actor, capabilities and
  * explicit resource scopes. Callers must derive scope IDs from trusted records,
  * never request payloads. Role assignment is intentionally outside this helper.
  */
-export async function findActiveCapabilities(
+export async function findActiveCapabilityGrants(
   tx: Prisma.TransactionClient,
   userId: string,
   capabilities: readonly Capability[],
   scopes: readonly CapabilityGrantScope[],
   now = new Date(),
-): Promise<Set<Capability>> {
-  if (capabilities.length === 0 || scopes.length === 0) return new Set();
+): Promise<ActiveCapabilityGrant[]> {
+  if (capabilities.length === 0 || scopes.length === 0) return [];
 
-  const grants = await tx.capabilityGrant.findMany({
+  return tx.capabilityGrant.findMany({
     where: {
       userId,
       capability: { in: [...capabilities] },
@@ -31,9 +35,18 @@ export async function findActiveCapabilities(
       AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] }],
       OR: scopes.map(({ scopeType, scopeId }) => ({ scopeType, scopeId })),
     },
-    select: { capability: true },
+    select: { capability: true, scopeType: true, scopeId: true },
   });
+}
 
+export async function findActiveCapabilities(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  capabilities: readonly Capability[],
+  scopes: readonly CapabilityGrantScope[],
+  now = new Date(),
+): Promise<Set<Capability>> {
+  const grants = await findActiveCapabilityGrants(tx, userId, capabilities, scopes, now);
   return new Set(grants.map(({ capability }) => capability));
 }
 
