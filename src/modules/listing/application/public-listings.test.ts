@@ -48,7 +48,6 @@ describe("public listing read models", () => {
 
     expect(findMany).not.toHaveBeenCalled();
   });
-});
 
   describe("public response projection", () => {
     it("projects only allow-listed fields from the current published revision", async () => {
