@@ -1,6 +1,7 @@
 import { Prisma, type InquiryStatus, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 import { decideInquiryTransition } from "../domain/inquiry";
+import { hasActiveCapability } from "../../access/application/find-active-capabilities";
 
 const respondSchema = z.object({
   inquiryId: z.string().uuid(),
@@ -84,23 +85,20 @@ export async function respondToInquiry(
       throw new RespondToInquiryError("INQUIRY_NOT_ASSIGNED");
     }
 
-    const now = new Date();
-    const grant = await tx.capabilityGrant.findFirst({
-      where: {
-        userId: creator.id,
-        capability: "CREATOR_RESPOND_TO_ROUTED_INQUIRY",
-        revokedAt: null,
-        AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] }],
-        OR: [
-          { scopeType: "PLATFORM", scopeId: null },
-          { scopeType: "CREATOR_PROFILE", scopeId: creator.creatorProfile.id },
-          { scopeType: "LISTING", scopeId: inquiry.listing.id },
-          { scopeType: "INQUIRY", scopeId: inquiry.id },
-        ],
-      },
-      select: { id: true },
-    });
-    if (!grant) throw new RespondToInquiryError("RESPONSE_PERMISSION_REQUIRED");
+    const hasResponseCapability = await hasActiveCapability(
+      tx,
+      creator.id,
+      "CREATOR_RESPOND_TO_ROUTED_INQUIRY",
+      [
+        { scopeType: "PLATFORM", scopeId: null },
+        { scopeType: "CREATOR_PROFILE", scopeId: creator.creatorProfile.id },
+        { scopeType: "LISTING", scopeId: inquiry.listing.id },
+        { scopeType: "INQUIRY", scopeId: inquiry.id },
+      ],
+    );
+    if (!hasResponseCapability) {
+      throw new RespondToInquiryError("RESPONSE_PERMISSION_REQUIRED");
+    }
 
     const decision = decideInquiryTransition(
       {
