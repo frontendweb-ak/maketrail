@@ -37,6 +37,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
+      - name: Export generated dependency lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: pnpm-lockfile
+          path: pnpm-lock.yaml
+          retention-days: 1
+
       - name: Validate Prisma schema
         run: pnpm db:validate
 
