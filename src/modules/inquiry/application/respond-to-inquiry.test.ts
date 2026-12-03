@@ -5,7 +5,7 @@ import { respondToInquiry, RespondToInquiryError } from "./respond-to-inquiry";
 const tx = {
   user: { findUnique: vi.fn() },
   inquiry: { findUnique: vi.fn(), updateMany: vi.fn() },
-  capabilityGrant: { findFirst: vi.fn() },
+  capabilityGrant: { findMany: vi.fn() },
   inquiryMessage: { create: vi.fn() },
   inquiryTransition: { create: vi.fn() },
   auditEvent: { create: vi.fn() },
@@ -38,7 +38,7 @@ function setup() {
       product: { creatorProfile: { id: profileId, userId: creatorId, status: "ACTIVE" } },
     },
   });
-  tx.capabilityGrant.findFirst.mockResolvedValue({ id: "grant-1" });
+  tx.capabilityGrant.findMany.mockResolvedValue([{ capability: "CREATOR_RESPOND_TO_ROUTED_INQUIRY" }]);
   tx.inquiry.updateMany.mockResolvedValue({ count: 1 });
   tx.inquiryMessage.create.mockResolvedValue({ id: "message-1" });
   tx.inquiryTransition.create.mockResolvedValue({});
@@ -77,10 +77,10 @@ describe("respondToInquiry", () => {
   it("limits response authorization to active grants for the exact creator and resource scopes", async () => {
     await respondToInquiry(db, creatorId, input);
 
-    expect(tx.capabilityGrant.findFirst).toHaveBeenCalledWith({
+    expect(tx.capabilityGrant.findMany).toHaveBeenCalledWith({
       where: {
         userId: creatorId,
-        capability: "CREATOR_RESPOND_TO_ROUTED_INQUIRY",
+        capability: { in: ["CREATOR_RESPOND_TO_ROUTED_INQUIRY"] },
         revokedAt: null,
         AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: expect.any(Date) } }] }],
         OR: [
@@ -90,7 +90,7 @@ describe("respondToInquiry", () => {
           { scopeType: "INQUIRY", scopeId: inquiryId },
         ],
       },
-      select: { id: true },
+      select: { capability: true },
     });
   });
 
@@ -115,7 +115,7 @@ describe("respondToInquiry", () => {
   });
 
   it("requires an active response capability grant", async () => {
-    tx.capabilityGrant.findFirst.mockResolvedValue(null);
+    tx.capabilityGrant.findMany.mockResolvedValue([]);
     await expect(respondToInquiry(db, creatorId, input)).rejects.toBeInstanceOf(
       RespondToInquiryError,
     );
