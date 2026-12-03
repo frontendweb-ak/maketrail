@@ -9,36 +9,31 @@ const catalogQuerySchema = z.object({
   afterListingId: z.string().uuid().optional(),
 }).strict();
 
-const publicContentKeys = [
-  "summary",
-  "problemUseCase",
-  "audience",
-  "description",
-  "technologyTags",
-  "supportedEnvironments",
-  "dependencies",
-  "prerequisites",
-  "limitations",
-  "demoUrl",
-  "documentationUrl",
-  "licenseName",
-  "licenseUrl",
-  "priceModel",
-  "priceAmount",
-  "currency",
-  "deliveryMethod",
-  "supportScope",
-  "maintenanceStatus",
-] as const;
+const publicContentSchema = z.object({
+  summary: z.string().max(300).optional(),
+  problemUseCase: z.string().max(2_000).optional(),
+  audience: z.string().max(500).optional(),
+  description: z.string().max(8_000).optional(),
+  technologyTags: z.array(z.string().min(1).max(60)).max(30).optional(),
+  supportedEnvironments: z.array(z.string().min(1).max(120)).max(30).optional(),
+  dependencies: z.array(z.string().min(1).max(180)).max(50).optional(),
+  prerequisites: z.string().max(2_000).optional(),
+  limitations: z.string().max(2_000).optional(),
+  demoUrl: z.string().url().refine((value) => value.startsWith("https://")).optional(),
+  documentationUrl: z.string().url().refine((value) => value.startsWith("https://")).optional(),
+  licenseName: z.string().max(160).optional(),
+  licenseUrl: z.string().url().refine((value) => value.startsWith("https://")).optional(),
+  priceModel: z.enum(["FREE", "FIXED_PRICE", "QUOTE_REQUIRED", "UNDISCLOSED"]).optional(),
+  priceAmount: z.number().finite().nonnegative().optional(),
+  currency: z.string().regex(/^[A-Z]{3}$/).optional(),
+  deliveryMethod: z.string().max(500).optional(),
+  supportScope: z.string().max(1_000).optional(),
+  maintenanceStatus: z.string().max(300).optional(),
+}).strip();
 
 function toPublicContent(value: unknown): Record<string, unknown> {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return {};
-  const source = value as Record<string, unknown>;
-  return Object.fromEntries(
-    publicContentKeys
-      .filter((key) => source[key] !== undefined)
-      .map((key) => [key, source[key]]),
-  );
+  const parsed = publicContentSchema.safeParse(value);
+  return parsed.success ? parsed.data : {};
 }
 
 const publicEligibilityWhere = {
