@@ -1,6 +1,7 @@
 import { Prisma, type InquiryStatus, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 import { decideInquiryTransition } from "../domain/inquiry";
+import { findActiveCapabilities } from "../../access/application/find-active-capabilities";
 
 const createInquiryInputSchema = z.object({
   listingSlug: z.string().trim().min(1).max(180),
@@ -167,32 +168,17 @@ export async function createInquiry(
         throw new CreateInquiryError("CREATOR_UNAVAILABLE");
       }
 
-      const activeCreatorGrants = await tx.capabilityGrant.findMany({
-        where: {
-          userId: creator.id,
-          capability: {
-            in: [
-              "CREATOR_MANAGE_OWN_LISTING",
-              "CREATOR_RESPOND_TO_ROUTED_INQUIRY",
-            ],
-          },
-          revokedAt: null,
-          AND: [{
-            OR: [
-              { expiresAt: null },
-              { expiresAt: { gt: now } },
-            ],
-          }],
-          OR: [
-            { scopeType: "PLATFORM", scopeId: null },
-            { scopeType: "CREATOR_PROFILE", scopeId: creatorProfile.id },
-            { scopeType: "LISTING", scopeId: listing.id },
-          ],
-        },
-        select: { capability: true },
-      });
-
-      const grantedCapabilities = new Set(activeCreatorGrants.map((grant) => grant.capability));
+      const grantedCapabilities = await findActiveCapabilities(
+        tx,
+        creator.id,
+        ["CREATOR_MANAGE_OWN_LISTING", "CREATOR_RESPOND_TO_ROUTED_INQUIRY"],
+        [
+          { scopeType: "PLATFORM", scopeId: null },
+          { scopeType: "CREATOR_PROFILE", scopeId: creatorProfile.id },
+          { scopeType: "LISTING", scopeId: listing.id },
+        ],
+        now,
+      );
       const creatorCanRespond =
         grantedCapabilities.has("CREATOR_MANAGE_OWN_LISTING") &&
         grantedCapabilities.has("CREATOR_RESPOND_TO_ROUTED_INQUIRY");
