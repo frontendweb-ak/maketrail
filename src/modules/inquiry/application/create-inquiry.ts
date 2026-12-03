@@ -113,35 +113,36 @@ export async function createInquiry(
 
   try {
     return await db.$transaction(async (tx) => {
+      // Account status is checked before idempotent replay as well as creation.
+      // A suspended/closed buyer must not retrieve prior inquiry data by replaying
+      // a previously valid idempotency key.
+      const buyer = await tx.user.findUnique({ where: { id: buyerId.data } });
+      if (!buyer || buyer.status !== "ACTIVE") {
+        throw new CreateInquiryError("BUYER_UNAVAILABLE");
+      }
+
       const existing = await findExisting(tx);
       if (existing) {
         assertSameIdempotentRequest(existing, input);
         return toResult(existing, false);
       }
 
-      const [buyer, listing] = await Promise.all([
-        tx.user.findUnique({ where: { id: buyerId.data } }),
-        tx.listing.findUnique({
-          where: { slug: input.listingSlug },
-          include: {
-            category: true,
-            product: {
-              include: {
-                creatorProfile: {
-                  include: { user: true },
-                },
+      const listing = await tx.listing.findUnique({
+        where: { slug: input.listingSlug },
+        include: {
+          category: true,
+          product: {
+            include: {
+              creatorProfile: {
+                include: { user: true },
               },
             },
-            currentPublishedRevision: {
-              include: { productVersion: true },
-            },
           },
-        }),
-      ]);
-
-      if (!buyer || buyer.status !== "ACTIVE") {
-        throw new CreateInquiryError("BUYER_UNAVAILABLE");
-      }
+          currentPublishedRevision: {
+            include: { productVersion: true },
+          },
+        },
+      });
 
       if (
         !listing ||
@@ -274,6 +275,16 @@ export async function createInquiry(
     });
   } catch (error) {
     if (input.idempotencyKey && isUniqueConstraintError(error)) {
+      // A concurrent request may have won the unique-key race. Re-check account
+      // status outside the rolled-back transaction before returning its result.
+      const buyer = await db.user.findUnique({
+        where: { id: buyerId.data },
+        select: { status: true },
+      });
+      if (!buyer || buyer.status !== "ACTIVE") {
+        throw new CreateInquiryError("BUYER_UNAVAILABLE");
+      }
+
       const existing = await findExisting(db);
       if (existing) {
         assertSameIdempotentRequest(existing, input);
