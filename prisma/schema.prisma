@@ -21,6 +21,7 @@ enum CreatorProfileStatus {
 
 enum Capability {
   CREATOR_MANAGE_OWN_LISTING
+  CREATOR_RESPOND_TO_ROUTED_INQUIRY
   REVIEWER_REVIEW_ASSIGNED_SUBMISSION
   PUBLISHER_PUBLISH_APPROVED_REVISION
   SUPPORT_HANDLE_ASSIGNED_CASE
@@ -116,6 +117,8 @@ model User {
   grantsGiven            CapabilityGrant[]  @relation("CapabilityGrantGrantor")
   grantsRevoked          CapabilityGrant[]  @relation("CapabilityGrantRevoker")
   revisionsCreated       ListingRevision[]  @relation("RevisionCreator")
+  rightsDeclarations     RightsDeclaration[]
+  rightsEvidenceSubmitted RightsEvidence[]
   submissionsCreated     ListingSubmission[] @relation("SubmissionCreator")
   submissionsAssigned    ListingSubmission[] @relation("SubmissionReviewer")
   reviewDecisions        ReviewDecision[]
@@ -273,6 +276,8 @@ model ListingRevision {
   submission         ListingSubmission?
   currentForListings Listing[]           @relation("CurrentPublishedRevision")
   publications       ListingPublication[]
+  inquiries          Inquiry[]
+  rightsEvidence     RightsEvidence[]
 
   @@unique([listingId, revisionNumber])
   @@index([listingId, status, createdAt])
@@ -291,6 +296,22 @@ model RightsDeclaration {
   declaredBy User            @relation(fields: [declaredByUserId], references: [id], onDelete: Restrict)
 
   @@index([declaredByUserId, acceptedAt])
+}
+
+model RightsEvidence {
+  id               String   @id @default(uuid()) @db.Uuid
+  revisionId       String   @db.Uuid
+  submittedByUserId String  @db.Uuid
+  label            String   @db.VarChar(180)
+  referenceUrl     String   @db.VarChar(2000)
+  description      String?  @db.VarChar(2000)
+  createdAt        DateTime @default(now()) @db.Timestamptz(6)
+
+  revision   ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
+  submittedBy User          @relation(fields: [submittedByUserId], references: [id], onDelete: Restrict)
+
+  @@index([revisionId, createdAt])
+  @@index([submittedByUserId, createdAt])
 }
 
 model ListingSubmission {
