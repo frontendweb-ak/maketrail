@@ -53,7 +53,7 @@ describe("saveListingDraft", () => {
         }),
       },
       capabilityGrant: {
-        findMany: vi.fn().mockResolvedValue([{ id: "grant-1" }]),
+        findMany: vi.fn().mockResolvedValue([{ capability: "CREATOR_MANAGE_OWN_LISTING" }]),
       },
       listing: {
         findFirst: vi.fn().mockResolvedValue({ id: listingId }),
