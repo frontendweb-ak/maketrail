@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { hasActiveCapability } from "../../access/application/find-active-capabilities";
 
 const httpsUrlSchema = z.string().url().max(2_000).refine(
   (value) => value.startsWith("https://"),
@@ -83,26 +84,18 @@ export async function createListingDraft(
         throw new CreateListingDraftError("CREATOR_UNAVAILABLE");
       }
 
-      const grants = await tx.capabilityGrant.findMany({
-        where: {
-          userId: user.id,
-          capability: "CREATOR_MANAGE_OWN_LISTING",
-          revokedAt: null,
-          AND: [{
-            OR: [
-              { expiresAt: null },
-              { expiresAt: { gt: now } },
-            ],
-          }],
-          OR: [
-            { scopeType: "PLATFORM", scopeId: null },
-            { scopeType: "CREATOR_PROFILE", scopeId: user.creatorProfile.id },
-          ],
-        },
-        select: { id: true },
-      });
+      const canManageListings = await hasActiveCapability(
+        tx,
+        user.id,
+        "CREATOR_MANAGE_OWN_LISTING",
+        [
+          { scopeType: "PLATFORM", scopeId: null },
+          { scopeType: "CREATOR_PROFILE", scopeId: user.creatorProfile.id },
+        ],
+        now,
+      );
 
-      if (grants.length === 0) {
+      if (!canManageListings) {
         throw new CreateListingDraftError("CREATOR_CAPABILITY_REQUIRED");
       }
 
