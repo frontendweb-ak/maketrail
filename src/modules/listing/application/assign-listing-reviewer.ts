@@ -91,7 +91,8 @@ export async function assignListingReviewer(
     if (
       !submission ||
       !["SUBMITTED", "IN_REVIEW"].includes(submission.status) ||
-      !["SUBMITTED", "IN_REVIEW"].includes(submission.revision.status)
+      !["SUBMITTED", "IN_REVIEW"].includes(submission.revision.status) ||
+      submission.listing.status !== "IN_REVIEW"
     ) {
       throw new AssignReviewerError("SUBMISSION_NOT_ASSIGNABLE");
     }
@@ -130,10 +131,11 @@ export async function assignListingReviewer(
     });
     if (updated.count !== 1) throw new AssignReviewerError("SUBMISSION_NOT_ASSIGNABLE");
 
-    await tx.listingRevision.updateMany({
+    const revisionUpdate = await tx.listingRevision.updateMany({
       where: { id: submission.revision.id, status: { in: ["SUBMITTED", "IN_REVIEW"] } },
       data: { status: "IN_REVIEW" },
     });
+    if (revisionUpdate.count !== 1) throw new AssignReviewerError("SUBMISSION_NOT_ASSIGNABLE");
 
     await tx.auditEvent.create({
       data: {
