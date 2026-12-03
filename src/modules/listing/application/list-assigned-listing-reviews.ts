@@ -1,5 +1,6 @@
 import { type PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { findActiveCapabilityGrants } from "../../access/application/find-active-capabilities";
 
 const reviewerQueueInputSchema = z.object({
   limit: z.number().int().min(1).max(50).default(20),
@@ -34,19 +35,6 @@ export async function listAssignedListingReviews(
   if (!reviewer || reviewer.status !== "ACTIVE") {
     throw new ListAssignedReviewsError("REVIEWER_UNAVAILABLE");
   }
-
-  const now = new Date();
-  const platformGrant = await db.capabilityGrant.findFirst({
-    where: {
-      userId: reviewer.id,
-      capability: "REVIEWER_REVIEW_ASSIGNED_SUBMISSION",
-      scopeType: "PLATFORM",
-      scopeId: null,
-      revokedAt: null,
-      OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-    },
-    select: { id: true },
-  });
 
   const page = await db.listingSubmission.findMany({
     where: {
@@ -118,20 +106,20 @@ export async function listAssignedListingReviews(
   const candidates = page.slice(0, parsed.data.limit);
   const listingIds = candidates.map((item) => item.listing.id);
 
-  const [listingGrants, conflicts] = await Promise.all([
-    platformGrant || listingIds.length === 0
+  const now = new Date();
+  const [grants, conflicts] = await Promise.all([
+    listingIds.length === 0
       ? Promise.resolve([])
-      : db.capabilityGrant.findMany({
-          where: {
-            userId: reviewer.id,
-            capability: "REVIEWER_REVIEW_ASSIGNED_SUBMISSION",
-            scopeType: "LISTING",
-            scopeId: { in: listingIds },
-            revokedAt: null,
-            OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-          },
-          select: { scopeId: true },
-        }),
+      : findActiveCapabilityGrants(
+          db,
+          reviewer.id,
+          ["REVIEWER_REVIEW_ASSIGNED_SUBMISSION"],
+          [
+            { scopeType: "PLATFORM", scopeId: null },
+            ...listingIds.map((scopeId) => ({ scopeType: "LISTING" as const, scopeId })),
+          ],
+          now,
+        ),
     listingIds.length === 0
       ? Promise.resolve([])
       : db.listingConflict.findMany({
@@ -144,13 +132,20 @@ export async function listAssignedListingReviews(
         }),
   ]);
 
-  const grantedListingIds = new Set(listingGrants.map((grant) => grant.scopeId));
+  const hasPlatformGrant = grants.some(
+    (grant) => grant.scopeType === "PLATFORM" && grant.scopeId === null,
+  );
+  const grantedListingIds = new Set(
+    grants
+      .filter((grant) => grant.scopeType === "LISTING")
+      .map((grant) => grant.scopeId),
+  );
   const conflictedListingIds = new Set(conflicts.map((conflict) => conflict.listingId));
 
   const items = candidates
     .filter((item) =>
       item.submittedByUserId !== reviewer.id &&
-      (platformGrant || grantedListingIds.has(item.listing.id)) &&
+      (hasPlatformGrant || grantedListingIds.has(item.listing.id)) &&
       !conflictedListingIds.has(item.listing.id)
     )
     .map(({ submittedByUserId: _submitter, ...item }) => item);
