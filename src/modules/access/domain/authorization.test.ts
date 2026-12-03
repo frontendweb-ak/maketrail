@@ -58,6 +58,7 @@ describe("resource authorization", () => {
     expect(canCreateInquiry(buyer, { ...publicListing, creatorId: "buyer_1" })).toBe(false);
     expect(canCreateInquiry({ ...buyer, roles: [] }, publicListing)).toBe(false);
   });
+
   it("allows a buyer to read only their own inquiry", () => {
     expect(canReadInquiry(buyer, {
       buyerId: "buyer_1",
@@ -77,6 +78,15 @@ describe("resource authorization", () => {
       routedCreatorId: "creator_1",
       assignedSupportId: null,
     })).toBe(true);
+    expect(canReadInquiry(
+      { userId: "creator_1", roles: [], capabilities: [] },
+      {
+        buyerId: "buyer_1",
+        routedCreatorId: "creator_1",
+        assignedSupportId: null,
+        creatorRespondCapabilityGranted: true,
+      },
+    )).toBe(true);
   });
 
   it("does not expose buyer contact data to a creator", () => {
@@ -84,11 +94,24 @@ describe("resource authorization", () => {
     expect(canReadBuyerContact(buyer, "buyer_1")).toBe(true);
   });
 
-  it("requires assigned reviewer, immutable review revision, no conflict and explicit capability", () => {
+  it("requires assigned reviewer, reviewable revision and no conflict", () => {
     expect(canReviewListing(reviewer, listing, false)).toBe(true);
     expect(canReviewListing(reviewer, { ...listing, reviewableRevisionId: null }, false)).toBe(false);
     expect(canReviewListing(reviewer, listing, true)).toBe(false);
     expect(canReviewListing({ ...reviewer, userId: "reviewer_2" }, listing, false)).toBe(false);
+  });
+
+  it("honors an explicitly verified listing-scoped reviewer grant without global role elevation", () => {
+    expect(canReviewListing(
+      { userId: "reviewer_1", roles: ["BUYER"], capabilities: [] },
+      { ...listing, reviewerCapabilityGranted: true },
+      false,
+    )).toBe(true);
+    expect(canReviewListing(
+      { userId: "reviewer_1", roles: ["BUYER"], capabilities: [] },
+      listing,
+      false,
+    )).toBe(false);
   });
 
   it("allows a multi-role operator to access only the currently assigned support case", () => {
@@ -102,6 +125,15 @@ describe("resource authorization", () => {
       routedCreatorId: "creator_1",
       assignedSupportId: "support_1",
     })).toBe(true);
+    expect(canReadInquiry(
+      { userId: "support_1", roles: ["BUYER"], capabilities: [] },
+      {
+        buyerId: "buyer_1",
+        routedCreatorId: "creator_1",
+        assignedSupportId: "support_1",
+        supportHandleCapabilityGranted: true,
+      },
+    )).toBe(true);
   });
 
   it("publishes only the exact approved revision with a separate publisher capability", () => {
@@ -109,5 +141,13 @@ describe("resource authorization", () => {
     expect(canPublishListing(reviewer, listing, false)).toBe(false);
     expect(canPublishListing(publisher, { ...listing, currentRevisionId: "rev_2" }, false)).toBe(false);
     expect(canPublishListing(publisher, { ...listing, suspended: true }, false)).toBe(false);
+  });
+
+  it("honors a verified listing-scoped publisher grant without global role elevation", () => {
+    expect(canPublishListing(
+      { userId: "publisher_1", roles: ["BUYER"], capabilities: [] },
+      { ...listing, publisherCapabilityGranted: true },
+      false,
+    )).toBe(true);
   });
 });
