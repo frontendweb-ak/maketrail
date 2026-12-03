@@ -43,7 +43,7 @@ describe("assignListingReviewer", () => {
   it("requires reviewer authority scoped to the exact listing", async () => {
     const tx = {
       user: { findUnique: vi.fn() },
-      capabilityGrant: { findFirst: vi.fn() },
+      capabilityGrant: { findMany: vi.fn() },
       listingSubmission: { findUnique: vi.fn() },
     };
     tx.user.findUnique
@@ -74,10 +74,10 @@ describe("assignListingReviewer", () => {
       reason: "Assign this submission for review",
     })).rejects.toMatchObject({ code: "REVIEWER_PERMISSION_REQUIRED" });
 
-    expect(tx.capabilityGrant.findFirst).toHaveBeenNthCalledWith(2, expect.objectContaining({
+    expect(tx.capabilityGrant.findMany).toHaveBeenNthCalledWith(2, expect.objectContaining({
       where: expect.objectContaining({
         userId: reviewerId,
-        capability: "REVIEWER_REVIEW_ASSIGNED_SUBMISSION",
+        capability: { in: ["REVIEWER_REVIEW_ASSIGNED_SUBMISSION"] },
         revokedAt: null,
         AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: expect.any(Date) } }] }],
         OR: [
