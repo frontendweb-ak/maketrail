@@ -3,7 +3,6 @@ import { z } from "zod";
 import { decideInquiryTransition } from "../domain/inquiry";
 
 const createInquiryInputSchema = z.object({
-  buyerId: z.string().uuid(),
   listingSlug: z.string().trim().min(1).max(180),
   message: z.string().trim().min(1).max(10_000),
   intendedUse: z.string().trim().max(1_000).nullable().optional(),
@@ -77,10 +76,12 @@ function assertSameIdempotentRequest(
  */
 export async function createInquiry(
   db: PrismaClient,
+  authenticatedBuyerId: string,
   untrustedInput: unknown,
 ): Promise<InquiryResult> {
+  const buyerId = z.string().uuid().safeParse(authenticatedBuyerId);
   const parsed = createInquiryInputSchema.safeParse(untrustedInput);
-  if (!parsed.success) throw new CreateInquiryError("INVALID_INPUT");
+  if (!buyerId.success || !parsed.success) throw new CreateInquiryError("INVALID_INPUT");
 
   const input = parsed.data;
   const now = new Date();
@@ -91,7 +92,7 @@ export async function createInquiry(
     return client.inquiry.findUnique({
       where: {
         buyerId_idempotencyKey: {
-          buyerId: input.buyerId,
+          buyerId: buyerId.data,
           idempotencyKey: input.idempotencyKey,
         },
       },
@@ -119,7 +120,7 @@ export async function createInquiry(
       }
 
       const [buyer, listing] = await Promise.all([
-        tx.user.findUnique({ where: { id: input.buyerId } }),
+        tx.user.findUnique({ where: { id: buyerId.data } }),
         tx.listing.findUnique({
           where: { slug: input.listingSlug },
           include: {
