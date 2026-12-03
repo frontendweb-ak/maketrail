@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { PrismaClient } from "@prisma/client";
 import {
   getDeveloperToolsSubmissionMissingFields,
+  getRevisionSubmissionBlocker,
   submitListing,
 } from "./submit-listing";
 
@@ -19,6 +20,42 @@ const completeContent = {
   supportScope: "Community support through the project issue tracker",
   maintenanceStatus: "Actively maintained",
 };
+
+describe("revision submission eligibility", () => {
+  it("allows the first revision when it is the latest", () => {
+    expect(getRevisionSubmissionBlocker({
+      revisionId: "revision-1",
+      revisionNumber: 1,
+      latestRevisionId: "revision-1",
+    })).toBeNull();
+  });
+
+  it("blocks a stale draft revision", () => {
+    expect(getRevisionSubmissionBlocker({
+      revisionId: "revision-1",
+      revisionNumber: 1,
+      latestRevisionId: "revision-2",
+    })).toBe("REVISION_NOT_LATEST");
+  });
+
+  it("allows resubmission only after the immediately previous revision requested changes", () => {
+    expect(getRevisionSubmissionBlocker({
+      revisionId: "revision-2",
+      revisionNumber: 2,
+      latestRevisionId: "revision-2",
+      previousRevisionStatus: "CHANGES_REQUESTED",
+      previousSubmissionStatus: "CHANGES_REQUESTED",
+    })).toBeNull();
+
+    expect(getRevisionSubmissionBlocker({
+      revisionId: "revision-2",
+      revisionNumber: 2,
+      latestRevisionId: "revision-2",
+      previousRevisionStatus: "APPROVED",
+      previousSubmissionStatus: "APPROVED",
+    })).toBe("RESUBMISSION_NOT_ELIGIBLE");
+  });
+});
 
 describe("Developer Tools listing submission readiness", () => {
   it("accepts a complete listing with a matching version", () => {
