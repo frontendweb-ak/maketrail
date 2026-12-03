@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { hasActiveCapability } from "../../access/application/find-active-capabilities";
 
 const submitListingSchema = z.object({
   listingId: z.string().uuid(),
@@ -124,25 +125,17 @@ export async function submitListing(
     }
     if (!user.creatorProfile.publicName.trim()) throw new SubmitListingError("PROFILE_INCOMPLETE");
 
-    const grants = await tx.capabilityGrant.findMany({
-      where: {
-        userId: user.id,
-        capability: "CREATOR_MANAGE_OWN_LISTING",
-        revokedAt: null,
-        AND: [{
-          OR: [
-            { expiresAt: null },
-            { expiresAt: { gt: now } },
-          ],
-        }],
-        OR: [
-          { scopeType: "PLATFORM", scopeId: null },
-          { scopeType: "CREATOR_PROFILE", scopeId: user.creatorProfile.id },
-        ],
-      },
-      select: { id: true },
-    });
-    if (grants.length === 0) throw new SubmitListingError("CREATOR_CAPABILITY_REQUIRED");
+    const canManageListings = await hasActiveCapability(
+      tx,
+      user.id,
+      "CREATOR_MANAGE_OWN_LISTING",
+      [
+        { scopeType: "PLATFORM", scopeId: null },
+        { scopeType: "CREATOR_PROFILE", scopeId: user.creatorProfile.id },
+      ],
+      now,
+    );
+    if (!canManageListings) throw new SubmitListingError("CREATOR_CAPABILITY_REQUIRED");
 
     const listing = await tx.listing.findFirst({
       where: {
