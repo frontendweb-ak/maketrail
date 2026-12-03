@@ -80,7 +80,10 @@ export async function assignListingReviewer(
       throw new AssignReviewerError("REVIEWER_SELF_CONFLICT");
     }
 
-    if (!await hasCapability(tx, reviewer.id, "REVIEWER_REVIEW_ASSIGNED_SUBMISSION", submission.listing.id)) {
+    if (!await hasActiveCapability(tx, reviewer.id, "REVIEWER_REVIEW_ASSIGNED_SUBMISSION", [
+      { scopeType: "PLATFORM", scopeId: null },
+      { scopeType: "LISTING", scopeId: submission.listing.id },
+    ])) {
       throw new AssignReviewerError("REVIEWER_PERMISSION_REQUIRED");
     }
 
