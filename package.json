@@ -33,6 +33,7 @@
     "eslint-config-next": "^15.5.0",
     "prisma": "^6.19.0",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0"
+    "vitest": "^3.2.0",
+    "@eslint/eslintrc": "^3.3.1"
   }
 }
