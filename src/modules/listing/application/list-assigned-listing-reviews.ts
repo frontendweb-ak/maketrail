@@ -52,9 +52,6 @@ export async function listAssignedListingReviews(
     where: {
       assignedReviewerUserId: reviewer.id,
       status: "IN_REVIEW",
-      ...(parsed.data.afterSubmissionId
-        ? { id: { not: parsed.data.afterSubmissionId } }
-        : {}),
       listing: {
         status: "IN_REVIEW",
         product: { creatorProfile: { userId: { not: reviewer.id } } },
