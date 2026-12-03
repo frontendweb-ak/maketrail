@@ -161,7 +161,7 @@ export async function getPublicListingBySlug(db: PrismaClient, untrustedSlug: un
         select: {
           name: true,
           creatorProfile: {
-            select: { publicName: true, biography: true },
+            select: { publicName: true },
           },
         },
       },
@@ -175,17 +175,7 @@ export async function getPublicListingBySlug(db: PrismaClient, untrustedSlug: un
           productVersion: {
             select: { versionLabel: true, releaseNotes: true },
           },
-          submission: {
-            select: {
-              decisions: {
-                where: { outcome: "APPROVE" },
-                orderBy: { createdAt: "desc" },
-                take: 1,
-                select: { createdAt: true },
-              },
-            },
-          },
-        },
+         },
       },
       acceptsInquiries: true,
     },
@@ -200,12 +190,10 @@ export async function getPublicListingBySlug(db: PrismaClient, untrustedSlug: un
     name: row.product.name,
     creator: {
       publicName: row.product.creatorProfile.publicName,
-      biography: row.product.creatorProfile.biography,
-    },
+     },
     category: row.category,
     version: revision.productVersion,
     content,
-    publicationReviewedAt: revision.submission?.decisions[0]?.createdAt ?? null,
-    acceptsInquiries: row.acceptsInquiries,
+     acceptsInquiries: row.acceptsInquiries,
   };
 }
