@@ -21,7 +21,7 @@ const capabilityMap = {
     role: "REVIEWER",
     capability: "reviewer.review_assigned_submission",
   },
-  OPERATIONS_ASSIGN_LISTING_REVIEWER: { role: "ADMIN", capability: null },
+  OPERATIONS_ASSIGN_LISTING_REVIEWER: { role: null, capability: "operations.assign_listing_reviewer" },
   PUBLISHER_PUBLISH_APPROVED_REVISION: {
     role: "PUBLISHER",
     capability: "publisher.publish_approved_revision",
@@ -31,9 +31,9 @@ const capabilityMap = {
     capability: "support.handle_assigned_case",
   },
   SUPPORT_REASSIGN_CASE: { role: "SUPPORT", capability: null },
-  OPERATIONS_SUSPEND_OR_RESTORE_LISTING: { role: "ADMIN", capability: null },
-  ACCESS_GRANT_OR_REVOKE_CAPABILITY: { role: "ADMIN", capability: null },
-  ADMIN_EMERGENCY_ACCESS: { role: "ADMIN", capability: null },
+  OPERATIONS_SUSPEND_OR_RESTORE_LISTING: { role: null, capability: "operations.suspend_or_restore_listing" },
+  ACCESS_GRANT_OR_REVOKE_CAPABILITY: { role: null, capability: "access.grant_or_revoke_capability" },
+  ADMIN_EMERGENCY_ACCESS: { role: null, capability: "admin.emergency_access" },
 } as const;
 
 const visitor: Principal = {
