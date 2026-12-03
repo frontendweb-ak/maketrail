@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { hasActiveCapability } from "../../access/application/find-active-capabilities";
 
 const createRevisionSchema = z.object({
   listingId: z.string().uuid(),
@@ -44,20 +45,17 @@ export async function createListingRevisionAfterChanges(
     }
 
     const now = new Date();
-    const grant = await tx.capabilityGrant.findFirst({
-      where: {
-        userId: user.id,
-        capability: "CREATOR_MANAGE_OWN_LISTING",
-        revokedAt: null,
-        AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] }],
-        OR: [
-          { scopeType: "PLATFORM", scopeId: null },
-          { scopeType: "CREATOR_PROFILE", scopeId: user.creatorProfile.id },
-        ],
-      },
-      select: { id: true },
-    });
-    if (!grant) throw new CreateListingRevisionError("CREATOR_CAPABILITY_REQUIRED");
+    const canManageListings = await hasActiveCapability(
+      tx,
+      user.id,
+      "CREATOR_MANAGE_OWN_LISTING",
+      [
+        { scopeType: "PLATFORM", scopeId: null },
+        { scopeType: "CREATOR_PROFILE", scopeId: user.creatorProfile.id },
+      ],
+      now,
+    );
+    if (!canManageListings) throw new CreateListingRevisionError("CREATOR_CAPABILITY_REQUIRED");
 
     const listing = await tx.listing.findFirst({
       where: {
