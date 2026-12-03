@@ -6,6 +6,9 @@ const saveListingDraftSchema = z.object({
   listingId: z.string().uuid(),
   revisionId: z.string().uuid(),
   expectedUpdatedAt: z.string().datetime(),
+  productName: z.string().trim().min(2).max(180).optional(),
+  versionLabel: z.string().trim().min(1).max(80).optional(),
+  releaseNotes: z.string().trim().max(4_000).optional(),
   content: listingDraftContentSchema,
 }).strict();
 
@@ -107,10 +110,34 @@ export async function saveListingDraft(
       },
       data: {
         content: input.content as Prisma.InputJsonObject,
+        ...(input.versionLabel ? {
+          productVersionId: (await tx.productVersion.upsert({
+            where: {
+              productId_versionLabel: {
+                productId: listing.productId,
+                versionLabel: input.versionLabel,
+              },
+            },
+            create: {
+              productId: listing.productId,
+              versionLabel: input.versionLabel,
+              releaseNotes: input.releaseNotes,
+            },
+            update: { releaseNotes: input.releaseNotes },
+            select: { id: true },
+          })).id,
+        } : {}),
       },
     });
 
     if (updated.count !== 1) throw new SaveListingDraftError("DRAFT_CHANGED");
+
+    if (input.productName) {
+      await tx.product.update({
+        where: { id: listing.productId },
+        data: { name: input.productName },
+      });
+    }
 
     const saved = await tx.listingRevision.findUniqueOrThrow({
       where: { id: revision.id },
