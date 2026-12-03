@@ -1,4 +1,4 @@
-import { Prisma, type PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
 const submitListingSchema = z.object({
@@ -16,6 +16,46 @@ const RIGHTS_DECLARATION_TEXT =
 
 const requiredText = (value: unknown): value is string =>
   typeof value === "string" && value.trim().length > 0;
+
+export function getDeveloperToolsSubmissionMissingFields(
+  content: Record<string, unknown>,
+  hasMatchingProductVersion: boolean,
+): string[] {
+  const missingFields: string[] = [];
+  const requiredFields: Array<[string, unknown]> = [
+    ["summary", content.summary],
+    ["problemUseCase", content.problemUseCase],
+    ["audience", content.audience],
+    ["description", content.description],
+    ["licenseName", content.licenseName],
+    ["licenseUrl", content.licenseUrl],
+    ["deliveryMethod", content.deliveryMethod],
+    ["supportScope", content.supportScope],
+    ["maintenanceStatus", content.maintenanceStatus],
+  ];
+  for (const [field, value] of requiredFields) {
+    if (!requiredText(value)) missingFields.push(field);
+  }
+  if (!Array.isArray(content.technologyTags) || !content.technologyTags.some(requiredText)) {
+    missingFields.push("technologyTags");
+  }
+  if (!Array.isArray(content.supportedEnvironments) || !content.supportedEnvironments.some(requiredText)) {
+    missingFields.push("supportedEnvironments");
+  }
+  if (!["FREE", "FIXED_PRICE", "QUOTE_REQUIRED", "UNDISCLOSED"].includes(String(content.priceModel))) {
+    missingFields.push("priceModel");
+  }
+  if (content.priceModel === "FIXED_PRICE") {
+    if (typeof content.priceAmount !== "number" || !Number.isFinite(content.priceAmount) || content.priceAmount < 0) {
+      missingFields.push("priceAmount");
+    }
+    if (typeof content.currency !== "string" || !/^[A-Z]{3}$/.test(content.currency)) {
+      missingFields.push("currency");
+    }
+  }
+  if (!hasMatchingProductVersion) missingFields.push("versionLabel");
+  return missingFields;
+}
 
 export class SubmitListingError extends Error {
   constructor(
@@ -117,41 +157,11 @@ export async function submitListing(
     }
 
     const content = revision.content as Record<string, unknown>;
-    const missingFields: string[] = [];
-    const requiredFields: Array<[string, unknown]> = [
-      ["summary", content.summary],
-      ["problemUseCase", content.problemUseCase],
-      ["audience", content.audience],
-      ["description", content.description],
-      ["licenseName", content.licenseName],
-      ["licenseUrl", content.licenseUrl],
-      ["deliveryMethod", content.deliveryMethod],
-      ["supportScope", content.supportScope],
-      ["maintenanceStatus", content.maintenanceStatus],
-    ];
-    for (const [field, value] of requiredFields) {
-      if (!requiredText(value)) missingFields.push(field);
-    }
-    if (!Array.isArray(content.technologyTags) || content.technologyTags.length === 0) {
-      missingFields.push("technologyTags");
-    }
-    if (!Array.isArray(content.supportedEnvironments) || content.supportedEnvironments.length === 0) {
-      missingFields.push("supportedEnvironments");
-    }
-    if (!["FREE", "FIXED_PRICE", "QUOTE_REQUIRED", "UNDISCLOSED"].includes(String(content.priceModel))) {
-      missingFields.push("priceModel");
-    }
-    if (content.priceModel === "FIXED_PRICE") {
-      if (typeof content.priceAmount !== "number" || !Number.isFinite(content.priceAmount) || content.priceAmount < 0) {
-        missingFields.push("priceAmount");
-      }
-      if (typeof content.currency !== "string" || !/^[A-Z]{3}$/.test(content.currency)) {
-        missingFields.push("currency");
-      }
-    }
-    if (!revision.productVersionId || listing.product.versions.length === 0) {
-      missingFields.push("versionLabel");
-    }
+    const hasMatchingProductVersion = Boolean(
+      revision.productVersionId &&
+      listing.product.versions.some((version) => version.id === revision.productVersionId),
+    );
+    const missingFields = getDeveloperToolsSubmissionMissingFields(content, hasMatchingProductVersion);
 
     if (missingFields.length > 0) {
       throw new SubmitListingError("SUBMISSION_INCOMPLETE", missingFields);
