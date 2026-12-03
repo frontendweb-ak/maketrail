@@ -80,6 +80,7 @@ Treat these as distinct grants, even if the first release presents them through 
 
 - `creator.manage_own_listing`
 - `reviewer.review_assigned_submission`
+- `operations.assign_listing_reviewer` (separate from reviewer decision authority)
 - `publisher.publish_approved_revision`
 - `support.handle_assigned_case`
 - `support.reassign_case`
@@ -105,7 +106,7 @@ A reviewer does not gain publication permission merely by approving a revision. 
 - Check conflicts against the actual resource and action, not merely whether a person holds two role labels.
 - Block a person from reviewing or publishing a listing they own, authored, materially contributed to, or have declared a conflict with.
 - Block support handling where the operator is the reporter, subject of complaint, affected creator, or otherwise conflicted; reassign to an eligible operator.
-- Assignment changes take effect on the next server-authorized request. The former assignee loses access immediately; the new assignee receives only the newly assigned scope.
+- Reviewer assignment/reassignment requires the dedicated `OPERATIONS_ASSIGN_LISTING_REVIEWER` capability; reviewer decision authority alone does not grant assignment rights. Assignment changes take effect on the next server-authorized request. The former assignee loses access immediately; the new assignee receives only the newly assigned scope.
 - A creator relationship change revokes the former creator's access. Open inquiries follow D-04/D-06 support disposition. A successor gets no historical access without explicit, audited, scoped reassignment and privacy review.
 - Do not use a broad “admin can do everything” bypass. Emergency access is a distinct exceptional path with purpose, scope, expiry/review and audit.
 
