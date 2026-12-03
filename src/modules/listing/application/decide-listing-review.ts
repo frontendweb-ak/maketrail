@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { hasActiveCapability } from "../../access/application/find-active-capabilities";
 
 const decideReviewSchema = z.object({
   submissionId: z.string().uuid(),
@@ -33,28 +34,6 @@ function validateDecisionInput(input: z.infer<typeof decideReviewSchema>): void 
   if (input.outcome !== "APPROVE" && !input.reasonCode) {
     throw new DecideListingReviewError("DECISION_REASON_REQUIRED");
   }
-}
-
-async function hasReviewCapability(
-  tx: Prisma.TransactionClient,
-  reviewerUserId: string,
-  listingId: string,
-): Promise<boolean> {
-  const now = new Date();
-  const grant = await tx.capabilityGrant.findFirst({
-    where: {
-      userId: reviewerUserId,
-      capability: "REVIEWER_REVIEW_ASSIGNED_SUBMISSION",
-      revokedAt: null,
-      AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] }],
-      OR: [
-        { scopeType: "PLATFORM", scopeId: null },
-        { scopeType: "LISTING", scopeId: listingId },
-      ],
-    },
-    select: { id: true },
-  });
-  return Boolean(grant);
 }
 
 /**
