@@ -25,7 +25,7 @@ export const listingDraftContentSchema = z.object({
 
 const createListingDraftSchema = z.object({
   productName: z.string().trim().min(2).max(180),
-  categorySlug: z.string().trim().min(1).max(140),
+  categorySlug: z.literal("developer-tools"),
   listingSlug: z.string().trim().min(3).max(180).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   versionLabel: z.string().trim().min(1).max(80).optional(),
   releaseNotes: z.string().trim().max(4_000).optional(),
