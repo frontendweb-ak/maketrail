@@ -41,6 +41,9 @@ jobs:
       - name: Validate Prisma schema
         run: pnpm db:validate
 
+      - name: Generate Prisma client
+        run: pnpm db:generate
+
       - name: Type-check
         run: pnpm typecheck
 
