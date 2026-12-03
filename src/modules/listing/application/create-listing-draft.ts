@@ -57,7 +57,7 @@ export async function createListingDraft(
   db: PrismaClient,
   authenticatedUserId: string,
   untrustedInput: unknown,
-): Promise<{ listingId: string; revisionId: string; revisionNumber: number }> {
+): Promise<{ listingId: string; revisionId: string; revisionNumber: number; updatedAt: Date }> {
   const userId = z.string().uuid().safeParse(authenticatedUserId);
   const parsed = createListingDraftSchema.safeParse(untrustedInput);
   if (!userId.success || !parsed.success) {
@@ -153,7 +153,7 @@ export async function createListingDraft(
           content: input.content as Prisma.InputJsonObject,
           createdByUserId: user.id,
         },
-        select: { id: true, revisionNumber: true },
+        select: { id: true, revisionNumber: true, updatedAt: true },
       });
       await tx.auditEvent.create({
         data: {
@@ -173,6 +173,7 @@ export async function createListingDraft(
         listingId: listing.id,
         revisionId: revision.id,
         revisionNumber: revision.revisionNumber,
+        updatedAt: revision.updatedAt,
       };
     }, {
       isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
