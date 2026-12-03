@@ -58,6 +58,7 @@ export async function listAssignedListingReviews(
       listing: {
         status: "IN_REVIEW",
         product: { creatorProfile: { userId: { not: reviewer.id } } },
+        revisions: { none: { createdByUserId: reviewer.id } },
       },
       revision: {
         status: "IN_REVIEW",
