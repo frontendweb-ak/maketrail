@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { hasActiveCapability } from "../../access/application/find-active-capabilities";
 import { listingDraftContentSchema } from "./create-listing-draft";
 
 const saveListingDraftSchema = z.object({
@@ -54,26 +55,18 @@ export async function saveListingDraft(
       throw new SaveListingDraftError("CREATOR_UNAVAILABLE");
     }
 
-    const grants = await tx.capabilityGrant.findMany({
-      where: {
-        userId: user.id,
-        capability: "CREATOR_MANAGE_OWN_LISTING",
-        revokedAt: null,
-        AND: [{
-          OR: [
-            { expiresAt: null },
-            { expiresAt: { gt: now } },
-          ],
-        }],
-        OR: [
-          { scopeType: "PLATFORM", scopeId: null },
-          { scopeType: "CREATOR_PROFILE", scopeId: user.creatorProfile.id },
-        ],
-      },
-      select: { id: true },
-    });
+    const canManageListings = await hasActiveCapability(
+      tx,
+      user.id,
+      "CREATOR_MANAGE_OWN_LISTING",
+      [
+        { scopeType: "PLATFORM", scopeId: null },
+        { scopeType: "CREATOR_PROFILE", scopeId: user.creatorProfile.id },
+      ],
+      now,
+    );
 
-    if (grants.length === 0) throw new SaveListingDraftError("CREATOR_CAPABILITY_REQUIRED");
+    if (!canManageListings) throw new SaveListingDraftError("CREATOR_CAPABILITY_REQUIRED");
 
     const listing = await tx.listing.findFirst({
       where: {
