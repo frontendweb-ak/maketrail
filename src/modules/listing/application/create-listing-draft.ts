@@ -147,7 +147,7 @@ export async function createListingDraft(
       const revision = await tx.listingRevision.create({
         data: {
           listingId: listing.id,
-          productVersionId: productVersion?.id,
+          ...(productVersion ? { productVersionId: productVersion.id } : {}),
           revisionNumber: 1,
           status: "DRAFT",
           content: input.content as Prisma.InputJsonObject,
