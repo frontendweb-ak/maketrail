@@ -17,6 +17,7 @@ const db = {
 const creatorId = "10000000-0000-4000-8000-000000000001";
 const inquiryId = "20000000-0000-4000-8000-000000000002";
 const profileId = "30000000-0000-4000-8000-000000000003";
+const listingId = "50000000-0000-4000-8000-000000000005";
 
 function setup() {
   tx.user.findUnique.mockResolvedValue({
@@ -31,7 +32,7 @@ function setup() {
     assignedSupportUserId: null,
     status: "AWAITING_CREATOR",
     listing: {
-      id: "50000000-0000-4000-8000-000000000005",
+      id: listingId,
       acceptsInquiries: true,
       status: "PUBLISHED",
       product: { creatorProfile: { id: profileId, userId: creatorId, status: "ACTIVE" } },
@@ -73,6 +74,26 @@ describe("respondToInquiry", () => {
     expect(tx.auditEvent.create).toHaveBeenCalledOnce();
   });
 
+  it("limits response authorization to active grants for the exact creator and resource scopes", async () => {
+    await respondToInquiry(db, creatorId, input);
+
+    expect(tx.capabilityGrant.findFirst).toHaveBeenCalledWith({
+      where: {
+        userId: creatorId,
+        capability: "CREATOR_RESPOND_TO_ROUTED_INQUIRY",
+        revokedAt: null,
+        AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: expect.any(Date) } }] }],
+        OR: [
+          { scopeType: "PLATFORM", scopeId: null },
+          { scopeType: "CREATOR_PROFILE", scopeId: profileId },
+          { scopeType: "LISTING", scopeId: listingId },
+          { scopeType: "INQUIRY", scopeId: inquiryId },
+        ],
+      },
+      select: { id: true },
+    });
+  });
+
   it("rejects a creator who is not routed to the inquiry", async () => {
     tx.inquiry.findUnique.mockResolvedValue({
       id: inquiryId,
@@ -81,7 +102,7 @@ describe("respondToInquiry", () => {
       assignedSupportUserId: null,
       status: "AWAITING_CREATOR",
       listing: {
-        id: "50000000-0000-4000-8000-000000000005",
+        id: listingId,
         acceptsInquiries: true,
         status: "PUBLISHED",
         product: { creatorProfile: { id: profileId, userId: creatorId, status: "ACTIVE" } },
@@ -109,7 +130,7 @@ describe("respondToInquiry", () => {
       assignedSupportUserId: null,
       status: "CLOSED",
       listing: {
-        id: "50000000-0000-4000-8000-000000000005",
+        id: listingId,
         acceptsInquiries: false,
         status: "UNPUBLISHED",
         product: { creatorProfile: { id: profileId, userId: creatorId, status: "ACTIVE" } },
