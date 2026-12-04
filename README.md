@@ -38,12 +38,15 @@ Requirements: Node.js `>=22.15.0` and the repository-pinned pnpm `10.24.0` (avai
 
 3. Start a local PostgreSQL instance and ensure `DATABASE_URL` in `.env` points to it. The example value expects a database named `maketrail`, user `maketrail`, and password `maketrail` on `localhost:5432`.
 
-4. Validate the Prisma schema and generate the client:
+4. Validate the Prisma schema, apply the checked-in migrations, and generate the client:
 
    ```powershell
    corepack pnpm db:validate
+   corepack pnpm db:migrate:deploy
    corepack pnpm db:generate
    ```
+
+   For future schema changes during development, use `corepack pnpm db:migrate:dev --name <change-name>` against a local development database, review the generated migration, and commit it. Use `db:migrate:deploy` to apply committed migrations in shared or deployment environments.
 
 5. Start the application:
 
@@ -51,7 +54,7 @@ Requirements: Node.js `>=22.15.0` and the repository-pinned pnpm `10.24.0` (avai
    corepack pnpm dev
    ```
 
-Run the project checks with `corepack pnpm typecheck`, `corepack pnpm lint`, `corepack pnpm test`, and `corepack pnpm build`. Do not point development migration commands at a database containing data you need to preserve. The initial checked-in migration baseline and CI migration-application check are still pending.
+Run the project checks with `corepack pnpm typecheck`, `corepack pnpm lint`, `corepack pnpm test`, and `corepack pnpm build`. Do not point development migration commands at a database containing data you need to preserve. CI applies the checked-in migrations to a fresh PostgreSQL service before running the application checks.
 
 ## Delivery
 
