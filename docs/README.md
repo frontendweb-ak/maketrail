@@ -7,10 +7,13 @@
 - [Market validation plan](strategy/market-validation.md)
 
 ## Architecture
-Architecture documentation is intentionally pending discovery and validation. Do not treat earlier architecture suggestions as approved technical decisions.
+The accepted application platform, monorepo, and frontend UI decisions are recorded below. Backend, API runtime, database, authentication, hosting, infrastructure, and deployment choices remain open until their requirements and technical task are agreed.
+- [ADR-0009: Application platforms and boundaries](decisions/0009-application-platforms.md)
+- [ADR-0010: Monorepo and package boundaries](decisions/0010-monorepo-and-package-boundaries.md)
+- [ADR-0011: Frontend UI foundation](decisions/0011-frontend-ui-foundation.md)
 
 ## Features
-Feature specifications will be added after validation establishes the first buyer problem and product wedge.
+Feature specifications will be added when validation establishes the first buyer problem and MVP scope.
 
 ## Sprints
 - [Sprint planning](sprints/README.md)

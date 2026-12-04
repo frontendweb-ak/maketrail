@@ -4,17 +4,17 @@ These instructions apply to all AI coding agents and automated contributors work
 
 ## Mission
 
-Help define and validate Maketrail: a global marketplace for discovering, evaluating, purchasing, and integrating creator-built software solutions.
+Help define, validate, and build Maketrail: a marketplace for discovering, evaluating, purchasing, and integrating creator-built software solutions.
 
-The current stage is **market validation and product definition**, not full application development.
+Market validation and product definition remain active. A bounded engineering-foundation task has also been authorized using the accepted architecture decision records. This is not blanket approval to build unvalidated marketplace features.
 
 ## Mandatory behavior
 
 1. Read this file and the relevant product, strategy, architecture, and feature documents before proposing or changing scope.
-2. Treat documented decisions as authoritative until explicitly superseded by a new decision record.
+2. Treat accepted decision records as authoritative until explicitly superseded by a new decision record.
 3. Distinguish facts, hypotheses, assumptions, proposals, and decisions. Never present an unvalidated hypothesis as established fact.
 4. Do not invent customer interviews, creator commitments, products, sales, compatibility tests, security reviews, or market evidence.
-5. Do not start application implementation, choose infrastructure, or add dependencies without an agreed feature/technical task.
+5. The authorized engineering scope is the repository development foundation described in `docs/sprints/README.md`. Do not start product feature implementation, choose infrastructure, or add unrelated dependencies without an agreed feature/technical task.
 6. Prefer small, reviewable changes. Explain files changed, rationale, risks, and validation performed.
 7. Never expose secrets, tokens, private customer data, or credentials. Never add secrets to source control.
 8. Respect intellectual property. Do not copy, redistribute, or list third-party code or assets without documented rights.
@@ -31,21 +31,11 @@ The current stage is **market validation and product definition**, not full appl
 - Original creators should be offered implementation opportunities, while qualified third parties may also provide services.
 - Community-published and independently verified products must be clearly distinguished.
 - Free/open-source and paid commercial products can coexist, with explicit licenses and rights.
-- Do not assume a particular technology stack is mandatory for the whole marketplace.
+- Do not assume a particular technology stack is mandatory for the whole marketplace beyond accepted ADRs.
 
-## Current delivery stage
+## Engineering workflow
 
-Before major engineering, help execute the validation plan:
-- Interview target agency buyers and independent creators.
-- Identify repeated, costly software needs from actual projects.
-- Collect genuine product candidates and verify ownership and licensing.
-- Match real requirements to products.
-- Attempt paid transactions and successful integrations using appropriate existing arrangements.
-- Record evidence, economics, risks, and go/iterate/no-go recommendations.
-
-## Engineering workflow (when authorized)
-
-1. Read the feature specification and acceptance criteria.
+1. Read the feature specification and acceptance criteria, or the authorized foundation task.
 2. Check relevant architecture decision records.
 3. Identify scope, dependencies, data/security implications, and migration needs.
 4. Implement only the agreed scope.
