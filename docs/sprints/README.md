@@ -14,13 +14,14 @@ Workstreams, schedule, interview prompts, metrics, and decision criteria are in 
 
 **Goal:** prepare the repository for implementation using the accepted ADRs, without inventing product scope.
 
-Work in this order:
-1. Reconcile repository instructions and architecture documentation.
-2. Establish the pnpm workspace and Turborepo configuration.
-3. Add shared TypeScript, lint, formatting, and test conventions.
-4. Create only the initial app/package scaffolding required to validate the workspace.
-5. Add a minimal CI workflow and verify workspace commands.
-6. Record exact setup commands and actual validation results.
+**Progress:** architecture records and initial root workspace configuration have been added on the `chore/architecture-baseline` branch. The workspace has not yet been installed or validated in a local environment.
+
+Remaining work:
+1. Install dependencies and generate the pnpm lockfile.
+2. Add shared lint, formatting, and test conventions.
+3. Add the minimum app/package scaffolding needed to verify workspace boundaries.
+4. Add a minimal CI workflow and verify workspace commands.
+5. Record exact setup commands and actual validation results.
 
 Do not add backend infrastructure, database, authentication provider, cloud resources, payment integrations, or marketplace features as part of this foundation task. Keep packages minimal; do not create speculative component catalogues or empty abstractions.
 
