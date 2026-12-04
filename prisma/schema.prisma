@@ -169,7 +169,7 @@ model ExternalIdentity {
   subject   String   @db.VarChar(500)
   createdAt DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict, map: "external_identities_user_id_fkey")
 
   @@unique([issuer, subject], map: "external_identities_issuer_subject_key")
   @@index([userId], map: "external_identities_user_id_idx")
@@ -190,9 +190,9 @@ model CapabilityGrant {
   expiresAt    DateTime?           @db.Timestamptz(6) @map("expires_at")
   revokedAt    DateTime?           @db.Timestamptz(6) @map("revoked_at")
 
-  user      User  @relation("CapabilityGrantRecipient", fields: [userId], references: [id], onDelete: Restrict)
-  grantedBy User  @relation("CapabilityGrantGrantor", fields: [grantedById], references: [id], onDelete: Restrict)
-  revokedBy User? @relation("CapabilityGrantRevoker", fields: [revokedById], references: [id], onDelete: Restrict)
+  user      User  @relation("CapabilityGrantRecipient", fields: [userId], references: [id], onDelete: Restrict, map: "capability_grants_user_id_fkey")
+  grantedBy User  @relation("CapabilityGrantGrantor", fields: [grantedById], references: [id], onDelete: Restrict, map: "capability_grants_granted_by_id_fkey")
+  revokedBy User? @relation("CapabilityGrantRevoker", fields: [revokedById], references: [id], onDelete: Restrict, map: "capability_grants_revoked_by_id_fkey")
 
   @@index([userId, capability, revokedAt], map: "capability_grants_user_id_capability_revoked_at_idx")
   @@index([scopeType, scopeId], map: "capability_grants_scope_type_scope_id_idx")
@@ -211,7 +211,7 @@ model CreatorProfile {
   createdAt   DateTime             @default(now()) @db.Timestamptz(6) @map("created_at")
   updatedAt   DateTime             @updatedAt @db.Timestamptz(6) @map("updated_at")
 
-  user     User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Restrict, map: "creator_profiles_user_id_fkey")
   products Product[]
 
   @@index([status], map: "creator_profiles_status_idx")
@@ -242,7 +242,7 @@ model Product {
   createdAt        DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
   updatedAt        DateTime @updatedAt @db.Timestamptz(6) @map("updated_at")
 
-  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Restrict)
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Restrict, map: "products_creator_profile_id_fkey")
   versions       ProductVersion[]
   listing        Listing?
 
@@ -259,7 +259,7 @@ model ProductVersion {
   technicalMetadata Json?
   createdAt   DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  product Product            @relation(fields: [productId], references: [id], onDelete: Restrict)
+  product Product            @relation(fields: [productId], references: [id], onDelete: Restrict, map: "product_versions_product_id_fkey")
   revisions ListingRevision[]
 
   @@unique([productId, versionLabel], map: "product_versions_product_id_version_label_key")
@@ -281,10 +281,10 @@ model Listing {
   createdAt                DateTime      @default(now()) @db.Timestamptz(6) @map("created_at")
   updatedAt                DateTime      @updatedAt @db.Timestamptz(6) @map("updated_at")
 
-  product                 Product           @relation(fields: [productId], references: [id], onDelete: Restrict)
-  category                Category          @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  product                 Product           @relation(fields: [productId], references: [id], onDelete: Restrict, map: "listings_product_id_fkey")
+  category                Category          @relation(fields: [categoryId], references: [id], onDelete: Restrict, map: "listings_category_id_fkey")
   revisions               ListingRevision[] @relation("ListingRevisions")
-  currentPublishedRevision ListingRevision? @relation("CurrentPublishedRevision", fields: [currentPublishedRevisionId], references: [id], onDelete: SetNull)
+  currentPublishedRevision ListingRevision? @relation("CurrentPublishedRevision", fields: [currentPublishedRevisionId], references: [id], onDelete: SetNull, map: "listings_current_published_revision_id_fkey")
   submissions             ListingSubmission[]
   publications            ListingPublication[]
   conflicts               ListingConflict[]
@@ -308,9 +308,9 @@ model ListingRevision {
   createdAt        DateTime             @default(now()) @db.Timestamptz(6) @map("created_at")
   updatedAt        DateTime             @updatedAt @db.Timestamptz(6) @map("updated_at")
 
-  listing            Listing             @relation("ListingRevisions", fields: [listingId], references: [id], onDelete: Restrict)
-  productVersion     ProductVersion?     @relation(fields: [productVersionId], references: [id], onDelete: SetNull)
-  createdBy          User                @relation("RevisionCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  listing            Listing             @relation("ListingRevisions", fields: [listingId], references: [id], onDelete: Restrict, map: "listing_revisions_listing_id_fkey")
+  productVersion     ProductVersion?     @relation(fields: [productVersionId], references: [id], onDelete: SetNull, map: "listing_revisions_product_version_id_fkey")
+  createdBy          User                @relation("RevisionCreator", fields: [createdByUserId], references: [id], onDelete: Restrict, map: "listing_revisions_created_by_user_id_fkey")
   rightsDeclaration RightsDeclaration?
   submission         ListingSubmission?
   currentForListings Listing[]           @relation("CurrentPublishedRevision")
@@ -333,8 +333,8 @@ model RightsDeclaration {
   context           Json?
   acceptedAt        DateTime @default(now()) @db.Timestamptz(6) @map("accepted_at")
 
-  revision    ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
-  declaredBy User            @relation(fields: [declaredByUserId], references: [id], onDelete: Restrict)
+  revision    ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict, map: "rights_declarations_revision_id_fkey")
+  declaredBy User            @relation(fields: [declaredByUserId], references: [id], onDelete: Restrict, map: "rights_declarations_declared_by_user_id_fkey")
 
   @@index([declaredByUserId, acceptedAt], map: "rights_declarations_declared_by_user_id_accepted_at_idx")
 
@@ -350,8 +350,8 @@ model RightsEvidence {
   description      String?  @db.VarChar(2000)
   createdAt        DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  revision   ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
-  submittedBy User          @relation(fields: [submittedByUserId], references: [id], onDelete: Restrict)
+  revision   ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict, map: "rights_evidence_revision_id_fkey")
+  submittedBy User          @relation(fields: [submittedByUserId], references: [id], onDelete: Restrict, map: "rights_evidence_submitted_by_user_id_fkey")
 
   @@index([revisionId, createdAt], map: "rights_evidence_revision_id_created_at_idx")
   @@index([submittedByUserId, createdAt], map: "rights_evidence_submitted_by_user_id_created_at_idx")
@@ -369,10 +369,10 @@ model ListingSubmission {
   submittedAt          DateTime         @default(now()) @db.Timestamptz(6) @map("submitted_at")
   assignedAt           DateTime?        @db.Timestamptz(6) @map("assigned_at")
 
-  listing          Listing          @relation(fields: [listingId], references: [id], onDelete: Restrict)
-  revision         ListingRevision  @relation(fields: [revisionId], references: [id], onDelete: Restrict)
-  submittedBy      User             @relation("SubmissionCreator", fields: [submittedByUserId], references: [id], onDelete: Restrict)
-  assignedReviewer User?            @relation("SubmissionReviewer", fields: [assignedReviewerUserId], references: [id], onDelete: Restrict)
+  listing          Listing          @relation(fields: [listingId], references: [id], onDelete: Restrict, map: "listing_submissions_listing_id_fkey")
+  revision         ListingRevision  @relation(fields: [revisionId], references: [id], onDelete: Restrict, map: "listing_submissions_revision_id_fkey")
+  submittedBy      User             @relation("SubmissionCreator", fields: [submittedByUserId], references: [id], onDelete: Restrict, map: "listing_submissions_submitted_by_user_id_fkey")
+  assignedReviewer User?            @relation("SubmissionReviewer", fields: [assignedReviewerUserId], references: [id], onDelete: Restrict, map: "listing_submissions_assigned_reviewer_user_id_fkey")
   decisions        ReviewDecision[]
 
   @@index([status, submittedAt], map: "listing_submissions_status_submitted_at_idx")
@@ -392,8 +392,8 @@ model ReviewDecision {
   policyVersion  String        @db.VarChar(40) @map("policy_version")
   createdAt      DateTime      @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  submission ListingSubmission @relation(fields: [submissionId], references: [id], onDelete: Restrict)
-  reviewer   User              @relation(fields: [reviewerUserId], references: [id], onDelete: Restrict)
+  submission ListingSubmission @relation(fields: [submissionId], references: [id], onDelete: Restrict, map: "review_decisions_submission_id_fkey")
+  reviewer   User              @relation(fields: [reviewerUserId], references: [id], onDelete: Restrict, map: "review_decisions_reviewer_user_id_fkey")
 
   @@index([submissionId, createdAt], map: "review_decisions_submission_id_created_at_idx")
   @@index([reviewerUserId, createdAt], map: "review_decisions_reviewer_user_id_created_at_idx")
@@ -410,9 +410,9 @@ model ListingPublication {
   unpublishedAt  DateTime? @db.Timestamptz(6) @map("unpublished_at")
   reason         String?   @db.VarChar(1000)
 
-  listing   Listing         @relation(fields: [listingId], references: [id], onDelete: Restrict)
-  revision  ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
-  publisher User            @relation(fields: [publisherUserId], references: [id], onDelete: Restrict)
+  listing   Listing         @relation(fields: [listingId], references: [id], onDelete: Restrict, map: "listing_publications_listing_id_fkey")
+  revision  ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict, map: "listing_publications_revision_id_fkey")
+  publisher User            @relation(fields: [publisherUserId], references: [id], onDelete: Restrict, map: "listing_publications_publisher_user_id_fkey")
 
   @@index([listingId, publishedAt], map: "listing_publications_listing_id_published_at_idx")
   @@index([revisionId], map: "listing_publications_revision_id_idx")
@@ -429,9 +429,9 @@ model ListingConflict {
   createdAt          DateTime  @default(now()) @db.Timestamptz(6) @map("created_at")
   resolvedAt         DateTime? @db.Timestamptz(6) @map("resolved_at")
 
-  listing       Listing @relation(fields: [listingId], references: [id], onDelete: Restrict)
-  conflictedUser User   @relation("ConflictedUser", fields: [conflictedUserId], references: [id], onDelete: Restrict)
-  recordedBy    User    @relation("ConflictRecorder", fields: [recordedByUserId], references: [id], onDelete: Restrict)
+  listing       Listing @relation(fields: [listingId], references: [id], onDelete: Restrict, map: "listing_conflicts_listing_id_fkey")
+  conflictedUser User   @relation("ConflictedUser", fields: [conflictedUserId], references: [id], onDelete: Restrict, map: "listing_conflicts_conflicted_user_id_fkey")
+  recordedBy    User    @relation("ConflictRecorder", fields: [recordedByUserId], references: [id], onDelete: Restrict, map: "listing_conflicts_recorded_by_user_id_fkey")
 
   @@index([listingId, conflictedUserId, resolvedAt], map: "listing_conflicts_listing_id_conflicted_user_id_resolved_at_idx")
 
@@ -458,11 +458,11 @@ model Inquiry {
   closedAt                 DateTime?     @db.Timestamptz(6) @map("closed_at")
   withdrawnAt              DateTime?     @db.Timestamptz(6) @map("withdrawn_at")
 
-  buyer           User                @relation("InquiryBuyer", fields: [buyerId], references: [id], onDelete: Restrict)
-  listing         Listing             @relation(fields: [listingId], references: [id], onDelete: Restrict)
-  listingRevision ListingRevision     @relation(fields: [listingRevisionId], references: [id], onDelete: Restrict)
-  routedCreator   User                @relation("InquiryRoutedCreator", fields: [routedCreatorUserId], references: [id], onDelete: Restrict)
-  assignedSupport User?               @relation("InquiryAssignedSupport", fields: [assignedSupportUserId], references: [id], onDelete: Restrict)
+  buyer           User                @relation("InquiryBuyer", fields: [buyerId], references: [id], onDelete: Restrict, map: "inquiries_buyer_id_fkey")
+  listing         Listing             @relation(fields: [listingId], references: [id], onDelete: Restrict, map: "inquiries_listing_id_fkey")
+  listingRevision ListingRevision     @relation(fields: [listingRevisionId], references: [id], onDelete: Restrict, map: "inquiries_listing_revision_id_fkey")
+  routedCreator   User                @relation("InquiryRoutedCreator", fields: [routedCreatorUserId], references: [id], onDelete: Restrict, map: "inquiries_routed_creator_user_id_fkey")
+  assignedSupport User?               @relation("InquiryAssignedSupport", fields: [assignedSupportUserId], references: [id], onDelete: Restrict, map: "inquiries_assigned_support_user_id_fkey")
   messages        InquiryMessage[]
   transitions     InquiryTransition[]
   supportHistory  SupportAssignment[]
@@ -485,8 +485,8 @@ model InquiryMessage {
   idempotencyKey String?          @db.VarChar(128) @map("idempotency_key")
   createdAt      DateTime         @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  inquiry  Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
-  author   User?   @relation(fields: [authorUserId], references: [id], onDelete: Restrict)
+  inquiry  Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict, map: "inquiry_messages_inquiry_id_fkey")
+  author   User?   @relation(fields: [authorUserId], references: [id], onDelete: Restrict, map: "inquiry_messages_author_user_id_fkey")
 
   @@unique([inquiryId, idempotencyKey], map: "inquiry_messages_inquiry_id_idempotency_key_key")
   @@index([inquiryId, createdAt], map: "inquiry_messages_inquiry_id_created_at_idx")
@@ -506,8 +506,8 @@ model InquiryTransition {
   reason        String?          @db.VarChar(1000)
   createdAt     DateTime         @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  inquiry Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
-  actor   User?   @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+  inquiry Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict, map: "inquiry_transitions_inquiry_id_fkey")
+  actor   User?   @relation(fields: [actorUserId], references: [id], onDelete: Restrict, map: "inquiry_transitions_actor_user_id_fkey")
 
   @@index([inquiryId, createdAt], map: "inquiry_transitions_inquiry_id_created_at_idx")
   @@index([actorUserId, createdAt], map: "inquiry_transitions_actor_user_id_created_at_idx")
@@ -524,9 +524,9 @@ model SupportAssignment {
   assignedAt       DateTime  @default(now()) @db.Timestamptz(6) @map("assigned_at")
   endedAt          DateTime? @db.Timestamptz(6) @map("ended_at")
 
-  inquiry    Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
-  assignee   User    @relation("SupportAssignee", fields: [assigneeUserId], references: [id], onDelete: Restrict)
-  assignedBy User    @relation("SupportAssigner", fields: [assignedByUserId], references: [id], onDelete: Restrict)
+  inquiry    Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict, map: "support_assignments_inquiry_id_fkey")
+  assignee   User    @relation("SupportAssignee", fields: [assigneeUserId], references: [id], onDelete: Restrict, map: "support_assignments_assignee_user_id_fkey")
+  assignedBy User    @relation("SupportAssigner", fields: [assignedByUserId], references: [id], onDelete: Restrict, map: "support_assignments_assigned_by_user_id_fkey")
 
   @@index([inquiryId, endedAt], map: "support_assignments_inquiry_id_ended_at_idx")
   @@index([assigneeUserId, endedAt], map: "support_assignments_assignee_user_id_ended_at_idx")
@@ -544,7 +544,7 @@ model AuditEvent {
   metadata     Json?
   createdAt    DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  actor User? @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+  actor User? @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: Restrict, map: "audit_events_actor_user_id_fkey")
 
   @@index([resourceType, resourceId, createdAt], map: "audit_events_resource_type_resource_id_created_at_idx")
   @@index([actorUserId, createdAt], map: "audit_events_actor_user_id_created_at_idx")
