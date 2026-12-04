@@ -69,31 +69,36 @@ export async function listPublicListings(db: PrismaClient, untrustedInput: unkno
   if (!parsed.success) throw new PublicListingQueryError("INVALID_INPUT");
   const input = parsed.data;
 
-  const where: Prisma.ListingWhereInput = {
-    AND: [
-      publicEligibilityWhere,
-      ...(input.categorySlug ? [{ category: { slug: input.categorySlug, isActive: true } }] : []),
-      ...(input.technology ? [{
-        currentPublishedRevision: {
-          is: {
-            status: "APPROVED",
-            submission: { is: { status: "APPROVED" } },
-            publications: { some: { unpublishedAt: null } },
-            content: { path: ["technologyTags"], array_contains: [input.technology] },
-          },
+  const conditions: Prisma.ListingWhereInput[] = [publicEligibilityWhere];
+
+  if (input.categorySlug) {
+    conditions.push({ category: { slug: input.categorySlug, isActive: true } });
+  }
+
+  if (input.technology) {
+    conditions.push({
+      currentPublishedRevision: {
+        is: {
+          status: "APPROVED",
+          submission: { is: { status: "APPROVED" } },
+          publications: { some: { unpublishedAt: null } },
+          content: { path: ["technologyTags"], array_contains: [input.technology] },
         },
-      }] : []),
-      ...(input.q ? [{
-        OR: [
-          { product: { name: { contains: input.q, mode: "insensitive" } } },
-          { product: { creatorProfile: { publicName: { contains: input.q, mode: "insensitive" } } } },
-        ],
-      }] : []),
-    ],
-  };
+      },
+    });
+  }
+
+  if (input.q) {
+    conditions.push({
+      OR: [
+        { product: { name: { contains: input.q, mode: "insensitive" } } },
+        { product: { creatorProfile: { publicName: { contains: input.q, mode: "insensitive" } } } },
+      ],
+    });
+  }
 
   const rows = await db.listing.findMany({
-    where,
+    where: { AND: conditions },
     ...(input.afterListingId ? { cursor: { id: input.afterListingId }, skip: 1 } : {}),
     orderBy: { id: "desc" },
     take: input.limit + 1,
