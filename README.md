@@ -2,25 +2,32 @@
 
 **Find solutions. Build further.**
 
-Maketrail is a proposed global marketplace for discovering, evaluating, purchasing, and integrating creator-built software solutions.
+Maketrail is a curated marketplace where development agencies discover reusable software solutions, evaluate whether they fit their needs, and contact their creators through structured inquiries.
 
 The marketplace brings together:
-- **Buyers** — development agencies, startups, and software businesses looking for reusable software.
-- **Creators** — independent developers and software studios publishing products they own and can support.
-- **Implementation partners** — qualified developers who help buyers integrate, customize, and maintain solutions.
-
-> Product and business direction are being validated. This repository begins with discovery, documentation, and operating practices; it does not imply that the marketplace scope or technical architecture is final.
+- **Buyers** — initially development agencies looking for reusable software modules.
+- **Creators** — independent developers and studios publishing legitimate solutions they own or are authorized to distribute and support.
+- **Maketrail operators** — reviewing listings, maintaining marketplace quality and handling restricted support actions.
 
 ## Current status
 
-**Stage:** Market validation and product definition  
-**Engineering status:** No application implementation started  
-**Working tagline:** Find solutions. Build further.
+**Product scope:** Inquiry-first MVP approved  
+**Architecture:** Modular monolith baseline accepted in ADR-0001  
+**Engineering:** Controlled first-slice implementation authorized on `develop`  
+**Release boundary:** Production deployment and live public inquiry intake are not authorized
+
+The first end-to-end outcome is: discover a published solution → evaluate it → sign in → submit a product-specific inquiry → creator responds → buyer sees the persisted response.
+
+The MVP deliberately excludes checkout, payments, orders, quote acceptance, entitlements, managed downloads, wallets, escrow, payouts, refunds, attachments, real-time chat, organizations/team workspaces, native apps, AI features, advanced search and analytics dashboards.
+
+## Delivery
+
+The active delivery plan is [Sprint 001 — inquiry-first vertical slice](docs/sprints/001-inquiry-first-vertical-slice.md). Work proceeds in dependency order, with existing implementation reused rather than rebuilt. Public intake remains gated on the legal/privacy, support, security and operational readiness requirements in the sprint plan.
 
 ## Documentation
 
 - [Product vision](docs/product/vision.md)
-- [Market validation plan](docs/strategy/market-validation.md)
+- [Approved MVP scope](docs/product/mvp-scope.md)
 - [Documentation index](docs/README.md)
 - [Decision records](docs/decisions/README.md)
 - [Sprint planning](docs/sprints/README.md)
@@ -28,17 +35,18 @@ The marketplace brings together:
 
 ## Working principles
 
-1. Validate buyer demand and creator supply before building the marketplace.
-2. Prefer real transactions and observed behavior over opinions and assumptions.
-3. Label unverified claims, assumptions, and decisions explicitly.
-4. Never publish products without appropriate ownership and distribution rights.
-5. Treat security, licensing, compatibility, payments, and trust as core product concerns.
-6. Keep the initial architecture as simple as possible until evidence justifies complexity.
+1. Build only the approved inquiry-first MVP; do not expand into deferred commerce or future-state capabilities.
+2. Treat accepted decisions and feature contracts as authoritative unless new evidence requires a formal change.
+3. Reuse existing code, policies, tests and documentation; avoid duplicate implementations.
+4. Enforce authorization, privacy, auditability and data integrity as part of each feature.
+5. Never publish products without appropriate ownership and distribution-rights evidence.
+6. Treat submitted code and packages as untrusted; never execute them as a verification shortcut.
+7. Report only implementation and validation work actually completed.
 
 ## Contributing and workflow
 
-Read [AGENTS.md](AGENTS.md) before making changes. Product decisions belong in `docs/decisions/` and feature work must have an agreed specification before implementation.
+Read [AGENTS.md](AGENTS.md) and the relevant feature specification before changing code. Implement the next approved Sprint 001 task and its acceptance criteria. Do not reopen settled architecture or product decisions without concrete evidence.
 
 ## Brand note
 
-“Maketrail” is the working product name. Domain, company-name, and trademark clearance have not been completed; do not represent the name as legally available or registered.
+“Maketrail” is the working product name. Domain, company-name and trademark clearance have not been completed; do not represent the name as legally available or registered.
