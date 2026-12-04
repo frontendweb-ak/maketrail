@@ -1,6 +1,8 @@
 name: CI
 
 on:
+  push:
+    branches: [develop]
   pull_request:
     branches: [main, develop]
   workflow_dispatch:
@@ -16,7 +18,21 @@ jobs:
   validate:
     name: Validate application foundation
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: maketrail
+          POSTGRES_PASSWORD: maketrail
+          POSTGRES_DB: maketrail
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U maketrail -d maketrail"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
       DATABASE_URL: postgresql://maketrail:maketrail@localhost:5432/maketrail?schema=public
     steps:
@@ -39,6 +55,9 @@ jobs:
 
       - name: Validate Prisma schema
         run: pnpm db:validate
+
+      - name: Apply migrations to a clean PostgreSQL database
+        run: pnpm exec prisma migrate deploy
 
       - name: Generate Prisma client
         run: pnpm db:generate
