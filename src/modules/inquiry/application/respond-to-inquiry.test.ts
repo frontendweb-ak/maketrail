@@ -77,7 +77,7 @@ describe("respondToInquiry", () => {
   it("limits response authorization to active grants for the exact creator and resource scopes", async () => {
     await respondToInquiry(db, creatorId, input);
 
-    const [query] = tx.capabilityGrant.findMany.mock.calls;
+    const query = tx.capabilityGrant.findMany.mock.calls[0]?.[0];
     expect(query.where).toMatchObject({
       userId: creatorId,
       capability: { in: ["CREATOR_RESPOND_TO_ROUTED_INQUIRY"] },
