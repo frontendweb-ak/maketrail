@@ -20,6 +20,39 @@ The first end-to-end outcome is: discover a published solution → evaluate it �
 
 The MVP deliberately excludes checkout, payments, orders, quote acceptance, entitlements, managed downloads, wallets, escrow, payouts, refunds, attachments, real-time chat, organizations/team workspaces, native apps, AI features, advanced search and analytics dashboards.
 
+## Development setup
+
+Requirements: Node.js `>=22.15.0` and the repository-pinned pnpm `10.24.0` (available through Corepack).
+
+1. Install dependencies from the committed lockfile:
+
+   ```powershell
+   corepack pnpm install --frozen-lockfile
+   ```
+
+2. Create your local environment file:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+3. Start a local PostgreSQL instance and ensure `DATABASE_URL` in `.env` points to it. The example value expects a database named `maketrail`, user `maketrail`, and password `maketrail` on `localhost:5432`.
+
+4. Validate the Prisma schema and generate the client:
+
+   ```powershell
+   corepack pnpm db:validate
+   corepack pnpm db:generate
+   ```
+
+5. Start the application:
+
+   ```powershell
+   corepack pnpm dev
+   ```
+
+Run the project checks with `corepack pnpm typecheck`, `corepack pnpm lint`, `corepack pnpm test`, and `corepack pnpm build`. Do not point development migration commands at a database containing data you need to preserve. The initial checked-in migration baseline and CI migration-application check are still pending.
+
 ## Delivery
 
 The active delivery plan is [Sprint 001 — inquiry-first vertical slice](docs/sprints/001-inquiry-first-vertical-slice.md). Work proceeds in dependency order, with existing implementation reused rather than rebuilt. Public intake remains gated on the legal/privacy, support, security and operational readiness requirements in the sprint plan.
