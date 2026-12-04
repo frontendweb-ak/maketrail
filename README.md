@@ -14,7 +14,7 @@ The marketplace brings together:
 ## Current status
 
 **Product stage:** Market validation and product definition  
-**Engineering stage:** Architecture baseline recorded; development foundation authorized, not yet implemented  
+**Engineering stage:** Architecture baseline recorded; initial workspace configuration committed on the development branch; local installation and validation pending  
 **Working tagline:** Find solutions. Build further.
 
 ## Documentation
