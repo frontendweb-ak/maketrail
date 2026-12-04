@@ -39,7 +39,17 @@ describe("active capability grant lookup", () => {
     });
   });
 
-  it("preserves the exact resource scope on returned active grants", async () => {\n    const grant = { capability: "REVIEWER_REVIEW_ASSIGNED_SUBMISSION", scopeType: "LISTING", scopeId: "listing-123" };\n    const findMany = vi.fn().mockResolvedValue([grant]);\n    const tx = { capabilityGrant: { findMany } } as unknown as Prisma.TransactionClient;\n\n    await expect(findActiveCapabilityGrants(tx, "reviewer-user", ["REVIEWER_REVIEW_ASSIGNED_SUBMISSION"], [\n      { scopeType: "LISTING", scopeId: "listing-123" },\n    ])).resolves.toEqual([grant]);\n  });\n\n  it("fails closed without querying when no resource scopes are supplied", async () => {
+  it("preserves the exact resource scope on returned active grants", async () => {
+    const grant = { capability: "REVIEWER_REVIEW_ASSIGNED_SUBMISSION", scopeType: "LISTING", scopeId: "listing-123" };
+    const findMany = vi.fn().mockResolvedValue([grant]);
+    const tx = { capabilityGrant: { findMany } } as unknown as Prisma.TransactionClient;
+
+    await expect(findActiveCapabilityGrants(tx, "reviewer-user", ["REVIEWER_REVIEW_ASSIGNED_SUBMISSION"], [
+      { scopeType: "LISTING", scopeId: "listing-123" },
+    ])).resolves.toEqual([grant]);
+  });
+
+  it("fails closed without querying when no resource scopes are supplied", async () => {
     const findMany = vi.fn();
     const tx = { capabilityGrant: { findMany } } as unknown as Prisma.TransactionClient;
 
