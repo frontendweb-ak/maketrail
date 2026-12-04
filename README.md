@@ -20,6 +20,10 @@ The first end-to-end outcome is: discover a published solution â†’ evaluate it â
 
 The MVP deliberately excludes checkout, payments, orders, quote acceptance, entitlements, managed downloads, wallets, escrow, payouts, refunds, attachments, real-time chat, organizations/team workspaces, native apps, AI features, advanced search and analytics dashboards.
 
+## Database conventions
+
+Prisma models use `PascalCase` and Prisma fields use `camelCase`; PostgreSQL tables, columns, enum types, indexes and constraints use explicit lowercase `snake_case` mappings. These mappings are part of the schema contract and must be preserved in future migrations. Existing database objects are renamed through forward-only migrations; never rewrite an applied migration or reset a database containing data.
+
 ## Development setup
 
 Requirements: Node.js `>=22.15.0` and the repository-pinned pnpm `10.24.0` (available through Corepack).

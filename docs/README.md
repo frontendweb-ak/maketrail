@@ -28,6 +28,7 @@
 - [First-slice cross-feature acceptance matrix](quality/first-slice-acceptance-matrix.md) — proposed end-to-end acceptance scenarios and traceability across the first inquiry-first slice; not approved or executable
 
 ## Architecture
+- [Database conventions](architecture/database-conventions.md) — accepted Prisma/PostgreSQL naming, mapping and migration standards
 - [Architecture readiness assessment](architecture/readiness-assessment.md) — current readiness assessment; controlled first-slice implementation is authorized, while live intake remains gated
 - [Architecture overview](architecture/README.md)
 - [Architecture strategy](architecture/architecture-strategy.md) — architecture direction supporting accepted ADR-0001

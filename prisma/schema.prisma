@@ -11,12 +11,16 @@ enum UserStatus {
   ACTIVE
   SUSPENDED
   CLOSED
+
+  @@map("user_status")
 }
 
 enum CreatorProfileStatus {
   ACTIVE
   PAUSED
   REVOKED
+
+  @@map("creator_profile_status")
 }
 
 enum Capability {
@@ -30,6 +34,8 @@ enum Capability {
   OPERATIONS_SUSPEND_OR_RESTORE_LISTING
   ACCESS_GRANT_OR_REVOKE_CAPABILITY
   ADMIN_EMERGENCY_ACCESS
+
+  @@map("capability")
 }
 
 enum CapabilityScopeType {
@@ -37,6 +43,8 @@ enum CapabilityScopeType {
   CREATOR_PROFILE
   LISTING
   INQUIRY
+
+  @@map("capability_scope_type")
 }
 
 enum ListingStatus {
@@ -47,6 +55,8 @@ enum ListingStatus {
   SUSPENDED
   UNPUBLISHED
   ARCHIVED
+
+  @@map("listing_status")
 }
 
 enum ListingRevisionStatus {
@@ -57,6 +67,8 @@ enum ListingRevisionStatus {
   APPROVED
   REJECTED
   WITHDRAWN
+
+  @@map("listing_revision_status")
 }
 
 enum SubmissionStatus {
@@ -66,12 +78,16 @@ enum SubmissionStatus {
   APPROVED
   REJECTED
   WITHDRAWN
+
+  @@map("submission_status")
 }
 
 enum ReviewOutcome {
   REQUEST_CHANGES
   REJECT
   APPROVE
+
+  @@map("review_outcome")
 }
 
 enum InquiryStatus {
@@ -81,6 +97,8 @@ enum InquiryStatus {
   NEEDS_OPERATOR_REVIEW
   CLOSED
   WITHDRAWN
+
+  @@map("inquiry_status")
 }
 
 enum InquiryActorType {
@@ -88,6 +106,8 @@ enum InquiryActorType {
   CREATOR
   SUPPORT
   SYSTEM
+
+  @@map("inquiry_actor_type")
 }
 
 enum InquiryAction {
@@ -103,14 +123,16 @@ enum InquiryAction {
   SUPPORT_ROUTE_TO_BUYER
   SUPPORT_CLOSE
   SUPPORT_REOPEN
+
+  @@map("inquiry_action")
 }
 
 model User {
-  id          String     @id @default(uuid()) @db.Uuid
+  id          String     @id(map: "users_pkey") @default(uuid()) @db.Uuid
   displayName String?
   status      UserStatus @default(ACTIVE)
-  createdAt   DateTime   @default(now()) @db.Timestamptz(6)
-  updatedAt   DateTime   @updatedAt @db.Timestamptz(6)
+  createdAt   DateTime   @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt   DateTime   @updatedAt @db.Timestamptz(6) @map("updated_at")
 
   identities             ExternalIdentity[]
   creatorProfile         CreatorProfile?
@@ -135,115 +157,129 @@ model User {
   supportAssignmentsMade SupportAssignment[] @relation("SupportAssigner")
   auditEvents            AuditEvent[]       @relation("AuditActor")
 
-  @@index([status])
+  @@index([status], map: "users_status_idx")
+
+  @@map("users")
 }
 
 model ExternalIdentity {
-  id        String   @id @default(uuid()) @db.Uuid
-  userId    String   @db.Uuid
+  id        String   @id(map: "external_identities_pkey") @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid @map("user_id")
   issuer    String   @db.VarChar(500)
   subject   String   @db.VarChar(500)
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Restrict)
 
-  @@unique([issuer, subject])
-  @@index([userId])
+  @@unique([issuer, subject], map: "external_identities_issuer_subject_key")
+  @@index([userId], map: "external_identities_user_id_idx")
+
+  @@map("external_identities")
 }
 
 model CapabilityGrant {
-  id           String              @id @default(uuid()) @db.Uuid
-  userId       String              @db.Uuid
+  id           String              @id(map: "capability_grants_pkey") @default(uuid()) @db.Uuid
+  userId       String              @db.Uuid @map("user_id")
   capability   Capability
-  scopeType    CapabilityScopeType @default(PLATFORM)
-  scopeId      String?             @db.Uuid
-  grantedById  String              @db.Uuid
-  revokedById  String?             @db.Uuid
+  scopeType    CapabilityScopeType @default(PLATFORM) @map("scope_type")
+  scopeId      String?             @db.Uuid @map("scope_id")
+  grantedById  String              @db.Uuid @map("granted_by_id")
+  revokedById  String?             @db.Uuid @map("revoked_by_id")
   reason       String              @db.VarChar(1000)
-  grantedAt    DateTime            @default(now()) @db.Timestamptz(6)
-  expiresAt    DateTime?           @db.Timestamptz(6)
-  revokedAt    DateTime?           @db.Timestamptz(6)
+  grantedAt    DateTime            @default(now()) @db.Timestamptz(6) @map("granted_at")
+  expiresAt    DateTime?           @db.Timestamptz(6) @map("expires_at")
+  revokedAt    DateTime?           @db.Timestamptz(6) @map("revoked_at")
 
   user      User  @relation("CapabilityGrantRecipient", fields: [userId], references: [id], onDelete: Restrict)
   grantedBy User  @relation("CapabilityGrantGrantor", fields: [grantedById], references: [id], onDelete: Restrict)
   revokedBy User? @relation("CapabilityGrantRevoker", fields: [revokedById], references: [id], onDelete: Restrict)
 
-  @@index([userId, capability, revokedAt])
-  @@index([scopeType, scopeId])
-  @@index([expiresAt])
+  @@index([userId, capability, revokedAt], map: "capability_grants_user_id_capability_revoked_at_idx")
+  @@index([scopeType, scopeId], map: "capability_grants_scope_type_scope_id_idx")
+  @@index([expiresAt], map: "capability_grants_expires_at_idx")
+
+  @@map("capability_grants")
 }
 
 model CreatorProfile {
-  id          String               @id @default(uuid()) @db.Uuid
-  userId      String               @unique @db.Uuid
-  publicName  String               @db.VarChar(120)
+  id          String               @id(map: "creator_profiles_pkey") @default(uuid()) @db.Uuid
+  userId      String               @unique(map: "creator_profiles_user_id_key") @db.Uuid @map("user_id")
+  publicName  String               @db.VarChar(120) @map("public_name")
   biography   String?              @db.VarChar(2000)
   publicLinks Json?
   status      CreatorProfileStatus @default(ACTIVE)
-  createdAt   DateTime             @default(now()) @db.Timestamptz(6)
-  updatedAt   DateTime             @updatedAt @db.Timestamptz(6)
+  createdAt   DateTime             @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt   DateTime             @updatedAt @db.Timestamptz(6) @map("updated_at")
 
   user     User      @relation(fields: [userId], references: [id], onDelete: Restrict)
   products Product[]
 
-  @@index([status])
+  @@index([status], map: "creator_profiles_status_idx")
+
+  @@map("creator_profiles")
 }
 
 model Category {
-  id          String   @id @default(uuid()) @db.Uuid
+  id          String   @id(map: "categories_pkey") @default(uuid()) @db.Uuid
   name        String   @db.VarChar(120)
-  slug        String   @unique @db.VarChar(140)
+  slug        String   @unique(map: "categories_slug_key") @db.VarChar(140)
   description String?  @db.VarChar(1000)
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now()) @db.Timestamptz(6)
-  updatedAt   DateTime @updatedAt @db.Timestamptz(6)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt   DateTime @updatedAt @db.Timestamptz(6) @map("updated_at")
 
   listings Listing[]
 
-  @@index([isActive, name])
+  @@index([isActive, name], map: "categories_is_active_name_idx")
+
+  @@map("categories")
 }
 
 model Product {
-  id               String   @id @default(uuid()) @db.Uuid
-  creatorProfileId String   @db.Uuid
+  id               String   @id(map: "products_pkey") @default(uuid()) @db.Uuid
+  creatorProfileId String   @db.Uuid @map("creator_profile_id")
   name             String   @db.VarChar(180)
-  createdAt        DateTime @default(now()) @db.Timestamptz(6)
-  updatedAt        DateTime @updatedAt @db.Timestamptz(6)
+  createdAt        DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt        DateTime @updatedAt @db.Timestamptz(6) @map("updated_at")
 
   creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Restrict)
   versions       ProductVersion[]
   listing        Listing?
 
-  @@index([creatorProfileId])
+  @@index([creatorProfileId], map: "products_creator_profile_id_idx")
+
+  @@map("products")
 }
 
 model ProductVersion {
-  id          String   @id @default(uuid()) @db.Uuid
-  productId   String   @db.Uuid
-  versionLabel String  @db.VarChar(80)
-  releaseNotes String? @db.VarChar(4000)
+  id          String   @id(map: "product_versions_pkey") @default(uuid()) @db.Uuid
+  productId   String   @db.Uuid @map("product_id")
+  versionLabel String  @db.VarChar(80) @map("version_label")
+  releaseNotes String? @db.VarChar(4000) @map("release_notes")
   technicalMetadata Json?
-  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+  createdAt   DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
   product Product            @relation(fields: [productId], references: [id], onDelete: Restrict)
   revisions ListingRevision[]
 
-  @@unique([productId, versionLabel])
-  @@index([productId, createdAt])
+  @@unique([productId, versionLabel], map: "product_versions_product_id_version_label_key")
+  @@index([productId, createdAt], map: "product_versions_product_id_created_at_idx")
+
+  @@map("product_versions")
 }
 
 model Listing {
-  id                       String        @id @default(uuid()) @db.Uuid
-  productId                String        @unique @db.Uuid
-  categoryId               String        @db.Uuid
-  slug                     String        @unique @db.VarChar(180)
+  id                       String        @id(map: "listings_pkey") @default(uuid()) @db.Uuid
+  productId                String        @unique(map: "listings_product_id_key") @db.Uuid @map("product_id")
+  categoryId               String        @db.Uuid @map("category_id")
+  slug                     String        @unique(map: "listings_slug_key") @db.VarChar(180)
   status                   ListingStatus @default(DRAFT)
-  acceptsInquiries         Boolean       @default(false)
-  currentPublishedRevisionId String?     @db.Uuid
-  suspendedAt              DateTime?     @db.Timestamptz(6)
-  suspensionReason         String?       @db.VarChar(1000)
-  createdAt                DateTime      @default(now()) @db.Timestamptz(6)
-  updatedAt                DateTime      @updatedAt @db.Timestamptz(6)
+  acceptsInquiries         Boolean       @default(false) @map("accepts_inquiries")
+  currentPublishedRevisionId String?     @db.Uuid @map("current_published_revision_id")
+  suspendedAt              DateTime?     @db.Timestamptz(6) @map("suspended_at")
+  suspensionReason         String?       @db.VarChar(1000) @map("suspension_reason")
+  createdAt                DateTime      @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt                DateTime      @updatedAt @db.Timestamptz(6) @map("updated_at")
 
   product                 Product           @relation(fields: [productId], references: [id], onDelete: Restrict)
   category                Category          @relation(fields: [categoryId], references: [id], onDelete: Restrict)
@@ -254,21 +290,23 @@ model Listing {
   conflicts               ListingConflict[]
   inquiries               Inquiry[]
 
-  @@index([status, categoryId])
-  @@index([acceptsInquiries, status])
+  @@index([status, categoryId], map: "listings_status_category_id_idx")
+  @@index([acceptsInquiries, status], map: "listings_accepts_inquiries_status_idx")
+
+  @@map("listings")
 }
 
 model ListingRevision {
-  id               String               @id @default(uuid()) @db.Uuid
-  listingId        String               @db.Uuid
-  productVersionId String?              @db.Uuid
+  id               String               @id(map: "listing_revisions_pkey") @default(uuid()) @db.Uuid
+  listingId        String               @db.Uuid @map("listing_id")
+  productVersionId String?              @db.Uuid @map("product_version_id")
   revisionNumber   Int
   status           ListingRevisionStatus @default(DRAFT)
   content          Json
-  createdByUserId  String               @db.Uuid
-  submittedAt      DateTime?            @db.Timestamptz(6)
-  createdAt        DateTime             @default(now()) @db.Timestamptz(6)
-  updatedAt        DateTime             @updatedAt @db.Timestamptz(6)
+  createdByUserId  String               @db.Uuid @map("created_by_user_id")
+  submittedAt      DateTime?            @db.Timestamptz(6) @map("submitted_at")
+  createdAt        DateTime             @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt        DateTime             @updatedAt @db.Timestamptz(6) @map("updated_at")
 
   listing            Listing             @relation("ListingRevisions", fields: [listingId], references: [id], onDelete: Restrict)
   productVersion     ProductVersion?     @relation(fields: [productVersionId], references: [id], onDelete: SetNull)
@@ -280,50 +318,56 @@ model ListingRevision {
   inquiries          Inquiry[]
   rightsEvidence     RightsEvidence[]
 
-  @@unique([listingId, revisionNumber])
-  @@index([listingId, status, createdAt])
+  @@unique([listingId, revisionNumber], map: "listing_revisions_listing_id_revision_number_key")
+  @@index([listingId, status, createdAt], map: "listing_revisions_listing_id_status_created_at_idx")
+
+  @@map("listing_revisions")
 }
 
 model RightsDeclaration {
-  id                String   @id @default(uuid()) @db.Uuid
-  revisionId        String   @unique @db.Uuid
-  declaredByUserId  String   @db.Uuid
-  declarationVersion String  @db.VarChar(40)
-  declarationText   String   @db.VarChar(4000)
+  id                String   @id(map: "rights_declarations_pkey") @default(uuid()) @db.Uuid
+  revisionId        String   @unique(map: "rights_declarations_revision_id_key") @db.Uuid @map("revision_id")
+  declaredByUserId  String   @db.Uuid @map("declared_by_user_id")
+  declarationVersion String  @db.VarChar(40) @map("declaration_version")
+  declarationText   String   @db.VarChar(4000) @map("declaration_text")
   context           Json?
-  acceptedAt        DateTime @default(now()) @db.Timestamptz(6)
+  acceptedAt        DateTime @default(now()) @db.Timestamptz(6) @map("accepted_at")
 
   revision    ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
   declaredBy User            @relation(fields: [declaredByUserId], references: [id], onDelete: Restrict)
 
-  @@index([declaredByUserId, acceptedAt])
+  @@index([declaredByUserId, acceptedAt], map: "rights_declarations_declared_by_user_id_accepted_at_idx")
+
+  @@map("rights_declarations")
 }
 
 model RightsEvidence {
-  id               String   @id @default(uuid()) @db.Uuid
-  revisionId       String   @db.Uuid
-  submittedByUserId String  @db.Uuid
+  id               String   @id(map: "rights_evidence_pkey") @default(uuid()) @db.Uuid
+  revisionId       String   @db.Uuid @map("revision_id")
+  submittedByUserId String  @db.Uuid @map("submitted_by_user_id")
   label            String   @db.VarChar(180)
-  referenceUrl     String   @db.VarChar(2000)
+  referenceUrl     String   @db.VarChar(2000) @map("reference_url")
   description      String?  @db.VarChar(2000)
-  createdAt        DateTime @default(now()) @db.Timestamptz(6)
+  createdAt        DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
   revision   ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
   submittedBy User          @relation(fields: [submittedByUserId], references: [id], onDelete: Restrict)
 
-  @@index([revisionId, createdAt])
-  @@index([submittedByUserId, createdAt])
+  @@index([revisionId, createdAt], map: "rights_evidence_revision_id_created_at_idx")
+  @@index([submittedByUserId, createdAt], map: "rights_evidence_submitted_by_user_id_created_at_idx")
+
+  @@map("rights_evidence")
 }
 
 model ListingSubmission {
-  id                   String           @id @default(uuid()) @db.Uuid
-  listingId            String           @db.Uuid
-  revisionId           String           @unique @db.Uuid
-  submittedByUserId    String           @db.Uuid
-  assignedReviewerUserId String?        @db.Uuid
+  id                   String           @id(map: "listing_submissions_pkey") @default(uuid()) @db.Uuid
+  listingId            String           @db.Uuid @map("listing_id")
+  revisionId           String           @unique(map: "listing_submissions_revision_id_key") @db.Uuid @map("revision_id")
+  submittedByUserId    String           @db.Uuid @map("submitted_by_user_id")
+  assignedReviewerUserId String?        @db.Uuid @map("assigned_reviewer_user_id")
   status               SubmissionStatus @default(SUBMITTED)
-  submittedAt          DateTime         @default(now()) @db.Timestamptz(6)
-  assignedAt           DateTime?        @db.Timestamptz(6)
+  submittedAt          DateTime         @default(now()) @db.Timestamptz(6) @map("submitted_at")
+  assignedAt           DateTime?        @db.Timestamptz(6) @map("assigned_at")
 
   listing          Listing          @relation(fields: [listingId], references: [id], onDelete: Restrict)
   revision         ListingRevision  @relation(fields: [revisionId], references: [id], onDelete: Restrict)
@@ -331,80 +375,88 @@ model ListingSubmission {
   assignedReviewer User?            @relation("SubmissionReviewer", fields: [assignedReviewerUserId], references: [id], onDelete: Restrict)
   decisions        ReviewDecision[]
 
-  @@index([status, submittedAt])
-  @@index([assignedReviewerUserId, status])
+  @@index([status, submittedAt], map: "listing_submissions_status_submitted_at_idx")
+  @@index([assignedReviewerUserId, status], map: "listing_submissions_assigned_reviewer_user_id_status_idx")
+
+  @@map("listing_submissions")
 }
 
 model ReviewDecision {
-  id             String        @id @default(uuid()) @db.Uuid
-  submissionId   String        @db.Uuid
-  reviewerUserId String        @db.Uuid
+  id             String        @id(map: "review_decisions_pkey") @default(uuid()) @db.Uuid
+  submissionId   String        @db.Uuid @map("submission_id")
+  reviewerUserId String        @db.Uuid @map("reviewer_user_id")
   outcome        ReviewOutcome
-  reasonCode     String?       @db.VarChar(80)
+  reasonCode     String?       @db.VarChar(80) @map("reason_code")
   explanation    String        @db.VarChar(4000)
   checklist      Json?
-  policyVersion  String        @db.VarChar(40)
-  createdAt      DateTime      @default(now()) @db.Timestamptz(6)
+  policyVersion  String        @db.VarChar(40) @map("policy_version")
+  createdAt      DateTime      @default(now()) @db.Timestamptz(6) @map("created_at")
 
   submission ListingSubmission @relation(fields: [submissionId], references: [id], onDelete: Restrict)
   reviewer   User              @relation(fields: [reviewerUserId], references: [id], onDelete: Restrict)
 
-  @@index([submissionId, createdAt])
-  @@index([reviewerUserId, createdAt])
+  @@index([submissionId, createdAt], map: "review_decisions_submission_id_created_at_idx")
+  @@index([reviewerUserId, createdAt], map: "review_decisions_reviewer_user_id_created_at_idx")
+
+  @@map("review_decisions")
 }
 
 model ListingPublication {
-  id             String    @id @default(uuid()) @db.Uuid
-  listingId      String    @db.Uuid
-  revisionId     String    @db.Uuid
-  publisherUserId String   @db.Uuid
-  publishedAt    DateTime  @default(now()) @db.Timestamptz(6)
-  unpublishedAt  DateTime? @db.Timestamptz(6)
+  id             String    @id(map: "listing_publications_pkey") @default(uuid()) @db.Uuid
+  listingId      String    @db.Uuid @map("listing_id")
+  revisionId     String    @db.Uuid @map("revision_id")
+  publisherUserId String   @db.Uuid @map("publisher_user_id")
+  publishedAt    DateTime  @default(now()) @db.Timestamptz(6) @map("published_at")
+  unpublishedAt  DateTime? @db.Timestamptz(6) @map("unpublished_at")
   reason         String?   @db.VarChar(1000)
 
   listing   Listing         @relation(fields: [listingId], references: [id], onDelete: Restrict)
   revision  ListingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
   publisher User            @relation(fields: [publisherUserId], references: [id], onDelete: Restrict)
 
-  @@index([listingId, publishedAt])
-  @@index([revisionId])
+  @@index([listingId, publishedAt], map: "listing_publications_listing_id_published_at_idx")
+  @@index([revisionId], map: "listing_publications_revision_id_idx")
+
+  @@map("listing_publications")
 }
 
 model ListingConflict {
-  id                 String    @id @default(uuid()) @db.Uuid
-  listingId          String    @db.Uuid
-  conflictedUserId   String    @db.Uuid
-  recordedByUserId   String    @db.Uuid
+  id                 String    @id(map: "listing_conflicts_pkey") @default(uuid()) @db.Uuid
+  listingId          String    @db.Uuid @map("listing_id")
+  conflictedUserId   String    @db.Uuid @map("conflicted_user_id")
+  recordedByUserId   String    @db.Uuid @map("recorded_by_user_id")
   reason             String    @db.VarChar(1000)
-  createdAt          DateTime  @default(now()) @db.Timestamptz(6)
-  resolvedAt         DateTime? @db.Timestamptz(6)
+  createdAt          DateTime  @default(now()) @db.Timestamptz(6) @map("created_at")
+  resolvedAt         DateTime? @db.Timestamptz(6) @map("resolved_at")
 
   listing       Listing @relation(fields: [listingId], references: [id], onDelete: Restrict)
   conflictedUser User   @relation("ConflictedUser", fields: [conflictedUserId], references: [id], onDelete: Restrict)
   recordedBy    User    @relation("ConflictRecorder", fields: [recordedByUserId], references: [id], onDelete: Restrict)
 
-  @@index([listingId, conflictedUserId, resolvedAt])
+  @@index([listingId, conflictedUserId, resolvedAt], map: "listing_conflicts_listing_id_conflicted_user_id_resolved_at_idx")
+
+  @@map("listing_conflicts")
 }
 
 model Inquiry {
-  id                       String        @id @default(uuid()) @db.Uuid
-  buyerId                  String        @db.Uuid
-  listingId                String        @db.Uuid
-  listingRevisionId        String        @db.Uuid
-  routedCreatorUserId      String        @db.Uuid
-  assignedSupportUserId    String?       @db.Uuid
+  id                       String        @id(map: "inquiries_pkey") @default(uuid()) @db.Uuid
+  buyerId                  String        @db.Uuid @map("buyer_id")
+  listingId                String        @db.Uuid @map("listing_id")
+  listingRevisionId        String        @db.Uuid @map("listing_revision_id")
+  routedCreatorUserId      String        @db.Uuid @map("routed_creator_user_id")
+  assignedSupportUserId    String?       @db.Uuid @map("assigned_support_user_id")
   status                   InquiryStatus @default(SUBMITTED)
-  buyerDisplayNameSnapshot String        @db.VarChar(120)
-  productNameSnapshot      String        @db.VarChar(180)
-  productVersionSnapshot   String?       @db.VarChar(80)
-  intendedUse              String?       @db.VarChar(1000)
-  stackVersion             String?       @db.VarChar(300)
+  buyerDisplayNameSnapshot String        @db.VarChar(120) @map("buyer_display_name_snapshot")
+  productNameSnapshot      String        @db.VarChar(180) @map("product_name_snapshot")
+  productVersionSnapshot   String?       @db.VarChar(80) @map("product_version_snapshot")
+  intendedUse              String?       @db.VarChar(1000) @map("intended_use")
+  stackVersion             String?       @db.VarChar(300) @map("stack_version")
   timeline                 String?       @db.VarChar(100)
-  idempotencyKey           String?       @db.VarChar(128)
-  createdAt                DateTime      @default(now()) @db.Timestamptz(6)
-  updatedAt                DateTime      @updatedAt @db.Timestamptz(6)
-  closedAt                 DateTime?     @db.Timestamptz(6)
-  withdrawnAt              DateTime?     @db.Timestamptz(6)
+  idempotencyKey           String?       @db.VarChar(128) @map("idempotency_key")
+  createdAt                DateTime      @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt                DateTime      @updatedAt @db.Timestamptz(6) @map("updated_at")
+  closedAt                 DateTime?     @db.Timestamptz(6) @map("closed_at")
+  withdrawnAt              DateTime?     @db.Timestamptz(6) @map("withdrawn_at")
 
   buyer           User                @relation("InquiryBuyer", fields: [buyerId], references: [id], onDelete: Restrict)
   listing         Listing             @relation(fields: [listingId], references: [id], onDelete: Restrict)
@@ -415,78 +467,88 @@ model Inquiry {
   transitions     InquiryTransition[]
   supportHistory  SupportAssignment[]
 
-  @@unique([buyerId, idempotencyKey])
-  @@index([buyerId, status, createdAt])
-  @@index([routedCreatorUserId, status, createdAt])
-  @@index([assignedSupportUserId, status, createdAt])
-  @@index([listingId, createdAt])
+  @@unique([buyerId, idempotencyKey], map: "inquiries_buyer_id_idempotency_key_key")
+  @@index([buyerId, status, createdAt], map: "inquiries_buyer_id_status_created_at_idx")
+  @@index([routedCreatorUserId, status, createdAt], map: "inquiries_routed_creator_user_id_status_created_at_idx")
+  @@index([assignedSupportUserId, status, createdAt], map: "inquiries_assigned_support_user_id_status_created_at_idx")
+  @@index([listingId, createdAt], map: "inquiries_listing_id_created_at_idx")
+
+  @@map("inquiries")
 }
 
 model InquiryMessage {
-  id             String           @id @default(uuid()) @db.Uuid
-  inquiryId      String           @db.Uuid
-  authorUserId   String?          @db.Uuid
+  id             String           @id(map: "inquiry_messages_pkey") @default(uuid()) @db.Uuid
+  inquiryId      String           @db.Uuid @map("inquiry_id")
+  authorUserId   String?          @db.Uuid @map("author_user_id")
   authorType     InquiryActorType
   body           String           @db.VarChar(10000)
-  idempotencyKey String?          @db.VarChar(128)
-  createdAt      DateTime         @default(now()) @db.Timestamptz(6)
+  idempotencyKey String?          @db.VarChar(128) @map("idempotency_key")
+  createdAt      DateTime         @default(now()) @db.Timestamptz(6) @map("created_at")
 
   inquiry  Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
   author   User?   @relation(fields: [authorUserId], references: [id], onDelete: Restrict)
 
-  @@unique([inquiryId, idempotencyKey])
-  @@index([inquiryId, createdAt])
-  @@index([authorUserId, createdAt])
+  @@unique([inquiryId, idempotencyKey], map: "inquiry_messages_inquiry_id_idempotency_key_key")
+  @@index([inquiryId, createdAt], map: "inquiry_messages_inquiry_id_created_at_idx")
+  @@index([authorUserId, createdAt], map: "inquiry_messages_author_user_id_created_at_idx")
+
+  @@map("inquiry_messages")
 }
 
 model InquiryTransition {
-  id            String           @id @default(uuid()) @db.Uuid
-  inquiryId     String           @db.Uuid
+  id            String           @id(map: "inquiry_transitions_pkey") @default(uuid()) @db.Uuid
+  inquiryId     String           @db.Uuid @map("inquiry_id")
   fromStatus    InquiryStatus?
   toStatus      InquiryStatus
   action        InquiryAction
-  actorUserId   String?          @db.Uuid
+  actorUserId   String?          @db.Uuid @map("actor_user_id")
   actorType     InquiryActorType
   reason        String?          @db.VarChar(1000)
-  createdAt     DateTime         @default(now()) @db.Timestamptz(6)
+  createdAt     DateTime         @default(now()) @db.Timestamptz(6) @map("created_at")
 
   inquiry Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
   actor   User?   @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
 
-  @@index([inquiryId, createdAt])
-  @@index([actorUserId, createdAt])
+  @@index([inquiryId, createdAt], map: "inquiry_transitions_inquiry_id_created_at_idx")
+  @@index([actorUserId, createdAt], map: "inquiry_transitions_actor_user_id_created_at_idx")
+
+  @@map("inquiry_transitions")
 }
 
 model SupportAssignment {
-  id               String    @id @default(uuid()) @db.Uuid
-  inquiryId        String    @db.Uuid
-  assigneeUserId   String    @db.Uuid
-  assignedByUserId String    @db.Uuid
+  id               String    @id(map: "support_assignments_pkey") @default(uuid()) @db.Uuid
+  inquiryId        String    @db.Uuid @map("inquiry_id")
+  assigneeUserId   String    @db.Uuid @map("assignee_user_id")
+  assignedByUserId String    @db.Uuid @map("assigned_by_user_id")
   reason           String    @db.VarChar(1000)
-  assignedAt       DateTime  @default(now()) @db.Timestamptz(6)
-  endedAt          DateTime? @db.Timestamptz(6)
+  assignedAt       DateTime  @default(now()) @db.Timestamptz(6) @map("assigned_at")
+  endedAt          DateTime? @db.Timestamptz(6) @map("ended_at")
 
   inquiry    Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
   assignee   User    @relation("SupportAssignee", fields: [assigneeUserId], references: [id], onDelete: Restrict)
   assignedBy User    @relation("SupportAssigner", fields: [assignedByUserId], references: [id], onDelete: Restrict)
 
-  @@index([inquiryId, endedAt])
-  @@index([assigneeUserId, endedAt])
+  @@index([inquiryId, endedAt], map: "support_assignments_inquiry_id_ended_at_idx")
+  @@index([assigneeUserId, endedAt], map: "support_assignments_assignee_user_id_ended_at_idx")
+
+  @@map("support_assignments")
 }
 
 model AuditEvent {
-  id           String   @id @default(uuid()) @db.Uuid
-  actorUserId  String?  @db.Uuid
+  id           String   @id(map: "audit_events_pkey") @default(uuid()) @db.Uuid
+  actorUserId  String?  @db.Uuid @map("actor_user_id")
   action       String   @db.VarChar(120)
-  resourceType String   @db.VarChar(80)
-  resourceId   String   @db.VarChar(180)
+  resourceType String   @db.VarChar(80) @map("resource_type")
+  resourceId   String   @db.VarChar(180) @map("resource_id")
   reason       String?  @db.VarChar(1000)
   metadata     Json?
-  createdAt    DateTime @default(now()) @db.Timestamptz(6)
+  createdAt    DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
   actor User? @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: Restrict)
 
-  @@index([resourceType, resourceId, createdAt])
-  @@index([actorUserId, createdAt])
-  @@index([action, createdAt])
+  @@index([resourceType, resourceId, createdAt], map: "audit_events_resource_type_resource_id_created_at_idx")
+  @@index([actorUserId, createdAt], map: "audit_events_actor_user_id_created_at_idx")
+  @@index([action, createdAt], map: "audit_events_action_created_at_idx")
+
+  @@map("audit_events")
 }

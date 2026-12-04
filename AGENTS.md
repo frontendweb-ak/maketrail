@@ -38,6 +38,13 @@ The approved first vertical slice is documented in [Sprint 001](docs/sprints/001
 10. Keep documentation internally consistent. Update indexes and related instructions when important documents change.
 11. Do not select production hosting, database vendor/region, identity provider, email provider or deployment topology by assumption.
 
+## Database conventions
+
+- Keep Prisma model names in `PascalCase` and Prisma fields in `camelCase`; map PostgreSQL tables, columns and enum types explicitly to lowercase `snake_case` using `@@map` and `@map`.
+- Use plural snake_case table names, singular snake_case enum type names, and explicit snake_case names for primary keys, unique constraints and indexes.
+- Every schema change must include a reviewed forward-only Prisma migration. Never edit an applied migration, reset a database with data to preserve, or use `db push` as a substitute for migrations.
+- Verify migrations both against a clean PostgreSQL database and an already-migrated database before treating database work as complete.
+
 ## Product and security principles
 
 - The first buyer segment is development agencies; the initial catalog category is reusable software modules. Keep taxonomy curated and provisional.

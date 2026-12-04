@@ -1,4 +1,4 @@
-import { type PrismaClient } from "@prisma/client";
+import { type Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
 const catalogQuerySchema = z.object({
@@ -54,7 +54,7 @@ const publicEligibilityWhere = {
       publications: { some: { unpublishedAt: null } },
     },
   },
-};
+} satisfies Prisma.ListingWhereInput;
 
 export class PublicListingQueryError extends Error {
   constructor(public readonly code: "INVALID_INPUT") {
@@ -69,29 +69,31 @@ export async function listPublicListings(db: PrismaClient, untrustedInput: unkno
   if (!parsed.success) throw new PublicListingQueryError("INVALID_INPUT");
   const input = parsed.data;
 
-  const rows = await db.listing.findMany({
-    where: {
-      AND: [
-        publicEligibilityWhere,
-        ...(input.categorySlug ? [{ category: { slug: input.categorySlug, isActive: true } }] : []),
-        ...(input.technology ? [{
-          currentPublishedRevision: {
-            is: {
-              status: "APPROVED",
-              submission: { is: { status: "APPROVED" } },
-              publications: { some: { unpublishedAt: null } },
-              content: { path: ["technologyTags"], array_contains: [input.technology] },
-            },
+  const where: Prisma.ListingWhereInput = {
+    AND: [
+      publicEligibilityWhere,
+      ...(input.categorySlug ? [{ category: { slug: input.categorySlug, isActive: true } }] : []),
+      ...(input.technology ? [{
+        currentPublishedRevision: {
+          is: {
+            status: "APPROVED",
+            submission: { is: { status: "APPROVED" } },
+            publications: { some: { unpublishedAt: null } },
+            content: { path: ["technologyTags"], array_contains: [input.technology] },
           },
-        }] : []),
-        ...(input.q ? [{
-          OR: [
-            { product: { name: { contains: input.q, mode: "insensitive" } } },
-            { product: { creatorProfile: { publicName: { contains: input.q, mode: "insensitive" } } } },
-          ],
-        }] : []),
-      ],
-    },
+        },
+      }] : []),
+      ...(input.q ? [{
+        OR: [
+          { product: { name: { contains: input.q, mode: "insensitive" } } },
+          { product: { creatorProfile: { publicName: { contains: input.q, mode: "insensitive" } } } },
+        ],
+      }] : []),
+    ],
+  };
+
+  const rows = await db.listing.findMany({
+    where,
     ...(input.afterListingId ? { cursor: { id: input.afterListingId }, skip: 1 } : {}),
     orderBy: { id: "desc" },
     take: input.limit + 1,
