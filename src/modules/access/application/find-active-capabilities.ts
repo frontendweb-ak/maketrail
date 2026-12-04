@@ -19,7 +19,7 @@ export interface ActiveCapabilityGrant extends CapabilityGrantScope {
  * never request payloads. Role assignment is intentionally outside this helper.
  */
 export async function findActiveCapabilityGrants(
-  tx: Prisma.TransactionClient,
+  tx: Pick<Prisma.TransactionClient, "capabilityGrant">,
   userId: string,
   capabilities: readonly Capability[],
   scopes: readonly CapabilityGrantScope[],
@@ -40,7 +40,7 @@ export async function findActiveCapabilityGrants(
 }
 
 export async function findActiveCapabilities(
-  tx: Prisma.TransactionClient,
+  tx: Pick<Prisma.TransactionClient, "capabilityGrant">,
   userId: string,
   capabilities: readonly Capability[],
   scopes: readonly CapabilityGrantScope[],
@@ -51,7 +51,7 @@ export async function findActiveCapabilities(
 }
 
 export async function hasActiveCapability(
-  tx: Prisma.TransactionClient,
+  tx: Pick<Prisma.TransactionClient, "capabilityGrant">,
   userId: string,
   capability: Capability,
   scopes: readonly CapabilityGrantScope[],
