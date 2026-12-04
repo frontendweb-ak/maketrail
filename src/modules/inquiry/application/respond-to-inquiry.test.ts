@@ -77,20 +77,25 @@ describe("respondToInquiry", () => {
   it("limits response authorization to active grants for the exact creator and resource scopes", async () => {
     await respondToInquiry(db, creatorId, input);
 
-    expect(tx.capabilityGrant.findMany).toHaveBeenCalledWith({
-      where: {
-        userId: creatorId,
-        capability: { in: ["CREATOR_RESPOND_TO_ROUTED_INQUIRY"] },
-        revokedAt: null,
-        AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: expect.any(Date) } }] }],
-        OR: [
-          { scopeType: "PLATFORM", scopeId: null },
-          { scopeType: "CREATOR_PROFILE", scopeId: profileId },
-          { scopeType: "LISTING", scopeId: listingId },
-          { scopeType: "INQUIRY", scopeId: inquiryId },
-        ],
-      },
-      select: { capability: true },
+    const [query] = tx.capabilityGrant.findMany.mock.calls;
+    expect(query.where).toMatchObject({
+      userId: creatorId,
+      capability: { in: ["CREATOR_RESPOND_TO_ROUTED_INQUIRY"] },
+      revokedAt: null,
+      OR: [
+        { scopeType: "PLATFORM", scopeId: null },
+        { scopeType: "CREATOR_PROFILE", scopeId: profileId },
+        { scopeType: "LISTING", scopeId: listingId },
+        { scopeType: "INQUIRY", scopeId: inquiryId },
+      ],
+    });
+    expect(query.where.AND).toHaveLength(1);
+    expect(query.where.AND[0]?.OR[0]).toEqual({ expiresAt: null });
+    expect(query.where.AND[0]?.OR[1]?.expiresAt?.gt).toBeInstanceOf(Date);
+    expect(query.select).toEqual({
+      capability: true,
+      scopeType: true,
+      scopeId: true,
     });
   });
 
