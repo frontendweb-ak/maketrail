@@ -57,7 +57,7 @@ jobs:
         run: pnpm db:validate
 
       - name: Apply migrations to a clean PostgreSQL database
-        run: pnpm exec prisma migrate deploy
+        run: pnpm db:migrate:deploy
 
       - name: Generate Prisma client
         run: pnpm db:generate
