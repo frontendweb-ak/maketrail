@@ -3,11 +3,11 @@
 ## Product
 - [Product vision](product/vision.md)
 - [Product requirements document](product/prd.md) — draft, pending validation
-- [MVP scope proposal](product/mvp-scope.md) — inquiry-first product scope approved 2026-12-01; architecture and implementation not approved
+- [MVP scope proposal](product/mvp-scope.md) — inquiry-first MVP scope approved; see Sprint 001 for the authorized first slice
 - [Target user personas](product/personas.md) — hypotheses to validate
 - [Proposed user journeys](product/user-journeys.md) — detailed buyer, creator, and operations workflows; not approved or frozen
-- [MVP authorization matrix](product/authorization-matrix.md) — proposed resource permissions, inquiry/listing transitions, privacy boundaries, and authorization tests
-- [MVP screen specifications](product/mvp-screen-specifications.md) — proposed inquiry-first screen inventory, task requirements, states, and acceptance checks; not approved or implementation-authorized
+- [MVP authorization matrix](product/authorization-matrix.md) — accepted first-slice authorization baseline; implement and test with each protected feature
+- [MVP screen specifications](product/mvp-screen-specifications.md) — screen inventory and acceptance references; implement only screens whose approval status is confirmed in the mockup register
 - [Information architecture](product/information-architecture.md) — proposed sitemap, navigation, routes, and surface boundaries
 - [Transaction lifecycle](product/transaction-lifecycle.md) — conceptual payment and fulfillment states
 - [Product listing field policy](product/listing-field-policy.md) — proposed shared listing core and category-specific field-selection method; initial category and mandatory fields remain unapproved
@@ -28,12 +28,12 @@
 - [First-slice cross-feature acceptance matrix](quality/first-slice-acceptance-matrix.md) — proposed end-to-end acceptance scenarios and traceability across the first inquiry-first slice; not approved or executable
 
 ## Architecture
-- [Architecture readiness assessment](architecture/readiness-assessment.md) — decision/evidence checklist before architecture freeze
+- [Architecture readiness assessment](architecture/readiness-assessment.md) — current readiness assessment; controlled first-slice implementation is authorized, while live intake remains gated
 - [Architecture overview](architecture/README.md)
-- [Architecture strategy](architecture/architecture-strategy.md) — recommended direction and trade-offs; no technology stack selected
-- [Technology stack evaluation](architecture/technology-stack-evaluation.md) — MVP stack options and recommendations for owner review; no technology or vendor approved
+- [Architecture strategy](architecture/architecture-strategy.md) — architecture direction supporting accepted ADR-0001
+- [Technology stack evaluation](architecture/technology-stack-evaluation.md) — technology evaluation reference; ADR-0001 accepts the initial local application/database/ORM baseline; production vendors remain open
 - [Conceptual domain model](architecture/domain-model.md) — proposed entities, relationships, ownership, and lifecycle invariants
-- [MVP logical architecture and module boundaries](architecture/mvp-logical-architecture.md) — inquiry-first MVP modules, ownership, request flows and exclusions; proposed, no stack selected\n- [Proposed system design](architecture/system-design.md) — broader future-state architecture reference
+- [MVP logical architecture and module boundaries](architecture/mvp-logical-architecture.md) — inquiry-first MVP modules, ownership, request flows and exclusions\n- [Proposed system design](architecture/system-design.md) — broader future-state architecture reference
 - [Security baseline](architecture/security.md) — proposed security and operational controls
 - [Initial threat model](architecture/threat-model.md) — qualitative, not a security assessment
 - [Risk register](architecture/risk-register.md) — provisional risk ratings and launch gates
